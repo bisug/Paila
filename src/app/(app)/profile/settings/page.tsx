@@ -15,7 +15,7 @@ export default function SettingsPage() {
     <div className="min-h-screen bg-background px-4 pt-5 pb-28">
       <Link
         href="/profile"
-        className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground mb-6 transition-colors"
+        className="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground mb-6 transition-colors"
       >
         <ArrowLeft size={16} />
         Back to Menu
