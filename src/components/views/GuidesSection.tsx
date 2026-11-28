@@ -67,7 +67,7 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1">
-                    <h3 className="font-bold text-stone-900 truncate">{g.name}</h3>
+                    <h3 className="min-w-0 font-bold text-stone-900 break-words">{g.name}</h3>
                     {g.verified && (
                       <BadgeCheck
                         className="w-4 h-4 text-pine shrink-0"

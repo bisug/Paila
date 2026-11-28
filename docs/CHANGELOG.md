@@ -57,6 +57,7 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Prevented narrow-viewport clipping and overlap: the translator cards shrink below 320px, the voice bar no longer wraps into a tall overlay, and long guide, transit, map, hotel, and language labels wrap instead of truncating.
 - Added `src/app/icon.svg` from the existing brand mark so browsers stop logging a 404 for `/favicon.ico`.
 - Labeled the home search field, translator phrase field, and scanner file upload for assistive technology; login validation errors now use `role="alert"`.
 - Raised undersized tap targets on `Back to Menu` links and the admin `View ID card` link; named the icon-only admin back link.

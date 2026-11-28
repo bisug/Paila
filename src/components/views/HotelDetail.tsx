@@ -333,7 +333,7 @@ function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; va
       <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-bold">
         {label}
       </p>
-      <p className="text-xs font-bold text-foreground truncate" title={value}>
+      <p className="text-xs font-bold text-foreground break-words" title={value}>
         {value}
       </p>
     </div>

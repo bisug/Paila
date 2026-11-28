@@ -445,7 +445,7 @@ export function TranslatorView() {
       </section>
 
       <main className="grid flex-1 gap-5 px-4 py-5 md:grid-cols-2 md:px-8 md:py-6 pb-28 md:pb-24">
-        <section className="flex min-h-[300px] flex-col rounded-card border border-stone-200 bg-white p-4 md:p-5 shadow-card transition-shadow hover:shadow-card-md">
+        <section className="flex min-h-[300px] min-w-0 flex-col rounded-card border border-stone-200 bg-white p-4 md:p-5 shadow-card transition-shadow hover:shadow-card-md">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-terracotta">
@@ -511,7 +511,7 @@ export function TranslatorView() {
           </div>
         </section>
 
-        <section className="flex min-h-[300px] flex-col rounded-card border border-stone-200 bg-white p-4 md:p-5 shadow-card transition-shadow hover:shadow-card-md">
+        <section className="flex min-h-[300px] min-w-0 flex-col rounded-card border border-stone-200 bg-white p-4 md:p-5 shadow-card transition-shadow hover:shadow-card-md">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-pine">
@@ -694,7 +694,7 @@ function VoiceBar({
 
       <p
         aria-live="polite"
-        className="min-w-0 flex-1 truncate text-xs font-semibold text-stone-700 max-w-[190px]"
+        className="hidden min-w-0 flex-1 whitespace-nowrap text-xs font-semibold text-stone-700 sm:block"
       >
         {isListening
           ? "Listening... tap mic to stop"

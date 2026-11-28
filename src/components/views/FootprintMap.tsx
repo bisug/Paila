@@ -459,14 +459,14 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
           <div className="mx-4 md:mx-0 overflow-hidden rounded-card bg-white shadow-card-md">
             <div className="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-stone-100">
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-pine mb-0.5 truncate">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-pine mb-0.5 break-words">
                   {viewMode === "journey" ? "Mock Journey" : "My Checkpoints"}
                 </p>
-                <h2 className="text-lg font-bold text-stone-900 truncate">
+                <h2 className="text-lg font-bold text-stone-900 break-words">
                   {viewMode === "journey" ? journeyTitle : "Saved Places"}
                 </h2>
                 {viewMode === "journey" && (
-                  <p className="text-[11px] text-stone-500 mt-0.5 truncate">{journeySubtitle}</p>
+                  <p className="text-[11px] text-stone-500 mt-0.5 break-words">{journeySubtitle}</p>
                 )}
               </div>
               <div className="flex items-center gap-1 shrink-0 rounded-full bg-stone-100 p-1">

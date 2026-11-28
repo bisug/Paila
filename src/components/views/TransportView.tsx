@@ -308,10 +308,10 @@ function FlightCard({
 
       <div className="p-3.5 flex items-center justify-between gap-3">
         <div
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold uppercase tracking-wider truncate ${statusMeta.text}`}
+          className={`inline-flex min-w-0 items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold uppercase tracking-wider ${statusMeta.text}`}
         >
           <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dot} shrink-0`} />
-          <span className="truncate">{statusMeta.label}</span>
+          <span className="break-words">{statusMeta.label}</span>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           {o.officePhone && (
@@ -514,8 +514,10 @@ export function TransportView() {
           <p className="text-[11px] font-bold uppercase tracking-widest text-terracotta">
             Mock journey
           </p>
-          <p className="text-sm font-bold text-stone-900 truncate">Tribhuvan Airport → Ghandruk</p>
-          <p className="text-[11px] text-stone-500 truncate">
+          <p className="text-sm font-bold text-stone-900 break-words">
+            Tribhuvan Airport → Ghandruk
+          </p>
+          <p className="text-[11px] text-stone-500 break-words">
             See all 5 transport legs in order on the map
           </p>
         </div>

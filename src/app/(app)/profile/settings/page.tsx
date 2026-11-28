@@ -51,7 +51,7 @@ export default function SettingsPage() {
                 }`}
               >
                 <span className="text-base leading-none">{lang.flag}</span>
-                <span className="flex-1 truncate">{lang.label}</span>
+                <span className="flex-1 break-words">{lang.label}</span>
               </button>
             );
           })}
