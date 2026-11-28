@@ -32,6 +32,8 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- Updated all dependencies to latest: `next` 16.4.6 (clears the build-time security advisory), `i18next` 27.2.10, `react-i18next` 18.0.3, `maplibre-gl` 6.20.0, `tailwindcss` 4.3.5, `@tanstack/react-query` 5.108.4, plus remaining direct and transitive bumps. `oxlint` stays on 1.94.0 because 1.95.0 SIGILLs on CPUs without BMI2 (oxc#30164). `bun audit` reports no vulnerabilities.
+- Pinned Bun to `1.4.5` in `package.json` and CI.
 - Connected Lake Louise AMS diagnostic sheet in `SosPanel.tsx` with global high-altitude advisory dispatchers and `AppShell`.
 - Integrated interactive digital permit QR passes into `HomeFeed.tsx` and `ProfileMenu` (`src/app/(app)/profile/page.tsx`).
 - Refactored `useGuideNav` in `src/hooks/use-guide-nav.ts` and `SidebarGuidesGroup` in `src/components/layout/SidebarGuidesGroup.tsx` to synchronize with unified `useUserRoles`.
@@ -55,6 +57,7 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Regenerated `public/maplibre-gl-worker.mjs` from MapLibre GL 6.20.0 so the local worker matches the upgraded runtime.
 - Added graceful transient tile error handling to `FootprintMap` (`FootprintMap.tsx`):
   - Handled transient vector tile network hiccups, aborted requests during rapid map zooming/panning, and status 0 network drops via `onError`, eliminating uncaught `AJAXError` terminal traces while preserving automatic MapLibre retry behavior.
 - Fixed MapLibre GL background web worker resolution in Next.js Turbopack (`src/lib/maps.ts`, `next.config.ts`):

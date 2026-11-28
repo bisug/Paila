@@ -13,7 +13,7 @@ All project docs live in `docs/`:
 
 ## Commands
 
-Package manager is **Bun** (pinned `bun@1.4.4` via `packageManager`). Never use npm/yarn/pnpm.
+Package manager is **Bun** (pinned `bun@1.4.5` via `packageManager`). Never use npm/yarn/pnpm.
 
 | Command                       | Purpose                                                     |
 | ----------------------------- | ----------------------------------------------------------- |
@@ -70,5 +70,6 @@ The app runs with **zero env vars**: `src/integrations/supabase/client.ts` provi
 - Repo root is the nested `Paila/` folder — terminals often land in the parent; `cd Paila` first.
 - `next.config.ts` changes need a dev-server restart.
 - Root `AGENTS.md`/`CLAUDE.md` are gitignored stubs; `next dev` regenerates them. The real guide is this file (`.agent/AGENTS.md`, tracked).
+- Oxlint is pinned to `~1.94.0`: 1.95.0 uses BMI2 unconditionally and SIGILLs here (oxc#30164). Do not bump past 1.94 until upstream fixes it.
 - Playwright `webServer` runs `bun run dev` and reuses an existing server on :3000 — kill stray dev servers if e2e behaves oddly.
 - `test-results/` and `playwright-report/` are gitignored; CI uploads them as artifacts on failure.
