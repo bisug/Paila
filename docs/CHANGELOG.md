@@ -57,6 +57,7 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Labeled the home search field, translator phrase field, and scanner file upload for assistive technology; login validation errors now use `role="alert"`.
 - Regenerated `public/maplibre-gl-worker.mjs` from MapLibre GL 6.20.0 so the local worker matches the upgraded runtime.
 - Added graceful transient tile error handling to `FootprintMap` (`FootprintMap.tsx`):
   - Handled transient vector tile network hiccups, aborted requests during rapid map zooming/panning, and status 0 network drops via `onError`, eliminating uncaught `AJAXError` terminal traces while preserving automatic MapLibre retry behavior.

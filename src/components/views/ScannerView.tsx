@@ -402,6 +402,7 @@ export function ScannerView() {
       />
       <input
         type="file"
+        aria-label="Upload image for scanning"
         accept="image/*"
         ref={fileInputRef}
         onChange={handleImageUpload}

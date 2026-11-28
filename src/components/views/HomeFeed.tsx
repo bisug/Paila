@@ -1610,6 +1610,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
             />
             <input
               type="search"
+              aria-label="Search hotels and places"
               placeholder="Search hotels, places near you…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}

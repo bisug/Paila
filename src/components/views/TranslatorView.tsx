@@ -466,6 +466,7 @@ export function TranslatorView() {
           </div>
 
           <textarea
+            aria-label="Phrase to translate"
             value={sourceText}
             onChange={(event) => handleSourceTextChange(event.target.value)}
             placeholder="Type a phrase to translate..."
