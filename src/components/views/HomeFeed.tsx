@@ -704,12 +704,10 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
         {openId === "permit" && (
           <div className="px-3 pb-3 space-y-2.5">
             {/* TIMS Card */}
-            <div
-              role="button"
-              tabIndex={0}
+            <button
+              type="button"
               onClick={() => setSelectedPermit(SEED_PERMITS[1])}
-              onKeyDown={(e) => e.key === "Enter" && setSelectedPermit(SEED_PERMITS[1])}
-              className="rounded-xl bg-linear-to-br from-stone-900 to-stone-800 text-white p-4 shadow-sm relative overflow-hidden border border-stone-700 cursor-pointer hover:border-stone-500 active:scale-[0.99] transition-all"
+              className="w-full text-left rounded-xl bg-linear-to-br from-stone-900 to-stone-800 text-white p-4 shadow-sm relative overflow-hidden border border-stone-700 cursor-pointer hover:border-stone-500 active:scale-[0.99] transition-all"
             >
               <div className="absolute top-0 right-0 p-4 opacity-10">
                 <MapPin size={70} aria-hidden="true" />
@@ -748,15 +746,13 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
                   </div>
                 </div>
               </div>
-            </div>
+            </button>
 
             {/* ACAP Card */}
-            <div
-              role="button"
-              tabIndex={0}
+            <button
+              type="button"
               onClick={() => setSelectedPermit(SEED_PERMITS[0])}
-              onKeyDown={(e) => e.key === "Enter" && setSelectedPermit(SEED_PERMITS[0])}
-              className="rounded-xl bg-linear-to-br from-pine to-emerald-950 text-white p-4 shadow-sm relative overflow-hidden border border-emerald-800/60 cursor-pointer hover:border-emerald-500 active:scale-[0.99] transition-all"
+              className="w-full text-left rounded-xl bg-linear-to-br from-pine to-emerald-950 text-white p-4 shadow-sm relative overflow-hidden border border-emerald-800/60 cursor-pointer hover:border-emerald-500 active:scale-[0.99] transition-all"
             >
               <div className="absolute top-0 right-0 p-4 opacity-10">
                 <Mountain size={70} />
@@ -793,7 +789,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
                   </div>
                 </div>
               </div>
-            </div>
+            </button>
           </div>
         )}
       </div>

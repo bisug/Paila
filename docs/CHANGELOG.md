@@ -59,6 +59,7 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 - Labeled the home search field, translator phrase field, and scanner file upload for assistive technology; login validation errors now use `role="alert"`.
 - Raised undersized tap targets on `Back to Menu` links and the admin `View ID card` link; named the icon-only admin back link.
+- Replaced the two custom permit-card `div`s with native buttons so Enter and Space open the offline QR pass reliably.
 - Regenerated `public/maplibre-gl-worker.mjs` from MapLibre GL 6.20.0 so the local worker matches the upgraded runtime.
 - Added graceful transient tile error handling to `FootprintMap` (`FootprintMap.tsx`):
   - Handled transient vector tile network hiccups, aborted requests during rapid map zooming/panning, and status 0 network drops via `onError`, eliminating uncaught `AJAXError` terminal traces while preserving automatic MapLibre retry behavior.
