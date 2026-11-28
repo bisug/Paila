@@ -110,6 +110,7 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Removed
 
+- Removed the unused ESLint stack (`eslint`, `@eslint/js`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `globals`, `eslint.config.js`); `bun run lint` already uses Oxlint.
 - Removed `prettier`, `eslint-config-prettier`, `eslint-plugin-prettier`, `.prettierrc`, and `.prettierignore` in favor of native `bun fmt`.
 - Dead modules with no importers: `src/lib/error-capture.ts` and `src/lib/error-page.ts` (leftovers from a pre-Next h3 scaffold), `src/lib/config.server.ts` (empty placeholder).
 

@@ -296,15 +296,15 @@ Copy `.env.example` to `.env` and populate the following:
 
 ## Available Scripts
 
-| Command             | Description                                   |
-| ------------------- | --------------------------------------------- |
-| `bun run dev`       | Start the development server with hot reload  |
-| `bun run build`     | Build the application for production          |
-| `bun run start`     | Start the production server (after `build`)   |
-| `bun run lint`      | Run ESLint across the codebase                |
-| `bun run typecheck` | Run TypeScript type checking (`tsc --noEmit`) |
-| `bun run format`    | Format all files with Prettier                |
-| `bun run test:e2e`  | Run end-to-end tests with Playwright          |
+| Command             | Description                                  |
+| ------------------- | -------------------------------------------- |
+| `bun run dev`       | Start the development server with hot reload |
+| `bun run build`     | Build the application for production         |
+| `bun run start`     | Start the production server (after `build`)  |
+| `bun run lint`      | Run Oxlint across the codebase               |
+| `bun run typecheck` | Run TypeScript type checking (`bun check`)   |
+| `bun run format`    | Format all files with `bun fmt`              |
+| `bun run test:e2e`  | Run end-to-end tests with Playwright         |
 
 ---
 
