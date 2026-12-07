@@ -12,7 +12,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { guides as mockGuides } from "@/lib/data";
+import { guides as mockGuides } from "@/lib/data/guides";
 import { useGuideBookmarks } from "@/hooks/use-guide-bookmarks";
 import { PageFrame, PageHeader, Surface } from "@/components/ui/page-primitives";
 

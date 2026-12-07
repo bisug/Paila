@@ -1,5 +1,6 @@
-import type { SpotId } from "@/lib/data";
-import { experiences, transportOptions } from "@/lib/data";
+import type { SpotId } from "@/lib/data/experiences";
+import { experiences } from "@/lib/data/experiences";
+import { transportOptions } from "@/lib/data/transport";
 
 export type JourneyStage = {
   id: string;

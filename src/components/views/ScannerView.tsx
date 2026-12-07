@@ -29,7 +29,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import Image from "next/image";
-import { type LedgerTab, pine } from "@/lib/data";
+import type { LedgerTab } from "@/lib/data/experiences";
+import { pine } from "@/lib/data/colors";
 import {
   verifyPermitQrPayload,
   logCheckpointPassage,

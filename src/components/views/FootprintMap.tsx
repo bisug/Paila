@@ -13,7 +13,7 @@ import {
   Compass,
   Route as RouteIcon,
 } from "lucide-react";
-import { pine, terracotta } from "@/lib/data";
+import { pine, terracotta } from "@/lib/data/colors";
 import { useGeolocationTracker } from "@/hooks/use-geolocation";
 import { listCheckpoints, addCheckpoint, removeCheckpoint } from "@/lib/checkpoints";
 import { reverseGeocode } from "@/lib/actions/geocode";

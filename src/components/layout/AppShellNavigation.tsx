@@ -23,7 +23,7 @@ import { SidebarGuidesGroup } from "@/components/layout/SidebarGuidesGroup";
 import { RoleBadge } from "@/components/layout/RoleBadge";
 import { useUserRoles } from "@/hooks/use-user-roles";
 import { supabase } from "@/integrations/supabase/client";
-import { navItems, navKeyFor } from "@/lib/data";
+import { navItems, navKeyFor } from "@/lib/data/nav";
 import { NOTIFICATIONS_CHANGED_EVENT } from "@/lib/notifications";
 
 type SyncState = {

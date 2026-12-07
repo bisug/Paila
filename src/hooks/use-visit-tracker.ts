@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { SpotId } from "@/lib/data";
+import type { SpotId } from "@/lib/data/experiences";
 
 const STORAGE_KEY = "paila:visits:v1";
 

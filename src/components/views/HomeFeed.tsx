@@ -40,14 +40,13 @@ import { toast } from "sonner";
 
 import Image from "next/image";
 import weatherBackdrop from "@/assets/hotels/phewa-shore.jpg";
+import type { Experience } from "@/lib/data/experiences";
+import { experiences, milestones } from "@/lib/data/experiences";
 import {
-  type Experience,
   type EventCategory,
   EVENT_CATEGORY_COLOR,
   LOCAL_EVENTS,
-  experiences,
-  milestones,
-} from "@/lib/data";
+} from "@/lib/data/events";
 import { useVisitTracker } from "@/hooks/use-visit-tracker";
 import { buildRecommendations, visitChipLabel } from "@/lib/recommendations";
 

@@ -11,7 +11,7 @@ import {
   clearAllDismissed,
   type EventPrefs,
 } from "@/lib/event-preferences";
-import { LOCAL_EVENTS, type LocalEvent } from "@/lib/data";
+import { LOCAL_EVENTS, type LocalEvent } from "@/lib/data/events";
 
 type FilterMode = "all" | "category" | "location";
 

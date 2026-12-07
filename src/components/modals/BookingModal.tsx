@@ -11,7 +11,7 @@ import {
   Sparkles,
   Award,
 } from "lucide-react";
-import { type Experience } from "@/lib/data";
+import type { Experience } from "@/lib/data/experiences";
 import * as Dialog from "@radix-ui/react-dialog";
 
 // Shared step shell: Radix dialog provides focus trap, Escape-to-close and

@@ -18,9 +18,9 @@ import {
 import { getPlaceContext } from "@/lib/actions/place-context";
 import { getNearbyPlaces } from "@/lib/actions/nearby-places";
 import { addCheckpoint, removeCheckpoint } from "@/lib/checkpoints";
-import { CULTURE_TIPS } from "@/lib/data";
+import { CULTURE_TIPS } from "@/lib/data/culture-tips";
 import { calculateDistance } from "@/lib/location";
-import { LOCAL_EVENTS } from "@/lib/data";
+import { LOCAL_EVENTS } from "@/lib/data/events";
 import { toast } from "sonner";
 
 export type FocusedPlace = {

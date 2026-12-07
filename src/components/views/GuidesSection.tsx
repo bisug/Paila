@@ -1,6 +1,7 @@
 import { BadgeCheck, ChevronRight, MessageCircle, Phone, Star } from "lucide-react";
 import Link from "next/link";
-import { guides, milestones } from "@/lib/data";
+import { guides } from "@/lib/data/guides";
+import { milestones } from "@/lib/data/experiences";
 import { calculateDistance } from "@/lib/location";
 import { whatsAppLink } from "@/lib/phone";
 

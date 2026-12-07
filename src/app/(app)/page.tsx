@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { experiences } from "@/lib/data";
+import { experiences } from "@/lib/data/experiences";
 import { HomeFeed } from "@/components/views/HomeFeed";
 import dynamic from "next/dynamic";
 

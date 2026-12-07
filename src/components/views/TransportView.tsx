@@ -42,7 +42,7 @@ import {
   type FlightOption,
   type TrekOption,
   type TransportMode,
-} from "@/lib/data";
+} from "@/lib/data/transport";
 import { PageHeader, SectionHeader } from "@/components/ui/page-primitives";
 import { AltitudeAdvisoryBadge } from "@/components/safety/AltitudeAdvisoryBadge";
 import { decodePolyline } from "@/lib/maps";

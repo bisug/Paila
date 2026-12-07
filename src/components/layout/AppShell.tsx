@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
-import { navItems, navKeyFor } from "@/lib/data";
+import { navItems, navKeyFor } from "@/lib/data/nav";
 import dynamic from "next/dynamic";
 
 const SosPanel = dynamic(() => import("@/components/modals/SosPanel").then((m) => m.SosPanel), {
