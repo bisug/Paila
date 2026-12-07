@@ -224,6 +224,8 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
           alt=""
           fill
           sizes="(max-width: 768px) 100vw, 600px"
+          quality={50}
+          fetchPriority="low"
           className="object-cover opacity-15"
         />
         <div className="absolute inset-0 bg-linear-to-r from-stone-50/95 via-stone-50/90 to-stone-50/70" />
