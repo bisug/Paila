@@ -1,7 +1,7 @@
 "use client";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { FootprintMap } from "@/components/views/FootprintMap";
+import dynamic from "next/dynamic";
 
 function MapPageFallback() {
   return (
@@ -10,6 +10,12 @@ function MapPageFallback() {
     </div>
   );
 }
+
+// MapLibre is heavy; load the map chunk after the shell paints.
+const FootprintMap = dynamic(
+  () => import("@/components/views/FootprintMap").then((m) => m.FootprintMap),
+  { ssr: false, loading: () => <MapPageFallback /> },
+);
 
 function MapPageContent() {
   const searchParams = useSearchParams();

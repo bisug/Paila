@@ -20,7 +20,7 @@ import { getNearbyPlaces } from "@/lib/actions/nearby-places";
 import { addCheckpoint, removeCheckpoint } from "@/lib/checkpoints";
 import { CULTURE_TIPS } from "@/lib/data";
 import { calculateDistance } from "@/lib/location";
-import { LOCAL_EVENTS } from "@/components/views/HomeFeed";
+import { LOCAL_EVENTS } from "@/lib/data";
 import { toast } from "sonner";
 
 export type FocusedPlace = {

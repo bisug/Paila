@@ -1,6 +1,19 @@
-import { useState, useCallback, useMemo, useEffect, useRef } from "react";
-import Map, { Source, Layer, type MapRef } from "react-map-gl/maplibre";
-import "maplibre-gl/dist/maplibre-gl.css";
+import { useState, useCallback, useMemo, useEffect } from "react";
+import dynamic from "next/dynamic";
+
+// MapLibre is only needed after a route search; keep it out of the initial
+// /transport bundle.
+const TransportRouteMap = dynamic(
+  () => import("./TransportRouteMap").then((m) => m.TransportRouteMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="absolute inset-0 grid place-items-center bg-stone-50 text-xs font-semibold text-stone-600">
+        Loading Map...
+      </div>
+    ),
+  },
+);
 import {
   Bus,
   Car,
@@ -32,7 +45,7 @@ import {
 } from "@/lib/data";
 import { PageHeader, SectionHeader } from "@/components/ui/page-primitives";
 import { AltitudeAdvisoryBadge } from "@/components/safety/AltitudeAdvisoryBadge";
-import { MAP_STYLE_LIGHT, decodePolyline } from "@/lib/maps";
+import { decodePolyline } from "@/lib/maps";
 import { forwardGeocode } from "@/lib/actions/geocode";
 import { computeRoute } from "@/lib/actions/compute-route";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -47,7 +60,6 @@ const iconMap = {
   boots: Footprints,
 };
 
-const mapContainerStyle = { width: "100%", height: "100%" };
 const defaultCenter = { lat: 27.7172, lng: 85.324 };
 
 type FilterTab = "all" | "road" | "flight" | "trek";
@@ -160,17 +172,17 @@ function RoadCard({
         <div className="mx-4 mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200/80 px-3 py-2">
           <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
           <p className="text-xs font-bold text-emerald-800">
-            Ticket confirmed — show QR at boarding
+            Prototype reservation recorded. No ticket issued: call the operator to confirm.
           </p>
         </div>
       )}
 
       <div className="p-3.5 flex items-center justify-between gap-2">
         <div
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-bold uppercase tracking-wider ${statusMeta.text}`}
+          className={`inline-flex min-w-0 items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-bold uppercase tracking-wider ${statusMeta.text}`}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dot}`} />
-          {statusMeta.label}
+          <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${statusMeta.dot}`} />
+          <span className="break-words">{statusMeta.label}</span>
         </div>
         {isFull ? (
           <button
@@ -182,9 +194,9 @@ function RoadCard({
         ) : canBuyTicket ? (
           <button
             onClick={() => onBuy(o)}
-            className="flex items-center gap-1.5 bg-terracotta text-white px-4 py-2 min-h-[44px] rounded-xl text-xs font-bold shadow-xs hover:bg-terracotta/90 transition-all active:scale-95"
+            className="flex shrink-0 items-center gap-1.5 bg-terracotta text-white px-4 py-2 min-h-[44px] rounded-xl text-xs font-bold shadow-xs hover:bg-terracotta/90 transition-all active:scale-95"
           >
-            <Ticket size={14} /> {purchased ? "Buy Again" : "Buy Ticket"}
+            <Ticket size={14} /> {purchased ? "Reserve Again" : "Reserve"}
           </button>
         ) : (
           <a
@@ -301,7 +313,7 @@ function FlightCard({
         <div className="mx-4 mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200/80 px-3 py-2">
           <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
           <p className="text-xs font-bold text-emerald-800">
-            E-ticket confirmed — check in 60 min before departure
+            Prototype reservation recorded. No e-ticket issued: confirm with the airline office.
           </p>
         </div>
       )}
@@ -329,7 +341,7 @@ function FlightCard({
               onClick={() => onBuy(o)}
               className="flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl text-xs font-bold shadow-xs transition-all bg-terracotta text-white hover:bg-terracotta/90 active:scale-95"
             >
-              <Ticket size={13} /> {purchased ? "Buy Again" : "Buy Ticket"}
+              <Ticket size={13} /> {purchased ? "Reserve Again" : "Reserve"}
             </button>
           ) : (
             <button
@@ -411,7 +423,6 @@ export function TransportView() {
   const [routeDistanceMeters, setRouteDistanceMeters] = useState(0);
   const [routeDurationSeconds, setRouteDurationSeconds] = useState(0);
   const [mapLoaded, setMapLoaded] = useState(false);
-  const mapRef = useRef<MapRef | null>(null);
   const [buying, setBuying] = useState<Bookable | null>(null);
   const [purchasedIds, setPurchasedIds] = useState<Set<string>>(new Set());
   const [localNotice, setLocalNotice] = useState<string | null>(null);
@@ -599,38 +610,15 @@ export function TransportView() {
             </div>
           ) : (
             <>
-              <Map
-                ref={mapRef}
-                initialViewState={{
-                  latitude: defaultCenter.lat,
-                  longitude: defaultCenter.lng,
-                  zoom: 7,
-                }}
-                mapStyle={MAP_STYLE_LIGHT}
-                style={mapContainerStyle}
+              <TransportRouteMap
+                center={defaultCenter}
+                coordinates={
+                  routePoints && routePoints.length > 1
+                    ? routePoints.map((p) => [p.lng, p.lat] as [number, number])
+                    : null
+                }
                 onLoad={() => setMapLoaded(true)}
-              >
-                {routePoints && routePoints.length > 1 && (
-                  <Source
-                    id="route"
-                    type="geojson"
-                    data={{
-                      type: "Feature",
-                      properties: {},
-                      geometry: {
-                        type: "LineString",
-                        coordinates: routePoints.map((p) => [p.lng, p.lat]),
-                      },
-                    }}
-                  >
-                    <Layer
-                      id="route-line"
-                      type="line"
-                      paint={{ "line-color": "#3b82f6", "line-width": 4 }}
-                    />
-                  </Source>
-                )}
-              </Map>
+              />
               {!mapLoaded && (
                 <div className="absolute inset-0 flex items-center justify-center bg-stone-50">
                   <p className="text-xs font-semibold text-stone-600 animate-pulse">
@@ -667,6 +655,7 @@ export function TransportView() {
           {TABS.map((t) => (
             <button
               key={t.id}
+              aria-pressed={tab === t.id}
               onClick={() => setTab(t.id)}
               className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
                 tab === t.id

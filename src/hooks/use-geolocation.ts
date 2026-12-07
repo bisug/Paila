@@ -9,7 +9,6 @@ export interface Coordinates {
 
 export function useGeolocationTracker() {
   const [location, setLocation] = useState<Coordinates | null>(null);
-  const [path, setPath] = useState<Coordinates[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [permissionDenied, setPermissionDenied] = useState(false);
   const watchId = useRef<number | null>(null);
@@ -32,7 +31,6 @@ export function useGeolocationTracker() {
           accuracy: coords.accuracy,
         };
         setLocation(nextLocation);
-        setPath((current) => [...current, nextLocation]);
       },
       (positionError) => {
         setError(positionError.message);
@@ -54,10 +52,8 @@ export function useGeolocationTracker() {
   }, [startWatch]);
 
   const simulateLocation = useCallback((lat: number, lng: number) => {
-    const newLoc = { lat, lng, timestamp: Date.now(), accuracy: 10 };
-    setLocation(newLoc);
-    setPath((p) => [...p, newLoc]);
+    setLocation({ lat, lng, timestamp: Date.now(), accuracy: 10 });
   }, []);
 
-  return { location, path, error, permissionDenied, retry, simulateLocation };
+  return { location, error, permissionDenied, retry, simulateLocation };
 }

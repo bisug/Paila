@@ -1,5 +1,6 @@
 // Barrel: static demo data, split by domain. Import from "@/lib/data".
 export * from "./colors";
+export * from "./events";
 export * from "./experiences";
 export * from "./guides";
 export * from "./impact";

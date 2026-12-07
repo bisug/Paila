@@ -1,6 +1,7 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { AuthChangeEvent } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { supabase } from "../integrations/supabase/client";
@@ -12,8 +13,10 @@ function AuthSync() {
   useEffect(() => {
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(() => {
-      router.refresh();
+    } = supabase.auth.onAuthStateChange((event: AuthChangeEvent) => {
+      // The initial session event fires on every page load; refreshing then
+      // is a redundant RSC round-trip. Real transitions still refresh.
+      if (event !== "INITIAL_SESSION") router.refresh();
     });
     return () => subscription.unsubscribe();
   }, [router]);
@@ -44,7 +47,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <AuthSync />
       <LangSync />
       {children}
-      <Toaster />
+      <Toaster mobileOffset="calc(4.5rem + env(safe-area-inset-bottom))" />
     </QueryClientProvider>
   );
 }

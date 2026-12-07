@@ -1,8 +1,13 @@
-import { setWorkerUrl } from "maplibre-gl";
-
-// Configure local worker URL for MapLibre GL in Next.js bundler environment
-if (typeof window !== "undefined") {
-  setWorkerUrl("/maplibre-gl-worker.mjs");
+// Configure local worker URL for MapLibre GL in Next.js bundler environment.
+// Lazy: importing this module must not pull the MapLibre engine into bundles
+// that only need the style constants or the polyline decoder.
+let workerConfigured = false;
+export function ensureMapWorker() {
+  if (typeof window === "undefined" || workerConfigured) return;
+  workerConfigured = true;
+  void import("maplibre-gl").then(({ setWorkerUrl }) => {
+    setWorkerUrl("/maplibre-gl-worker.mjs");
+  });
 }
 
 // Free/OpenStreetMap map stack (client-safe): MapLibre + OpenFreeMap tiles.

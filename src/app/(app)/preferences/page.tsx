@@ -11,7 +11,7 @@ import {
   clearAllDismissed,
   type EventPrefs,
 } from "@/lib/event-preferences";
-import { LOCAL_EVENTS, type LocalEvent } from "@/components/views/HomeFeed";
+import { LOCAL_EVENTS, type LocalEvent } from "@/lib/data";
 
 type FilterMode = "all" | "category" | "location";
 
@@ -214,6 +214,7 @@ export default function PreferencesPage() {
                 <button
                   key={f.key}
                   type="button"
+                  aria-pressed={filterMode === f.key}
                   onClick={() => setFilterMode(f.key)}
                   className={`min-h-11 text-xs font-bold px-2.5 py-1 rounded-full border transition-colors ${
                     filterMode === f.key

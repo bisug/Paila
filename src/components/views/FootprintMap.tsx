@@ -26,7 +26,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { journeyStages, journeyTitle, journeySubtitle, type JourneyStage } from "@/lib/journey";
 import { useVisitTracker } from "@/hooks/use-visit-tracker";
 import { JourneyStageList } from "@/components/views/JourneyStageList";
-import { MAP_STYLE_POSITRON } from "@/lib/maps";
+import { MAP_STYLE_POSITRON, ensureMapWorker } from "@/lib/maps";
+
+ensureMapWorker();
 
 type Checkpoint = {
   id: string;
@@ -462,7 +464,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                 <p className="text-xs font-bold uppercase tracking-widest text-pine mb-0.5 break-words">
                   {viewMode === "journey" ? "Mock Journey" : "My Checkpoints"}
                 </p>
-                <h1 className="text-lg font-bold text-stone-900 break-words">
+                <h1 className="text-h1 font-bold text-stone-900 break-words">
                   {viewMode === "journey" ? journeyTitle : "Saved Places"}
                 </h1>
                 {viewMode === "journey" && (
@@ -851,7 +853,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                     <button
                       type="button"
                       onClick={() => pickCheckpoint(c)}
-                      className="flex items-center gap-3 flex-1 min-w-0 text-left"
+                      className="flex min-h-11 items-center gap-3 flex-1 min-w-0 text-left"
                     >
                       <span
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
