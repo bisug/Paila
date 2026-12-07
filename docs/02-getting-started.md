@@ -46,7 +46,6 @@ Open http://localhost:3000. With no `.env.local`, the app runs in **demo mode**:
 | `SUPABASE_SERVICE_ROLE_KEY`                           | server only | Bypasses RLS; **never** expose or use on client paths          |
 | `NEXT_PUBLIC_MAPBOX_TOKEN`                            | client      | Maps, geocoding, directions                                    |
 | `MAPBOX_SECRET_TOKEN`                                 | server only | Server-side Mapbox calls if the public token is URL-restricted |
-| `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` | server only | Real site recognition for `/api/scan`                          |
 | `ENABLE_DEMO_SCAN`                                    | server only | `true` serves the fixed sample scan; dev-only guard            |
 
 4. Restart `bun run dev`. Middleware now enforces authentication and admin roles.

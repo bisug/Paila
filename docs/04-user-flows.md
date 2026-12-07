@@ -58,7 +58,7 @@ SOS FAB (any screen) ──▶ SosPanel
 
 `/scan` → camera (getUserMedia, torch, front/back) → QR via jsQR → result sheet, **or** capture/upload → `POST /api/scan` (rate-limited 10/min/IP) → AI result.
 
-- Real recognition requires `OPENAI_API_KEY`; without it (non-demo) the route returns 501 and the client toasts.
+- No recognition provider is wired; outside demo mode the route returns 501 and the client toasts.
 - The demo path returns a **labelled** sample result for any image — keep that label.
 - Unsupported permission states get explicit recovery instructions, not a retry button that can't work.
 

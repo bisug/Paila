@@ -67,10 +67,10 @@ The platform was built as a direct response to a challenge from the **[JunctionX
 | 🏨 **Hotel & Homestay Discovery**    | Browse and book local accommodations with verified listings             |
 | 🧭 **Guide Verification**            | Connect with trusted guides via a formal ID-based verification workflow |
 | 🗺️ **Interactive Footprint Map**     | Explore Nepal's destinations with an embedded Mapbox experience         |
-| 🤝 **AI Translator**                 | Break the language barrier with real-time AI-powered translation        |
+| 🤝 **Translator**                    | Break the language barrier with real-time free machine translation (Google GTX/MyMemory) |
 | 📷 **ID Scanner**                    | Secure profile and booking flows with document scanning                 |
 | 🚌 **Transport Finder**              | Discover local transport options for seamless travel                    |
-| 💬 **AI Concierge (Talk)**           | An intelligent assistant for travel queries and recommendations         |
+| 💬 **Talk**                          | Voice translator + phrasebook for the road                            |
 | 📊 **Community Impact Dashboard**    | Visualise how tourist spending benefits local communities               |
 | 👤 **Traveller & Business Profiles** | Separate account types for tourists and local service providers         |
 | 🔔 **Notifications**                 | Real-time in-app notifications for bookings and updates                 |
@@ -98,7 +98,7 @@ The platform was built as a direct response to a challenge from the **[JunctionX
 | Integration                                                            | Purpose                                     |
 | ---------------------------------------------------------------------- | ------------------------------------------- |
 | [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/) (`react-map-gl`) | Interactive maps, geocoding, and directions |
-| [OpenAI API](https://platform.openai.com/)                             | AI translation and concierge features       |
+| Google GTX / MyMemory, Wikipedia, Open-Meteo                 | Free key-less translation, place context, elevation/climate    |
 | [i18next](https://www.i18next.com/)                                    | Internationalisation (25 locales)           |
 
 ### Tooling
@@ -170,13 +170,13 @@ paila/
 │   │   │   ├── preferences/    # User preferences
 │   │   │   ├── profile/        # User profile management
 │   │   │   ├── scan/           # Document / ID scanner
-│   │   │   ├── talk/           # AI concierge chat
+│   │   │   ├── talk/           # Translator + voice phrases
 │   │   │   └── transport/      # Local transport finder
 │   │   ├── (onboarding)/       # Route group: Registration & profile setup
 │   │   ├── (public)/           # Route group: Login & auth callback
 │   │   ├── api/
 │   │   │   ├── scan/           # Serverless document scanning endpoint
-│   │   │   └── translate/      # Serverless AI translation endpoint
+│   │   │   └── translate/      # Serverless translation endpoint (free MT)
 │   │   ├── layout.tsx          # Global root layout
 │   │   └── providers.tsx       # Global providers (QueryClient, Theme, Auth)
 │   ├── assets/                 # Static assets (logo.svg, images)
@@ -196,7 +196,7 @@ paila/
 │   │   │   └── AccountClient.tsx
 │   │   └── LanguageSwitcher.tsx
 │   ├── hooks/                  # Custom React hooks (useGeolocation, useGuideBookmarks, …)
-│   ├── integrations/           # SDK initialisation (Supabase client, OpenAI)
+│   ├── integrations/           # SDK initialisation (Supabase client)
 │   ├── lib/                    # Utility functions, helpers, and constants
 │   ├── locales/                # i18next translation files (25 languages)
 │   └── styles.css              # Global CSS & Tailwind directives
@@ -243,10 +243,9 @@ Language detection is automatic via the browser, with a manual switcher availabl
 - [Bun](https://bun.sh/) **v1.4** or later (`curl -fsSL https://bun.sh/install | bash`)
 - A [Supabase](https://supabase.com/) project (free tier is sufficient)
 - A [Mapbox](https://account.mapbox.com/) account with a public access token
-- An [OpenAI](https://platform.openai.com/) API key (for AI translation and concierge features)
 
 > [!TIP]
-> **No env vars? Demo mode.** The app boots without any environment variables — `src/integrations/supabase/client.ts` falls back to an in-memory Supabase stand-in so the full UI is explorable locally. AI/map features light up once real keys are set.
+> **No env vars? Demo mode.** The app boots without any environment variables — `src/integrations/supabase/client.ts` falls back to an in-memory Supabase stand-in so the full UI is explorable locally. Map features light up once real keys are set.
 
 ### Installation
 
@@ -284,9 +283,6 @@ Copy `.env.example` to `.env` and populate the following:
 | `SUPABASE_SERVICE_ROLE_KEY`     | ✅       | Service role key — **server-side only, never expose to client**                         |
 | `NEXT_PUBLIC_MAPBOX_TOKEN`      | ✅       | Mapbox public token (maps, geocoding, directions)                                       |
 | `MAPBOX_SECRET_TOKEN`           | ⬜       | Server-side Mapbox token, if you restrict the public token                              |
-| `OPENAI_API_KEY`                | ✅       | OpenAI API key (translation & AI concierge)                                             |
-| `OPENAI_BASE_URL`               | ⬜       | Override for OpenAI-compatible endpoints (defaults to `api.openai.com`)                 |
-| `OPENAI_MODEL`                  | ⬜       | Model to use (e.g. `gpt-4o`, `gpt-4o-mini`)                                             |
 | `ENABLE_DEMO_SCAN`              | ⬜       | Set to `true` locally to enable the mock document scanner. **Never set in production.** |
 
 > [!CAUTION]
@@ -331,7 +327,7 @@ Vercel will automatically detect Next.js. The defaults are correct:
 
 ### Step 3 — Set Environment Variables
 
-Add all variables from the [Environment Variables](#environment-variables) table above in the Vercel **Environment Variables** panel. Mark `SUPABASE_SERVICE_ROLE_KEY` and `OPENAI_API_KEY` as **server-only** (no `NEXT_PUBLIC_` prefix) so they are never bundled into the client.
+Add all variables from the [Environment Variables](#environment-variables) table above in the Vercel **Environment Variables** panel. Mark `SUPABASE_SERVICE_ROLE_KEY` as **server-only** (no `NEXT_PUBLIC_` prefix) so they are never bundled into the client.
 
 ### Step 4 — Deploy
 
@@ -352,7 +348,7 @@ Click **Deploy**. Vercel will build, optimise, and distribute the app globally v
 | ------------------------- | ------------------------------------------------------------------------------------------- |
 | Secret management         | Never commit `.env`; use Vercel environment variables for production secrets                |
 | Supabase RLS              | Row-Level Security policies enforce data isolation at the database level                    |
-| Server-only keys          | `SUPABASE_SERVICE_ROLE_KEY` and `OPENAI_API_KEY` are never exposed to the client bundle     |
+| Server-only keys          | `SUPABASE_SERVICE_ROLE_KEY` is never exposed to the client bundle                        |
 | OAuth redirect validation | Only allow-listed URLs in Supabase Auth can receive auth callbacks                          |
 | Maps token restriction    | Restrict `NEXT_PUBLIC_MAPBOX_TOKEN` by allowed URLs in the Mapbox account                   |
 | Demo scanner flag         | `ENABLE_DEMO_SCAN` must remain unset in production — it bypasses real document verification |
@@ -379,7 +375,7 @@ Paila directly addresses:
 
 - ✅ Smart discovery and booking of homestays, guides, and local experiences
 - ✅ Trust & safety through verified profiles and admin-moderated guide approvals
-- ✅ AI-powered multi-language support for tourists and locals
+- ✅ Free multi-language support (25 locales) for tourists and locals
 - ✅ Community impact visibility via the Impact Dashboard
 - ✅ Alignment with the **UNDP – NTB Sustainable Tourism Project**
 

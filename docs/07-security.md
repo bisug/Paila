@@ -29,7 +29,7 @@
 
 ## Secrets
 
-- `.env*` files are gitignored; `SUPABASE_SERVICE_ROLE_KEY`, `MAPBOX_SECRET_TOKEN`, `OPENAI_API_KEY` are server-only.
+- `.env*` files are gitignored; `SUPABASE_SERVICE_ROLE_KEY` and `MAPBOX_SECRET_TOKEN` are server-only.
 - Public tokens (`NEXT_PUBLIC_*`) ship to the browser — restrict them at the provider (Mapbox URL allow-list) and assume they are visible.
 - Never echo secrets into logs, chat, or commits. If a secret reaches a file, rotate it immediately.
 

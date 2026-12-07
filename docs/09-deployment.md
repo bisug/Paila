@@ -29,7 +29,7 @@ Vercel (Next.js 16 App Router, Node runtime). Supabase for data/auth/storage. Ma
    | ------------------------------- | --------------------------------------------------- |
    | `NEXT_PUBLIC_SUPABASE_URL`      | `SUPABASE_SERVICE_ROLE_KEY`                         |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `MAPBOX_SECRET_TOKEN`                               |
-   | `NEXT_PUBLIC_MAPBOX_TOKEN`      | `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` |
+   | `NEXT_PUBLIC_MAPBOX_TOKEN`      | —                                                    |
 
    **Do not set `ENABLE_DEMO_SCAN` in production** — it is hard-guarded to non-production builds anyway; belt and suspenders.
 
@@ -54,6 +54,6 @@ Vercel promotes builds atomically — roll back from the deployment list. Migrat
 
 ## Known production gaps
 
-- Image recognition has no provider wired (`/api/scan` → 501 without OpenAI config).
+- Image recognition has no provider wired (`/api/scan` → 501 in production).
 - Rate limiting is per-instance memory.
 - Payment flows (BookingModal wallet, transport tickets) are labelled prototypes — do not remove the disclosure until real providers are integrated.

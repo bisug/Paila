@@ -57,7 +57,7 @@ The app runs with **zero env vars**: `src/integrations/supabase/client.ts` provi
 
 ## Security (mandatory)
 
-- **Secrets**: never commit secrets; env vars only (`.env.local`, gitignored). `SUPABASE_SERVICE_ROLE_KEY` and `OPENAI_API_KEY` are server-only — never expose via `NEXT_PUBLIC_*` or client bundles. New server env reads go in `src/lib/server/` or route handlers, and must be added to `.env.example`.
+- **Secrets**: never commit secrets; env vars only (`.env.local`, gitignored). `SUPABASE_SERVICE_ROLE_KEY` is server-only — never expose via `NEXT_PUBLIC_*` or client bundles. New server env reads go in `src/lib/server/` or route handlers, and must be added to `.env.example`.
 - **Auth/authz**: every new route under `(app)`/`(admin)` inherits `src/proxy.ts` guards — verify it. Server actions must re-check auth server-side (`requireAdmin()` for admin paths); never trust client-supplied user IDs for ownership checks.
 - **RLS**: new tables need RLS policies in a migration; owner-only by default. Never use the service role key to bypass RLS on client-reachable paths.
 - **CSP**: keep `next.config.ts` strict; no new `unsafe-*` sources, no inline scripts. New external domains (maps, fonts, APIs) must be whitelisted explicitly.
