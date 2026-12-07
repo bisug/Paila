@@ -93,11 +93,16 @@ export default function GuidesIndex() {
     return showSavedOnly ? guides.filter((g) => isBookmarked(g.id)) : guides;
   }, [guides, showSavedOnly, isBookmarked]);
 
-  const usingMock = guides && guides.length === 0;
+  const verifiedIds = useMemo(() => new Set((guides ?? []).map((g) => g.id)), [guides]);
+  const visibleMockMerged = useMemo(
+    () => visibleMock.filter((g) => !verifiedIds.has(g.id)),
+    [visibleMock, verifiedIds],
+  );
   const emptyOnSavedFilter =
     showSavedOnly &&
-    ((usingMock && visibleMock.length === 0) ||
-      (!usingMock && guides !== null && visibleVerified.length === 0));
+    guides !== null &&
+    visibleVerified.length === 0 &&
+    visibleMockMerged.length === 0;
 
   return (
     <PageFrame className="md:px-6">
@@ -190,9 +195,9 @@ export default function GuidesIndex() {
         </div>
       )}
 
-      {usingMock && !emptyOnSavedFilter && (
+      {guides !== null && !error && visibleMockMerged.length > 0 && (
         <ul className="space-y-3">
-          {visibleMock.map((g) => {
+          {visibleMockMerged.map((g) => {
             const saved = isBookmarked(g.id);
             return (
               <li
@@ -211,7 +216,7 @@ export default function GuidesIndex() {
                     className="h-11 w-11 rounded-full object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-stone-900 truncate group-hover:text-terracotta transition-colors">
+                    <p className="font-semibold leading-snug text-stone-900 group-hover:text-terracotta transition-colors">
                       {g.name}
                     </p>
                     <p className="text-xs text-stone-500 flex items-center gap-1">
@@ -255,8 +260,8 @@ export default function GuidesIndex() {
         </ul>
       )}
 
-      {!usingMock && guides && guides.length > 0 && !emptyOnSavedFilter && (
-        <ul className="space-y-3">
+      {guides !== null && guides.length > 0 && visibleVerified.length > 0 && (
+        <ul className="space-y-3 mt-3">
           {visibleVerified.map((g) => {
             const saved = isBookmarked(g.id);
             return (
@@ -273,7 +278,7 @@ export default function GuidesIndex() {
                     {g.full_name?.[0]?.toUpperCase() ?? "G"}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-stone-900 truncate group-hover:text-terracotta transition-colors">
+                    <p className="font-semibold leading-snug text-stone-900 group-hover:text-terracotta transition-colors">
                       {g.full_name}
                     </p>
                     <p className="text-xs text-stone-500 flex items-center gap-1">
