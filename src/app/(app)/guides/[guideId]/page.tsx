@@ -91,11 +91,11 @@ export default function GuideProfile() {
   const waHref = `https://wa.me/${phoneDigits}?text=${waText}`;
 
   return (
-    <div className="px-4 md:px-6 py-5">
+    <div className="px-4 pt-5 pb-32 md:px-6 md:py-5 md:pb-8">
       <button
         type="button"
         onClick={() => (window.history.length > 1 ? router.back() : router.push("/guides"))}
-        className="inline-flex items-center gap-1.5 text-sm text-stone-600 hover:text-stone-900 mb-4"
+        className="inline-flex min-h-11 items-center gap-1.5 px-2 -ml-2 text-sm text-stone-600 hover:text-stone-900 mb-4"
         aria-label="Back"
       >
         <ArrowLeft size={16} />

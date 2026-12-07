@@ -296,7 +296,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-stone-50 px-4 py-8 xs:px-6">
+    <main className="min-h-dvh bg-stone-50 px-4 py-8 xs:px-6">
       <div className="absolute right-4 top-4">
         <LanguageSwitcher />
       </div>
@@ -582,6 +582,6 @@ export default function LoginPage() {
           Browse without account
         </button>
       </div>
-    </div>
+    </main>
   );
 }

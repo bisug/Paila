@@ -189,10 +189,10 @@ export default function BookingsPage() {
   });
 
   return (
-    <div className="min-h-dvh bg-background px-4 pt-5 pb-28 md:pb-8 md:max-w-2xl md:mx-auto">
+    <div className="min-h-dvh bg-background px-4 pt-5 pb-32 md:pb-8 md:max-w-2xl md:mx-auto">
       <Link
         href="/profile"
-        className="inline-flex items-center gap-1 text-sm font-medium text-stone-500 hover:text-stone-900"
+        className="inline-flex min-h-11 items-center gap-1 px-2 -ml-2 text-sm font-medium text-stone-500 hover:text-stone-900"
       >
         <ChevronLeft size={16} /> Profile
       </Link>
@@ -217,7 +217,7 @@ export default function BookingsPage() {
               setActiveTab("my");
               setStatusFilter("all");
             }}
-            className={`flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-bold transition-all ${
+            className={`flex min-h-11 items-center justify-center gap-2 whitespace-nowrap py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === "my"
                 ? "bg-card text-foreground shadow-xs ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground"
@@ -238,7 +238,12 @@ export default function BookingsPage() {
               setActiveTab("host");
               setStatusFilter("all");
             }}
-            className={`flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-bold transition-all ${
+            aria-label={
+              pendingHostCount > 0
+                ? `Host Reservations, ${pendingHostCount} pending`
+                : "Host Reservations"
+            }
+            className={`flex min-h-11 items-center justify-center gap-2 whitespace-nowrap py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === "host"
                 ? "bg-card text-foreground shadow-xs ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground"
@@ -248,7 +253,7 @@ export default function BookingsPage() {
             <span>Host Reservations</span>
             {pendingHostCount > 0 && (
               <span className="rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.2">
-                {pendingHostCount} pending
+                {pendingHostCount}
               </span>
             )}
           </button>
@@ -264,7 +269,7 @@ export default function BookingsPage() {
               key={filter}
               type="button"
               onClick={() => setStatusFilter(filter)}
-              className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors capitalize ${
+              className={`inline-flex min-h-11 items-center rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors capitalize ${
                 isSelected
                   ? "bg-foreground text-background"
                   : "bg-muted text-muted-foreground hover:bg-muted/80"

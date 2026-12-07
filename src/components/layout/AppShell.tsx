@@ -19,7 +19,6 @@ import {
   MobileBottomNav,
   MobileDrawer,
   MobileHeader,
-  MobileSosFab,
 } from "@/components/layout/AppShellNavigation";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -134,12 +133,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       <MobileBottomNav pathname={pathname} t={t} />
-
-      <MobileSosFab
-        t={t}
-        onOpenSos={() => setSosOpen(true)}
-        isDetail={pathname.startsWith("/hotels/") && pathname !== "/hotels"}
-      />
 
       {sidebarOpen && (
         <MobileDrawer

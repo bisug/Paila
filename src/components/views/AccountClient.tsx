@@ -81,11 +81,11 @@ export function AccountClient({ user }: { user: User }) {
   }
 
   return (
-    <div className="min-h-dvh bg-background px-4 md:px-8 pt-5 pb-28 md:py-8">
+    <div className="min-h-dvh bg-background px-4 pt-5 pb-32 md:px-8 md:py-8">
       {/* Back button */}
       <Link
         href="/profile"
-        className="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground mb-6 transition-colors"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground mb-6 transition-colors"
       >
         <ArrowLeft size={16} />
         Back to Menu

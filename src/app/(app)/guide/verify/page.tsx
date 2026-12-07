@@ -171,7 +171,7 @@ export default function GuideVerifyPage() {
   }
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-6 pb-24">
+    <div className="max-w-lg mx-auto px-4 pt-6 pb-32 md:pb-8">
       <Link
         href="/"
         className="inline-flex min-h-11 items-center gap-1 text-sm text-stone-500 mb-4 hover:text-stone-700"

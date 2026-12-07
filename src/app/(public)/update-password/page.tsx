@@ -66,7 +66,7 @@ export default function UpdatePasswordPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-stone-50 px-4 py-8 xs:px-6">
+    <main className="min-h-dvh bg-stone-50 px-4 py-8 xs:px-6">
       <div className="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-md flex-col justify-center">
         <div className="mb-7 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-card bg-terracotta shadow-float">
@@ -156,6 +156,6 @@ export default function UpdatePasswordPage() {
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 }

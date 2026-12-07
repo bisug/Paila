@@ -68,7 +68,8 @@ function SuccessContent() {
     return (
       <div className="min-h-dvh grid place-items-center px-4 text-center">
         <div>
-          <p className="text-stone-600">{error}</p>
+          <h1 className="text-h1 font-bold text-stone-900">Booking</h1>
+          <p className="mt-2 text-stone-600">{error}</p>
           <Link
             href="/profile/bookings"
             className="mt-4 inline-block rounded-xl bg-terracotta px-4 py-3 text-sm font-bold text-white"
@@ -85,7 +86,8 @@ function SuccessContent() {
       return (
         <div className="min-h-dvh grid place-items-center px-4 text-center">
           <div>
-            <p className="text-stone-600">We couldn't find that booking.</p>
+            <h1 className="text-h1 font-bold text-stone-900">Booking</h1>
+            <p className="mt-2 text-stone-600">We couldn't find that booking.</p>
             <Link
               href="/profile/bookings"
               className="mt-4 inline-block rounded-xl bg-terracotta px-4 py-3 text-sm font-bold text-white"

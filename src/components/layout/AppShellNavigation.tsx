@@ -568,31 +568,6 @@ export function MobileHeader({
   );
 }
 
-export function MobileSosFab({
-  t,
-  onOpenSos,
-  isDetail = false,
-}: {
-  t: TFunction;
-  onOpenSos: () => void;
-  isDetail?: boolean;
-}) {
-  return (
-    <button
-      onClick={onOpenSos}
-      className="md:hidden landscape-hide fixed right-4 z-40 h-13 w-13 grid place-items-center rounded-full bg-red-600 text-white shadow-float ring-2 ring-red-100 hover:bg-red-700 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-red-400"
-      aria-label={t("actions.sos")}
-      style={{
-        bottom: isDetail
-          ? "calc(9.5rem + max(0px, env(safe-area-inset-bottom)))"
-          : "calc(4.75rem + max(0px, env(safe-area-inset-bottom)))",
-      }}
-    >
-      <Shield size={20} strokeWidth={2.4} />
-    </button>
-  );
-}
-
 export function MobileBottomNav({ pathname, t }: ShellNavProps) {
   const items = [
     ...navItems,

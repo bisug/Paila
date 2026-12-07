@@ -921,7 +921,6 @@ function LocalEventsSection({
 
   const now = Date.now();
   const upcoming = useMemo(() => {
-    if (!mounted) return [];
     const list = LOCAL_EVENTS.map((e) => ({
       ...e,
       distanceKm: calculateDistance(currentLocation, { lat: e.lat, lng: e.lng }),
@@ -995,7 +994,7 @@ function LocalEventsSection({
     setLastDismissed(null);
   };
 
-  if (!mounted || upcoming.length === 0) return null;
+  if (upcoming.length === 0) return null;
 
   return (
     <div className="mt-6 mb-2">
@@ -1142,7 +1141,7 @@ function LocalEventsSection({
             )}
             <Link
               href="/preferences"
-              className="inline-flex items-center gap-1 text-xs font-bold text-terracotta hover:underline"
+              className="inline-flex min-h-11 items-center gap-1 px-2 -mr-2 text-xs font-bold text-terracotta hover:underline"
             >
               <span>Manage hidden events</span>
               <ChevronRight size={13} />
@@ -1745,7 +1744,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
       )}
 
       {/* ── Feed content ───────────────────────────────────────────────── */}
-      <div className="px-4 pt-7 pb-28 md:px-8 md:pt-9 md:pb-9 space-y-8">
+      <div className="px-4 pt-7 pb-32 md:px-8 md:pt-9 md:pb-9 space-y-8">
         {!search && recommendations.length > 0 && (
           <section>
             <div className="flex items-end justify-between gap-4 mb-4">
@@ -1840,7 +1839,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                   {interests.length > 0 && (
                     <Link
                       href="/onboarding/interests"
-                      className="text-xs font-bold uppercase tracking-wider text-terracotta hover:underline"
+                      className="inline-flex min-h-11 items-center px-2 -mr-2 text-xs font-bold uppercase tracking-wider text-terracotta hover:underline"
                     >
                       Edit interests
                     </Link>
