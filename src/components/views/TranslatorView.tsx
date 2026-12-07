@@ -357,31 +357,59 @@ export function TranslatorView() {
       return;
     }
 
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = voiceCode;
-      utterance.rate = 0.95;
+    const speakNow = () => {
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = voiceCode;
+        utterance.rate = 0.95;
 
-      const voices = window.speechSynthesis.getVoices() ?? [];
-      const matchedVoice =
-        voices.find((v) => v.lang.toLowerCase() === voiceCode.toLowerCase()) ||
-        voices.find((v) => v.lang.toLowerCase().startsWith(voiceCode.split("-")[0].toLowerCase()));
+        const voices = window.speechSynthesis.getVoices() ?? [];
+        const matchedVoice =
+          voices.find((v) => v.lang.toLowerCase() === voiceCode.toLowerCase()) ||
+          voices.find((v) =>
+            v.lang.toLowerCase().startsWith(voiceCode.split("-")[0].toLowerCase()),
+          );
 
-      if (matchedVoice) {
-        utterance.voice = matchedVoice;
-      }
+        if (matchedVoice) {
+          utterance.voice = matchedVoice;
+        }
 
-      utterance.onerror = (e) => {
-        console.warn("Speech synthesis error, falling back", e);
+        utterance.onerror = (e) => {
+          // cancel() before a new utterance fires 'interrupted' on the old
+          // one — that is not a failure and must not trigger the fallback.
+          if (e.error === "interrupted" || e.error === "canceled") return;
+          console.warn("Speech synthesis error, falling back", e);
+          playGoogleTts(text, fallbackTtsLang);
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (error) {
+        console.warn("Speech synthesis failed, falling back", error);
         playGoogleTts(text, fallbackTtsLang);
-      };
+      }
+    };
 
-      window.speechSynthesis.speak(utterance);
-    } catch (error) {
-      console.warn("Speech synthesis failed, falling back", error);
-      playGoogleTts(text, fallbackTtsLang);
+    // Chrome populates getVoices() asynchronously; speaking before voices
+    // load errors out. Wait once for voiceschanged (bounded), then speak or
+    // fall straight through to Google TTS if no voices exist at all.
+    if (window.speechSynthesis.getVoices().length > 0) {
+      speakNow();
+      return;
     }
+    let settled = false;
+    const trySpeak = () => {
+      if (settled) return;
+      settled = true;
+      window.speechSynthesis.removeEventListener("voiceschanged", trySpeak);
+      if (window.speechSynthesis.getVoices().length > 0) {
+        speakNow();
+      } else {
+        playGoogleTts(text, fallbackTtsLang);
+      }
+    };
+    window.speechSynthesis.addEventListener("voiceschanged", trySpeak);
+    setTimeout(trySpeak, 800);
   }
 
   // Fallback speech via Google TTS audio endpoint with graceful phonetic tone degradation
@@ -393,9 +421,9 @@ export function TranslatorView() {
 
     try {
       audioRef.current?.pause();
-      const url =
-        "https://translate.google.com/translate_tts" +
-        `?ie=UTF-8&client=tw-ob&q=${encodeURIComponent(text)}&tl=${encodeURIComponent(ttsLang)}`;
+      // Same-origin /api/tts proxy: direct cross-origin Google TTS audio is
+      // blocked in browsers by CSP media-src and Chrome ORB.
+      const url = `/api/tts?text=${encodeURIComponent(text)}&tl=${encodeURIComponent(ttsLang)}`;
       const audio = new Audio(url);
       audioRef.current = audio;
       audio.play().catch((err) => {
