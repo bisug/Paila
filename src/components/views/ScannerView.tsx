@@ -28,6 +28,7 @@ import {
   PhoneCall,
 } from "lucide-react";
 import { toast } from "sonner";
+import Image from "next/image";
 import { type LedgerTab, pine } from "@/lib/data";
 import {
   verifyPermitQrPayload,
@@ -441,11 +442,13 @@ export function ScannerView() {
 
         {/* Fallback image when not scanning */}
         {!isScanning && (
-          <img
-            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"
+          <Image
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
             alt=""
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover opacity-20"
+            fill
+            sizes="(max-width: 768px) 100vw, 1200px"
+            quality={60}
+            className="object-cover opacity-20"
           />
         )}
 

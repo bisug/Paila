@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   images: {
+    // Allow lower qualities for decorative/opacity-washed images (Q3/Q4);
+    // Next 16 coerces anything not allow-listed to the closest value (75).
+    qualities: [50, 60, 75],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "*.supabase.co" },
