@@ -94,9 +94,23 @@ export default function GuidesIndex() {
   }, [guides, showSavedOnly, isBookmarked]);
 
   const verifiedIds = useMemo(() => new Set((guides ?? []).map((g) => g.id)), [guides]);
+  const verifiedKeys = useMemo(
+    () =>
+      new Set(
+        (guides ?? []).map(
+          (g) => `${g.full_name.trim().toLowerCase()}|${g.place.trim().toLowerCase()}`,
+        ),
+      ),
+    [guides],
+  );
   const visibleMockMerged = useMemo(
-    () => visibleMock.filter((g) => !verifiedIds.has(g.id)),
-    [visibleMock, verifiedIds],
+    () =>
+      visibleMock.filter(
+        (g) =>
+          !verifiedIds.has(g.id) &&
+          !verifiedKeys.has(`${g.name.trim().toLowerCase()}|${g.place.trim().toLowerCase()}`),
+      ),
+    [visibleMock, verifiedIds, verifiedKeys],
   );
   const emptyOnSavedFilter =
     showSavedOnly &&
