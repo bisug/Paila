@@ -68,6 +68,8 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 - Agent guide consolidated into root `AGENTS.md` as the single tracked guide (`.agent/` copy removed; root no longer gitignored).
 - CI split into parallel checks/build/e2e jobs (e2e matrixed per browser project) with a shared Bun setup composite action, Bun package caching, conditional Playwright browser installs, per-job timeouts, and PR-only run cancellation.
 - Dependency audit: replaced `sonner` with an in-house toast (`src/lib/toast.ts` + `components/ui/sonner.tsx` Toaster, same `toast.success/error` API at all call sites); no other dead dependencies found.
+- Dependencies updated to latest (Next 16.5.1, maplibre-gl 6.21, lucide-react 1.88, supabase-js 2.120, i18next 27.2.11, Radix patches, Playwright 1.65.2); `oxlint`/`oxfmt` stay pinned because newer Oxc binaries SIGILL on pre-BMI2 CPUs (verified locally).
+- Replaced `@tanstack/react-query` with an in-house query cache + hooks (`src/lib/query-cache.ts`, `src/hooks/use-query.ts`) powering the map subtree's queries and checkpoint mutations; `QueryClientProvider` removed.
 - Hotel catalog moved into the `src/lib/data` barrel (`@/lib/hotels` → `@/lib/data`); thin routes (hotels, talk, transport, scan, impact) converted to server pages carrying their own metadata, removing title-only `layout.tsx` files; hotel detail pages set per-hotel titles.
 
 ### Fixed

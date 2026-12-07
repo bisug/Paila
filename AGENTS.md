@@ -33,7 +33,8 @@ outrank docs — fix stale docs you relied on, in the same change.
   `src/components/ui/` (extend shadcn/Radix variants, never fork), server actions
   `src/lib/actions/`, server-only helpers `src/lib/server/`, hooks `src/hooks/`, `@/*`
   alias. Server Components by default; `"use client"` only for interaction/browser APIs.
-  Server state is TanStack Query — no global client store for it. New routes: thin
+  Server state uses the tiny cache in `src/lib/query-cache.ts` via `src/hooks/use-query.ts`
+  (`useQuery`/`useMutation`) — no global client store for it. New routes: thin
   server `page.tsx` (metadata/data) → `components/views/<Feature>View`; no title-only
   layouts; split giant views by job when touched (logic→`lib/`+test, state→`hooks/`).
   New features may colocate under `src/features/<domain>/`; actions stay in `lib/actions/`.
