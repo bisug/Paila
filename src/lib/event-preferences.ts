@@ -7,7 +7,7 @@ import { INTEREST_LABELS } from "@/lib/interests";
  */
 export type EventCategory = string;
 
-export const INTEREST_TO_EVENT_CATEGORIES: Record<InterestId, EventCategory[]> = {
+const INTEREST_TO_EVENT_CATEGORIES: Record<InterestId, EventCategory[]> = {
   trekking: ["Adventure", "Sports"],
   temples: ["Religious", "Cultural"],
   monasteries: ["Religious", "Cultural"],
@@ -46,7 +46,7 @@ export function loadEventPrefs(): EventPrefs {
   }
 }
 
-export function saveEventPrefs(prefs: EventPrefs): void {
+function saveEventPrefs(prefs: EventPrefs): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
@@ -153,12 +153,12 @@ function recencyBoost(startsAt: number, now: number): number {
   return Math.max(0, 1 - days / 30); // soft boost for events within ~30 days
 }
 
-export type ScorableEvent = {
+type ScorableEvent = {
   category: EventCategory;
   startsAt: number;
 };
 
-export function scoreEvent(
+function scoreEvent(
   event: ScorableEvent,
   prefs: EventPrefs,
   interests: InterestId[],

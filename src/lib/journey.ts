@@ -149,13 +149,6 @@ export const journeyStages: JourneyStage[] = [
 
 export const journeyTitle = "Tribhuvan Airport → Ghandruk";
 export const journeySubtitle = "8-day Kathmandu Valley & Annapurna foothills";
-export const journeyTotals = {
-  days: 8,
-  stages: journeyStages.length,
-  startLabel: "Kathmandu (TIA)",
-  endLabel: "Ghandruk",
-};
-
 export function getActivitiesForStage(stage: JourneyStage) {
   return stage.activityIds
     .map((id) => experiences.find((e) => e.id === id))

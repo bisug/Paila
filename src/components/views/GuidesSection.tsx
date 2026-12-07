@@ -2,6 +2,7 @@ import { BadgeCheck, ChevronRight, MessageCircle, Phone, Star } from "lucide-rea
 import Link from "next/link";
 import { guides, milestones } from "@/lib/data";
 import { calculateDistance } from "@/lib/location";
+import { whatsAppLink } from "@/lib/phone";
 
 interface GuidesSectionProps {
   currentLocation: { lat: number; lng: number };
@@ -41,11 +42,7 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
         tabIndex={0}
       >
         {sorted.map((g) => {
-          const phoneDigits = g.phone.replace(/\D/g, "");
-          const waText = encodeURIComponent(
-            `Namaste ${g.name}, I found you on Paila and would like to ask about a guided tour around ${g.place}.`,
-          );
-          const waHref = `https://wa.me/${phoneDigits}?text=${waText}`;
+          const waHref = whatsAppLink(g.phone, g.name, g.place);
           const telHref = `tel:${g.phone}`;
           const distanceLabel = Number.isFinite(g.distance)
             ? g.distance < 1

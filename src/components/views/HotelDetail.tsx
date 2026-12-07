@@ -19,10 +19,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { checkoutHotel } from "@/lib/actions/bookings";
 import { toast } from "sonner";
 
-function imageSrc(image: Hotel["images"][number]) {
-  return image;
-}
-
 function todayPlus(days: number): string {
   const d = new Date();
   d.setDate(d.getDate() + days);
@@ -89,7 +85,7 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
       <div className="relative">
         <div className="relative aspect-[16/10] md:aspect-[16/7] overflow-hidden bg-muted">
           <Image
-            src={imageSrc(hotel.images[activeImg])}
+            src={hotel.images[activeImg]}
             alt={`${hotel.name} in ${hotel.location}, photo ${activeImg + 1} of ${hotel.images.length}`}
             fill
             sizes="100vw"

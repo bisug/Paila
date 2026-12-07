@@ -31,7 +31,7 @@ export const PHRASE_CATEGORIES: { label: string; phrases: string[] }[] = [
   },
 ];
 
-export const LOCAL_TRANSLATIONS: Partial<Record<TranslatorLangKey, Record<string, string>>> = {
+const LOCAL_TRANSLATIONS: Partial<Record<TranslatorLangKey, Record<string, string>>> = {
   mai: {
     "Where is the trail?": "बाटो कतय अछि? (Bato katay achhi?)",
     "Thank you": "धन्यवाद (Dhanyabad)",

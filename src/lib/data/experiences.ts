@@ -4,7 +4,7 @@ import gurungCookingImg from "@/assets/experiences/gurung-cooking.jpg";
 import ghandrukVillageImg from "@/assets/experiences/ghandruk-village.jpg";
 import amaSitaKitchenImg from "@/assets/experiences/ama-sita-kitchen.jpg";
 
-export type ExperienceCategory = "Food" | "Trekking" | "Culture" | "Wellness";
+type ExperienceCategory = "Food" | "Trekking" | "Culture" | "Wellness";
 export type SpotId = "pokhara" | "sarangkot" | "ghandruk";
 export type ExperienceDepth = "signature" | "deeper" | "insider";
 export type ImageSource = string | StaticImageData;

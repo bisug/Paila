@@ -15,10 +15,6 @@ import { LOCAL_EVENTS, type LocalEvent } from "@/components/views/HomeFeed";
 
 type FilterMode = "all" | "category" | "location";
 
-function imageSrc(image: LocalEvent["image"]) {
-  return image;
-}
-
 export default function PreferencesPage() {
   const [mounted, setMounted] = useState(false);
   const [prefs, setPrefs] = useState<EventPrefs>({ counts: {}, lastUpdated: 0 });
@@ -394,7 +390,7 @@ function PrefGroup({
           {events.map((ev) => (
             <li key={`${label}-${ev.id}`} className="flex items-center gap-2 px-3 py-2">
               <Image
-                src={imageSrc(ev.image)}
+                src={ev.image}
                 alt=""
                 width={36}
                 height={36}

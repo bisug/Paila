@@ -12,10 +12,6 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { hotels, type Hotel } from "@/lib/hotels";
 
-function imageSrc(image: Hotel["images"][number]) {
-  return image;
-}
-
 export function HotelsList() {
   const { t } = useTranslation();
   const [district, setDistrict] = useState<string>("all");
@@ -261,7 +257,7 @@ function HotelCard({ hotel, priority = false }: { hotel: Hotel; priority?: boole
     >
       <div className="relative aspect-[16/11] overflow-hidden bg-muted">
         <Image
-          src={imageSrc(hotel.images[0])}
+          src={hotel.images[0]}
           alt={hotel.name}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"

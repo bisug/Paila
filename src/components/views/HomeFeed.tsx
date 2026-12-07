@@ -156,10 +156,6 @@ export type LocalEvent = {
   image: ImageSource;
 };
 
-function imageSrc(image: ImageSource) {
-  return image;
-}
-
 export const LOCAL_EVENTS: LocalEvent[] = [
   {
     id: 1,
@@ -1065,7 +1061,7 @@ function LocalEventsSection({
                   >
                     <div className="relative h-16">
                       <Image
-                        src={imageSrc(ev.image)}
+                        src={ev.image}
                         alt=""
                         fill
                         sizes="160px"
@@ -1202,7 +1198,7 @@ function LocalEventsSection({
             >
               <div className="relative h-32">
                 <Image
-                  src={imageSrc(ev.image)}
+                  src={ev.image}
                   alt={ev.title}
                   fill
                   sizes="280px"
@@ -1304,7 +1300,7 @@ function FeaturedCard({
     <article className="overflow-hidden rounded-2xl bg-white shadow-card border border-stone-100 md:flex md:flex-row transition-shadow hover:shadow-card-md">
       <div className="relative h-44 xs:h-48 sm:h-52 md:h-auto md:w-5/12 w-full md:min-h-[220px]">
         <Image
-          src={imageSrc(experience.image)}
+          src={experience.image}
           alt={experience.title}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
@@ -1378,7 +1374,7 @@ function ExperienceCard({
     >
       <div className="relative aspect-4/3 w-full">
         <Image
-          src={imageSrc(experience.image)}
+          src={experience.image}
           alt={experience.title}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
@@ -1771,7 +1767,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                   >
                     <div className="w-24 h-24 shrink-0 relative">
                       <Image
-                        src={imageSrc(rec.experience.image)}
+                        src={rec.experience.image}
                         alt={rec.experience.title}
                         fill
                         sizes="96px"

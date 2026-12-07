@@ -1,6 +1,6 @@
-export type EmergencyContactTone = "police" | "medical" | "fire" | "mountain" | "support";
+type EmergencyContactTone = "police" | "medical" | "fire" | "mountain" | "support";
 
-export type EmergencyContact = {
+type EmergencyContact = {
   id: string;
   label: string;
   number: string;
@@ -22,7 +22,7 @@ export type SosLocation = {
   accuracyMeters?: number;
 };
 
-export type SosIncidentStatus = "queued-offline" | "ready-to-send";
+type SosIncidentStatus = "queued-offline" | "ready-to-send";
 
 export type SosIncident = {
   id: string;
@@ -44,7 +44,7 @@ export const SOS_STORAGE_KEYS = {
   incidents: "paila:sos:incidents",
 } as const;
 
-export const SAFETY_CHECKIN_WINDOW_HOURS = 24;
+const SAFETY_CHECKIN_WINDOW_HOURS = 24;
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -167,7 +167,7 @@ export function createSosIncident({
   };
 }
 
-export function buildSosMessage({
+function buildSosMessage({
   contact,
   location,
   checkIn,

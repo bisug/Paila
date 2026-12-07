@@ -108,7 +108,7 @@ export const INTEREST_LABELS: Record<InterestId, string> = Object.fromEntries(
   INTERESTS.map((i) => [i.id, i.label]),
 ) as Record<InterestId, string>;
 
-export function scoreExperience(exp: Experience, interests: InterestId[]): number {
+function scoreExperience(exp: Experience, interests: InterestId[]): number {
   if (!interests.length) return 0;
   const hay =
     `${exp.title} ${exp.subtitle} ${exp.place} ${exp.category} ${exp.badge}`.toLowerCase();

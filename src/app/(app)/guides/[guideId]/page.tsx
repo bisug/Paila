@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { guides as mockGuides } from "@/lib/data";
 import { useGuideBookmarks } from "@/hooks/use-guide-bookmarks";
+import { whatsAppLink } from "@/lib/phone";
 
 type VerifiedRow = {
   id: string;
@@ -84,11 +85,7 @@ export default function GuideProfile() {
   const image = mock?.image;
   const initial = name?.[0]?.toUpperCase() ?? "G";
   const phone = mock?.phone ?? verified?.phone;
-  const phoneDigits = phone?.replace(/\D/g, "") ?? "";
-  const waText = encodeURIComponent(
-    `Namaste ${name}, I found you on Paila and would like to ask about a guided tour around ${place}.`,
-  );
-  const waHref = `https://wa.me/${phoneDigits}?text=${waText}`;
+  const waHref = phone ? whatsAppLink(phone, name, place) : "";
 
   return (
     <div className="px-4 pt-5 pb-32 md:px-6 md:py-5 md:pb-8">

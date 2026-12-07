@@ -1,7 +1,7 @@
 // Digital Trekking Permits for Nepal (TIMS, ACAP, Sagarmatha, Langtang)
 // Uses native Web Crypto API for zero-roundtrip offline cryptographic authentication.
 
-export type PermitType = "TIMS_INDIVIDUAL" | "TIMS_GUIDED" | "ACAP" | "SNP" | "LNP";
+type PermitType = "TIMS_INDIVIDUAL" | "TIMS_GUIDED" | "ACAP" | "SNP" | "LNP";
 
 export type TrekkingPermit = {
   id: string;

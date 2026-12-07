@@ -231,9 +231,6 @@ body {
 .pb-safe {
   padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
 }
-.pt-safe {
-  padding-top: max(0px, env(safe-area-inset-top));
-}
 
 button,
 input,
@@ -258,14 +255,8 @@ select {
   .landscape-header {
     height: 2.75rem !important;
   }
-  .landscape-logo-hide {
-    display: none !important;
-  }
   .landscape-show-flex {
     display: flex !important;
-  }
-  .landscape-show-block {
-    display: block !important;
   }
 }
 
@@ -287,11 +278,6 @@ select {
   border-radius: 10px;
 }
 
-@keyframes slow-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 @keyframes soft-pulse {
   0%,
   100% {
@@ -314,14 +300,6 @@ select {
     transform: scale(1.02);
   }
 }
-@keyframes path-glow {
-  from {
-    stroke-dashoffset: 22;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
 @keyframes mic-ring {
   0% {
     transform: scale(0.9);
@@ -332,17 +310,11 @@ select {
     opacity: 0;
   }
 }
-.animate-slow-spin {
-  animation: slow-spin 1.8s linear infinite;
-}
 .animate-soft-pulse {
   animation: soft-pulse 2.2s ease-in-out infinite;
 }
 .animate-scan-corners {
   animation: scan-corners 2.6s ease-in-out infinite;
-}
-.animate-path-glow {
-  animation: path-glow 1.8s linear infinite;
 }
 .animate-mic-ring::before,
 .animate-mic-ring::after {

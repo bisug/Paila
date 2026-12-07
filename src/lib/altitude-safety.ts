@@ -1,9 +1,9 @@
 // Himalayan High-Altitude & Acclimatization Safety Engine
 // Based on Wilderness Medical Society (WMS) & UIAA High-Altitude Clinical Guidelines.
 
-export type AltitudeTier = "moderate" | "high" | "very_high" | "extreme";
+type AltitudeTier = "moderate" | "high" | "very_high" | "extreme";
 
-export type AltitudeSafetyProfile = {
+type AltitudeSafetyProfile = {
   altitudeMeters: number;
   altitudeFeet: number;
   tier: AltitudeTier;

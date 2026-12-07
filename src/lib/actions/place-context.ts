@@ -4,7 +4,7 @@ import { createChatCompletion, hasAiProvider } from "@/lib/server/ai";
 import { getElevationMeters } from "@/lib/server/osm";
 import { assertLatLng, enforceMapRateLimit, sanitizePlaceName } from "@/lib/server/maps-guardrails";
 
-export type PlaceContext = {
+type PlaceContext = {
   elevationMeters: number | null;
   topography: string;
   climate: string;

@@ -6,7 +6,7 @@ import {
   normalizeRadiusMeters,
 } from "@/lib/server/maps-guardrails";
 
-export type NearbyPlace = {
+type NearbyPlace = {
   id: string;
   name: string;
   address: string;

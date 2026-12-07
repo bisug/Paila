@@ -12,7 +12,7 @@ type ChatCompletionOptions = {
   timeoutMs?: number;
 };
 
-export type ChatCompletionResult = {
+type ChatCompletionResult = {
   content: string | null;
   status: number;
   error: string | null;

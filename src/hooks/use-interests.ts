@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { InterestId } from "@/lib/interests";
 
-export type InterestsState = {
+type InterestsState = {
   loading: boolean;
   authed: boolean;
   onboarded: boolean;

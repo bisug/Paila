@@ -5,12 +5,6 @@ type Bucket = {
 
 const buckets = new Map<string, Bucket>();
 
-export function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) throw new Error(`Missing ${name}`);
-  return value;
-}
-
 export function getClientKey(request: Request, scope: string): string {
   return clientKeyFromHeaders(scope, request.headers);
 }

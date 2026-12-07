@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 export type RoleType = "admin" | "host" | "guide" | "verifier" | "traveller";
 
-export type UserRolesState = {
+type UserRolesState = {
   loading: boolean;
   signedIn: boolean;
   user: User | null;
@@ -44,7 +44,7 @@ const initial: UserRolesState = {
   refresh: async () => {},
 };
 
-export const ROLE_CHANGED_EVENT = "paila_role_changed";
+const ROLE_CHANGED_EVENT = "paila_role_changed";
 
 export function useUserRoles(): UserRolesState {
   const [state, setState] = useState<UserRolesState>(initial);

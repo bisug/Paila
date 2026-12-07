@@ -78,7 +78,7 @@ export async function translateText(
 }
 
 /** Pull the joined translated sentence out of the gtx response shape. */
-export function extractTranslation(data: unknown): string {
+function extractTranslation(data: unknown): string {
   const segments = (data as Array<unknown> | null)?.[0];
   if (!Array.isArray(segments)) return "";
   return segments

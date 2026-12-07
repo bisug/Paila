@@ -3,8 +3,8 @@ import type { SpotId } from "@/lib/data";
 
 const STORAGE_KEY = "paila:visits:v1";
 
-export type VisitRecord = { count: number; lastVisitedAt: string };
-export type VisitMap = Record<SpotId, VisitRecord>;
+type VisitRecord = { count: number; lastVisitedAt: string };
+type VisitMap = Record<SpotId, VisitRecord>;
 
 // Realistic seed so reviewers see the feature working immediately on first load.
 const SEED: VisitMap = {

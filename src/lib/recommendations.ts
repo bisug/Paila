@@ -23,7 +23,7 @@ export function recommendFor(spotId: SpotId, visitCount: number): Experience | u
   );
 }
 
-export type SpotRecommendation = {
+type SpotRecommendation = {
   spotId: SpotId;
   spotLabel: string;
   visitCount: number;
