@@ -2,30 +2,50 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 import enUS from "@/locales/en-US/common.json";
-import enGB from "@/locales/en-GB/common.json";
-import ne from "@/locales/ne/common.json";
-import hi from "@/locales/hi/common.json";
-import mai from "@/locales/mai/common.json";
-import bho from "@/locales/bho/common.json";
-import newa from "@/locales/new/common.json";
-import thl from "@/locales/thl/common.json";
-import zhCN from "@/locales/zh-CN/common.json";
-import ar from "@/locales/ar/common.json";
-import es from "@/locales/es/common.json";
-import fr from "@/locales/fr/common.json";
-import ja from "@/locales/ja/common.json";
-import de from "@/locales/de/common.json";
-import ko from "@/locales/ko/common.json";
-import ptBR from "@/locales/pt-BR/common.json";
-import ru from "@/locales/ru/common.json";
-import it from "@/locales/it/common.json";
-import bn from "@/locales/bn/common.json";
-import ta from "@/locales/ta/common.json";
-import ur from "@/locales/ur/common.json";
-import th from "@/locales/th/common.json";
-import id from "@/locales/id/common.json";
-import vi from "@/locales/vi/common.json";
-import bo from "@/locales/bo/common.json";
+
+// Only the fallback locale ships in the initial bundle. Every other locale is
+// fetched as its own chunk the first time it is selected.
+const localeLoaders: Record<string, () => Promise<{ default: Record<string, unknown> }>> = {
+  "en-GB": () => import("@/locales/en-GB/common.json"),
+  ne: () => import("@/locales/ne/common.json"),
+  hi: () => import("@/locales/hi/common.json"),
+  mai: () => import("@/locales/mai/common.json"),
+  bho: () => import("@/locales/bho/common.json"),
+  new: () => import("@/locales/new/common.json"),
+  thl: () => import("@/locales/thl/common.json"),
+  bo: () => import("@/locales/bo/common.json"),
+  bn: () => import("@/locales/bn/common.json"),
+  ta: () => import("@/locales/ta/common.json"),
+  ur: () => import("@/locales/ur/common.json"),
+  "zh-CN": () => import("@/locales/zh-CN/common.json"),
+  ja: () => import("@/locales/ja/common.json"),
+  ko: () => import("@/locales/ko/common.json"),
+  th: () => import("@/locales/th/common.json"),
+  id: () => import("@/locales/id/common.json"),
+  vi: () => import("@/locales/vi/common.json"),
+  ar: () => import("@/locales/ar/common.json"),
+  es: () => import("@/locales/es/common.json"),
+  "pt-BR": () => import("@/locales/pt-BR/common.json"),
+  fr: () => import("@/locales/fr/common.json"),
+  it: () => import("@/locales/it/common.json"),
+  de: () => import("@/locales/de/common.json"),
+  ru: () => import("@/locales/ru/common.json"),
+};
+
+const loadedLocales = new Set<string>(["en-US"]);
+
+async function loadLocale(code: string): Promise<void> {
+  if (loadedLocales.has(code)) return;
+  const loader = localeLoaders[code];
+  if (!loader) return;
+  loadedLocales.add(code);
+  try {
+    const mod = await loader();
+    i18n.addResourceBundle(code, "common", mod.default, true, true);
+  } catch {
+    loadedLocales.delete(code);
+  }
+}
 
 export const LANGUAGES = [
   { code: "en-US", label: "English (US)", flag: "🇺🇸", rtl: false },
@@ -79,32 +99,8 @@ if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({
     resources: {
       "en-US": { common: enUS },
-      "en-GB": { common: enGB },
-      ne: { common: ne },
-      hi: { common: hi },
-      mai: { common: mai },
-      bho: { common: bho },
-      new: { common: newa },
-      thl: { common: thl },
-      "zh-CN": { common: zhCN },
-      ar: { common: ar },
-      es: { common: es },
-      fr: { common: fr },
-      ja: { common: ja },
-      de: { common: de },
-      ko: { common: ko },
-      "pt-BR": { common: ptBR },
-      ru: { common: ru },
-      it: { common: it },
-      bn: { common: bn },
-      ta: { common: ta },
-      ur: { common: ur },
-      th: { common: th },
-      id: { common: id },
-      vi: { common: vi },
-      bo: { common: bo },
     },
-    lng: detectInitialLang(),
+    lng: "en-US",
     fallbackLng: "en-US",
     defaultNS: "common",
     ns: ["common"],
@@ -113,8 +109,13 @@ if (!i18n.isInitialized) {
   });
 }
 
+const initialLang = detectInitialLang();
+if (initialLang !== "en-US") {
+  void loadLocale(initialLang).then(() => void i18n.changeLanguage(initialLang));
+}
+
 export function setLanguage(code: LangCode) {
-  i18n.changeLanguage(code);
+  void loadLocale(code).then(() => void i18n.changeLanguage(code));
   if (typeof window !== "undefined") {
     try {
       localStorage.setItem(STORAGE_KEY, code);
