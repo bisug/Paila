@@ -29,7 +29,7 @@ type SurfaceProps = {
 };
 
 export function PageFrame({ children, className }: PageFrameProps) {
-  return <div className={cn("px-4 py-6 md:px-8", className)}>{children}</div>;
+  return <div className={cn("px-4 pt-6 pb-28 md:px-8 md:pb-6", className)}>{children}</div>;
 }
 
 export function PageHeader({
@@ -54,9 +54,9 @@ export function PageHeader({
               {eyebrow}
             </p>
           )}
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">{title}</h1>
+          <h1 className="text-h1 font-bold tracking-tight text-foreground">{title}</h1>
           {description && (
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+            <p className="mt-1 text-base leading-relaxed text-muted-foreground">{description}</p>
           )}
         </div>
       </div>
@@ -70,7 +70,9 @@ export function SectionHeader({ title, description, action, className }: Section
     <div className={cn("mb-4 flex items-end justify-between gap-4", className)}>
       <div className="min-w-0">
         <h2 className="text-lg md:text-xl font-bold tracking-tight text-foreground">{title}</h2>
-        {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
+        {description && (
+          <p className="mt-0.5 text-base leading-relaxed text-muted-foreground">{description}</p>
+        )}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
@@ -79,7 +81,7 @@ export function SectionHeader({ title, description, action, className }: Section
 
 export function Surface({ children, className, tone = "default" }: SurfaceProps) {
   const toneClass = {
-    default: "border-border bg-card shadow-card text-card-foreground",
+    default: "border-border bg-card text-card-foreground",
     subtle: "border-border bg-muted/40 text-foreground",
     brand: "border-terracotta/20 bg-terracotta/5 text-foreground",
   }[tone];

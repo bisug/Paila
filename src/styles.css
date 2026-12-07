@@ -1,19 +1,18 @@
 @import "tailwindcss" source(none);
 @source "../src";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
  * Design system definition.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
  *
- * The :root and .dark blocks define the actual color values using oklch.
+ * The :root block defines the actual color values using oklch. (Light-only theme;
+ * the former unreachable .dark palette was removed.)
  * All colors MUST use oklch format.
  *
  * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 1. Add the variable to :root
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
@@ -66,7 +65,8 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* ─── JunctionX / Paila brand tokens ─── */
-  --color-terracotta: #d35d47;
+  /* Darkened from #d35d47 (3.87:1) so terracotta text and buttons pass WCAG AA 4.5:1 on white/sand. */
+  --color-terracotta: #b84834;
   --color-terracotta-tint: #fbf0ee;
   --color-pine: #2a5c43;
   --color-pine-tint: #eef5f1;
@@ -87,6 +87,9 @@
 
   /* Custom breakpoint */
   --breakpoint-xs: 320px;
+
+  /* Fluid page-title scale (24px → 30px), max/min ratio 1.25 keeps 200% zoom working. */
+  --text-h1: clamp(1.5rem, 1.4rem + 0.8vw, 1.875rem);
 
   /* Animations */
   --animate-marquee: marquee 25s linear infinite;
@@ -164,42 +167,6 @@
   --sidebar-ring: oklch(0.5 0.16 32);
 }
 
-.dark {
-  --background: oklch(0.205 0.008 60);
-  --foreground: oklch(0.97 0.004 85);
-  --card: oklch(0.25 0.01 60);
-  --card-foreground: oklch(0.97 0.004 85);
-  --popover: oklch(0.25 0.01 60);
-  --popover-foreground: oklch(0.97 0.004 85);
-  /* Bright terracotta on warm-dark surfaces; dark label text for AA. */
-  --primary: oklch(0.66 0.17 32);
-  --primary-foreground: oklch(0.2 0.02 40);
-  --secondary: oklch(0.3 0.01 60);
-  --secondary-foreground: oklch(0.97 0.004 85);
-  --muted: oklch(0.3 0.01 60);
-  --muted-foreground: oklch(0.72 0.02 60);
-  --accent: oklch(0.32 0.04 40);
-  --accent-foreground: oklch(0.94 0.02 55);
-  --destructive: oklch(0.7 0.19 22);
-  --destructive-foreground: oklch(0.985 0.004 85);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.66 0.17 32);
-  --chart-1: oklch(0.7 0.17 32);
-  --chart-2: oklch(0.6 0.13 155);
-  --chart-3: oklch(0.78 0.13 70);
-  --chart-4: oklch(0.65 0.13 200);
-  --chart-5: oklch(0.7 0.15 300);
-  --sidebar: oklch(0.18 0.008 60);
-  --sidebar-foreground: oklch(0.97 0.004 85);
-  --sidebar-primary: oklch(0.66 0.17 32);
-  --sidebar-primary-foreground: oklch(0.2 0.02 40);
-  --sidebar-accent: oklch(0.32 0.04 40);
-  --sidebar-accent-foreground: oklch(0.94 0.02 55);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.66 0.17 32);
-}
-
 @layer base {
   * {
     border-color: var(--color-border);
@@ -214,7 +181,6 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -235,6 +201,15 @@
   :where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
     outline: 2px solid var(--color-terracotta);
     outline-offset: 2px;
+  }
+
+  /* Pointer affordance (Tailwind preflight resets button cursor to default). */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
   }
 }
 
@@ -385,7 +360,7 @@ select {
 /* ─── Reusable form field (terracotta-focused system input) ─── */
 @layer components {
   .input {
-    @apply w-full rounded-xl border border-input bg-white px-3 py-2.5 text-sm font-medium text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-terracotta focus:ring-2 focus:ring-terracotta/30 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground dark:bg-card;
+    @apply w-full rounded-xl border border-input bg-white px-3 py-2.5 text-base font-medium text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-terracotta focus:ring-2 focus:ring-terracotta/30 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground;
   }
 }
 
