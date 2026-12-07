@@ -1,5 +1,4 @@
 import { checkRateLimit, getClientKey } from "@/lib/server/guardrails";
-import { createChatCompletion, hasAiProvider } from "@/lib/server/ai";
 import { translateText } from "@/lib/server/translate";
 import { TRANSLATOR_LANGUAGES, type TranslatorLangKey } from "@/lib/translator";
 import { createAuthenticatedSupabaseClient } from "@/integrations/supabase/auth-middleware";
@@ -86,38 +85,7 @@ async function translate(
   sourceKey: string,
   targetKey: string,
 ): Promise<string | null> {
-  // Free, purpose-built engine first so translation works with no config.
-  const free = await translateText(googleCode(sourceKey), googleCode(targetKey), text);
-  if (free) return free;
-
-  // Optional upgrade: a configured AI provider, if the free engine ever fails.
-  if (hasAiProvider()) {
-    return aiTranslate(text, labelFor(sourceKey), labelFor(targetKey));
-  }
-  return null;
-}
-
-async function aiTranslate(
-  text: string,
-  sourceLabel: string,
-  targetLabel: string,
-): Promise<string | null> {
-  const result = await createChatCompletion({
-    messages: [
-      {
-        role: "system",
-        content:
-          "You are a translator. Return ONLY the translated text, with no quotes, explanations, or formatting.",
-      },
-      {
-        role: "user",
-        content: `Translate the following from ${sourceLabel} to ${targetLabel}:\n\n${text}`,
-      },
-    ],
-    temperature: 0.2,
-    timeoutMs: 12_000,
-  });
-
-  if (result.error || !result.content) return null;
-  return result.content;
+  // Free key-less machine translation (Google GTX, then MyMemory), cached
+  // server-side in translateText. No AI provider involved.
+  return translateText(googleCode(sourceKey), googleCode(targetKey), text);
 }
