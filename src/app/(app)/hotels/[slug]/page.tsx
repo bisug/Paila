@@ -6,11 +6,7 @@ export function generateStaticParams() {
   return hotels.map((hotel) => ({ slug: hotel.slug }));
 }
 
-export default async function HotelDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function HotelDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const hotel = getHotel(slug);
 
