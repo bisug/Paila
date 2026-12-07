@@ -1,9 +1,8 @@
 "use client";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AuthChangeEvent } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { supabase } from "../integrations/supabase/client";
 import i18n, { LANGUAGES } from "../lib/i18n";
 import { Toaster } from "../components/ui/sonner";
@@ -40,14 +39,14 @@ function LangSync() {
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [queryClient] = useState(() => new QueryClient());
-
+  // React Query is only used by the map subtree; its QueryClientProvider
+  // lives in (app)/map/page.tsx so other routes don't ship the library.
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <AuthSync />
       <LangSync />
       {children}
       <Toaster mobileOffset="calc(4.5rem + env(safe-area-inset-bottom))" />
-    </QueryClientProvider>
+    </>
   );
 }
