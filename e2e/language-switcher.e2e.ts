@@ -12,7 +12,16 @@ test.describe("language switcher menu", () => {
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
 
     await trigger.focus();
-    await page.keyboard.press("ArrowDown");
+    // ArrowDown before hydration is dropped by the browser; retry until the
+    // menu opens so the test does not race first paint.
+    await expect
+      .poll(async () => {
+        if ((await trigger.getAttribute("aria-expanded")) !== "true") {
+          await page.keyboard.press("ArrowDown");
+        }
+        return trigger.getAttribute("aria-expanded");
+      })
+      .toBe("true");
 
     const menu = page.getByRole("menu", { name: "Change language" });
     await expect(menu).toBeVisible();
