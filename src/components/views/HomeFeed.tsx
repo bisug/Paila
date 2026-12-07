@@ -1261,8 +1261,28 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
       });
     }
 
-    void loadRates();
-    return () => controller.abort();
+    // Rates are only displayed in the Essential tools section (below the
+    // fold on mobile). Defer the fetch until that section approaches the
+    // viewport so it doesn't compete with LCP resources on first load.
+    const target = document.getElementById("essentials-tools");
+    if (!target || typeof IntersectionObserver === "undefined") {
+      void loadRates();
+      return () => controller.abort();
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          void loadRates();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(target);
+    return () => {
+      controller.abort();
+      observer.disconnect();
+    };
   }, []);
 
   const { interests } = useUserInterests();
@@ -1420,7 +1440,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
               <WeatherWidget location={currentLocation} />
             </div>
 
-            <div className="min-w-0">
+            <div className="min-w-0" id="essentials-tools">
               <div className="mb-3 flex items-end justify-between gap-3">
                 <div>
                   <h2 className="text-sm md:text-base font-bold text-stone-900">Essential tools</h2>
