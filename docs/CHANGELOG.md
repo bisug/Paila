@@ -66,6 +66,7 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 - Replaced browser `alert()` in `HomeFeed` with Sonner `toast.error()`.
 - Adjusted floating map and voice controls in `FootprintMap` and `TranslatorView` to prevent overlap with mobile bottom navigation and the SOS FAB.
 - Agent guide consolidated into root `AGENTS.md` as the single tracked guide (`.agent/` copy removed; root no longer gitignored).
+- CI split into parallel checks/build/e2e jobs (e2e matrixed per browser project) with a shared Bun setup composite action, Bun package caching, conditional Playwright browser installs, per-job timeouts, and PR-only run cancellation.
 - Hotel catalog moved into the `src/lib/data` barrel (`@/lib/hotels` → `@/lib/data`); thin routes (hotels, talk, transport, scan, impact) converted to server pages carrying their own metadata, removing title-only `layout.tsx` files; hotel detail pages set per-hotel titles.
 
 ### Fixed

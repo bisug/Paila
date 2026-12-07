@@ -8,28 +8,18 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  verify:
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          # Reads "packageManager" from package.json (bun@1.4.5)
-          bun-version-file: package.json
-
-      - name: Install
-        run: bun install --frozen-lockfile
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
 
       - name: Format check
         run: bun run format:check
@@ -41,32 +31,60 @@ jobs:
         run: bun run lint
 
       - name: Unit tests
-        run: bun test
+        run: bun run test
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
 
       - name: Build
         run: bun run build
 
       - name: Performance budgets
-        run: bun scripts/check-perf-budgets.mjs
+        run: bun run perf
+
+  e2e:
+    name: E2E (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [desktop-chrome, mobile-chrome]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
 
       - name: Cache Playwright browsers
+        id: playwright-cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          key: playwright-${{ runner.os }}-${{ hashFiles('bun.lock', 'playwright.config.ts') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
 
-      - name: Install Playwright Browsers
-        run: bunx playwright install --with-deps chromium
+      - name: Install Playwright
+        env:
+          CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
+        run: |
+          if [ "$CACHE_HIT" != "true" ]; then
+            bunx playwright install --with-deps chromium
+          else
+            bunx playwright install-deps chromium
+            bunx playwright install chromium
+          fi
 
       - name: Run E2E tests
-        run: bun run test:e2e
+        run: bunx playwright test --project=${{ matrix.project }}
 
-      - name: Upload Playwright report
+      - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report-${{ runner.os }}
-          path: |
-            playwright-report/
-            test-results/
+          name: e2e-results-${{ matrix.project }}
+          path: test-results/
           retention-days: 7
