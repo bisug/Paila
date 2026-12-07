@@ -50,8 +50,19 @@ const PermitQrModal = dynamic(
 );
 import { SEED_PERMITS, type TrekkingPermit } from "@/lib/permits";
 
-const LocalEventsSection = dynamic(() =>
-  import("./LocalEventsSection").then((m) => m.LocalEventsSection),
+const LocalEventsSection = dynamic(
+  () => import("./LocalEventsSection").then((m) => m.LocalEventsSection),
+  {
+    // SSR keeps first paint identical; on soft navigations the chunk loads
+    // after paint, so reserve approximate height to avoid a content push.
+    loading: () => (
+      <div className="mt-6 mb-2" aria-busy="true" aria-label="Loading local festivals and events">
+        <div className="h-5 w-56 max-w-full rounded bg-stone-200 animate-pulse" />
+        <div className="mt-3 h-4 w-80 max-w-full rounded bg-stone-100 animate-pulse" />
+        <div className="mt-4 min-h-[300px] rounded-2xl bg-stone-100 animate-pulse" />
+      </div>
+    ),
+  },
 );
 import {
   LOCAL_ALERTS,
@@ -753,10 +764,15 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Re-runs when `search` toggles: searching unmounts #essentials-tools, so a
+  // one-shot observer registered at mount would hold a detached node forever.
   useEffect(() => {
+    if (rates) return;
     const controller = new AbortController();
+    let started = false;
 
     async function loadRates() {
+      started = true;
       // 1. Primary: open.er-api
       try {
         const res = await fetch("https://open.er-api.com/v6/latest/USD", {
@@ -770,8 +786,10 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
           }
         }
       } catch {
+        if (controller.signal.aborted) return;
         // Continue to fallback
       }
+      if (controller.signal.aborted) return;
 
       // 2. Fallback: FOSS Frankfurter API (ECB rates)
       try {
@@ -788,8 +806,10 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
           return;
         }
       } catch {
+        if (controller.signal.aborted) return;
         // Continue to offline defaults
       }
+      if (controller.signal.aborted) return;
 
       // 3. Offline / network failure baseline
       setRates({
@@ -823,10 +843,12 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
     );
     observer.observe(target);
     return () => {
-      controller.abort();
       observer.disconnect();
+      // Abort only an in-flight fetch; the next effect run (search toggled)
+      // re-observes the remounted node and retries.
+      if (started) controller.abort();
     };
-  }, []);
+  }, [search, rates]);
 
   const { interests } = useUserInterests();
   const { visits, markVisited, getVisitCount } = useVisitTracker();
