@@ -68,7 +68,7 @@ SOS FAB (any screen) ──▶ SosPanel
 
 ## 7. Map & journey
 
-`/map` → permission banner (with per-browser recovery steps) → pins/journey views. Checkpoint taps geocode via Mapbox then persist to `checkpoints`. Journey stages read `useVisitTracker`; "Mark visited" bumps recommendation depth used by `HomeFeed`.
+`/map` → permission banner (with per-browser recovery steps) → pins/journey views. Checkpoint taps geocode via Nominatim then persist to `checkpoints`. Journey stages read `useVisitTracker`; "Mark visited" bumps recommendation depth used by `HomeFeed`.
 
 ## Cross-cutting rules
 

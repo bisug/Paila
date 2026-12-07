@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { HotelDetail } from "@/components/views/HotelDetail";
-import { getHotel, hotels } from "@/lib/hotels";
+import { getHotel, hotels } from "@/lib/data";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const hotel = getHotel((await params).slug);
+  return { title: hotel ? hotel.name : "Stay not found" };
+}
 
 export function generateStaticParams() {
   return hotels.map((hotel) => ({ slug: hotel.slug }));

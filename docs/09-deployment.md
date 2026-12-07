@@ -12,7 +12,7 @@
 
 ## Target
 
-Vercel (Next.js 16 App Router, Node runtime). Supabase for data/auth/storage. Mapbox for geo services.
+Vercel (Next.js 16 App Router, Node runtime). Supabase for data/auth/storage. MapLibre/OpenFreeMap (keyless) for geo services.
 
 ## Steps
 
@@ -28,14 +28,12 @@ Vercel (Next.js 16 App Router, Node runtime). Supabase for data/auth/storage. Ma
    | Required for a functioning app  | Optional                    |
    | ------------------------------- | --------------------------- |
    | `NEXT_PUBLIC_SUPABASE_URL`      | `SUPABASE_SERVICE_ROLE_KEY` |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `MAPBOX_SECRET_TOKEN`       |
-   | `NEXT_PUBLIC_MAPBOX_TOKEN`      | —                           |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | —                           |
 
    **Do not set `ENABLE_DEMO_SCAN` in production** — it is hard-guarded to non-production builds anyway; belt and suspenders.
 
 4. **Auth URLs** — in Supabase Auth settings, set the site URL and redirect allow-list to include `https://<domain>/auth/callback`.
-5. **Mapbox restrictions** — URL-restrict the public token; use `MAPBOX_SECRET_TOKEN` for server calls if needed.
-6. **Deploy** — connect the repo; `bun run build` semantics apply via Vercel's Next builder (framework-detected).
+5. **Deploy** — connect the repo; `bun run build` semantics apply via Vercel's Next builder (framework-detected).
 
 ## Production checklist
 

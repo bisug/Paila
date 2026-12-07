@@ -9,7 +9,8 @@
     "transport": "ขนส่ง",
     "impact": "ผลกระทบ",
     "profile": "โปรไฟล์",
-    "notifications": "การแจ้งเตือน"
+    "notifications": "การแจ้งเตือน",
+    "hotels": "โรงแรม"
   },
   "actions": {
     "sos": "SOS ฉุกเฉิน",

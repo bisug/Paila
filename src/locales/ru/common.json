@@ -9,7 +9,8 @@
     "transport": "Транспорт",
     "impact": "Влияние",
     "profile": "Профиль",
-    "notifications": "Уведомления"
+    "notifications": "Уведомления",
+    "hotels": "Отели"
   },
   "actions": {
     "sos": "Экстренный SOS",

@@ -1,6 +1,6 @@
 # Paila — Agent Instructions
 
-Next.js 16 / React 19 / TypeScript 7 / Tailwind v4 / Supabase / Bun. Agents only;
+Next.js 16 / React 19 / TypeScript 7 / Tailwind v4 / Supabase / Bun. Repo root is this nested `Paila/` folder. Agents only;
 humans: `README.md`, `docs/CONTRIBUTING.md`. On conflict, `package.json` and code/config
 outrank docs — fix stale docs you relied on, in the same change.
 
@@ -17,7 +17,8 @@ outrank docs — fix stale docs you relied on, in the same change.
 - Smallest correct change, in order: existing code > framework/platform feature >
   standard library > installed dependency > minimal new code. Abstract only at the
   second real use; deletion beats addition. No new dependency without saying why the
-  options above fail. Bun only — never npm/yarn/pnpm.
+  options above fail. Bun only — never npm/yarn/pnpm. `oxlint` stays pinned `~1.94.0`
+  (1.95 SIGILLs without BMI2, oxc#30164); run `bun audit` after any dependency change.
 
 ## Project traps
 
@@ -27,23 +28,30 @@ outrank docs — fix stale docs you relied on, in the same change.
   guard only. Authorization lives in the server action (`requireAdmin()`) and RLS.
 - Supabase clients differ by import: `integrations/supabase/client.ts` is the demo
   stand-in, `server.ts` the real SSR client, `client.server.ts` service-role. Check
-  which surface a module uses before touching it.
+  which surface a module uses before touching it. Demo client warns on unseeded tables.
 - Locations: routes `src/app/<group>/`, views `src/components/views/`, primitives
   `src/components/ui/` (extend shadcn/Radix variants, never fork), server actions
   `src/lib/actions/`, server-only helpers `src/lib/server/`, hooks `src/hooks/`, `@/*`
   alias. Server Components by default; `"use client"` only for interaction/browser APIs.
-  Server state is TanStack Query — no global client store for it.
+  Server state is TanStack Query — no global client store for it. New routes: thin
+  server `page.tsx` (metadata/data) → `components/views/<Feature>View`; no title-only
+  layouts; split giant views by job when touched (logic→`lib/`+test, state→`hooks/`).
+  New features may colocate under `src/features/<domain>/`; actions stay in `lib/actions/`.
 - Validate input server-side (actions/route handlers) before DB/external calls; reuse
   `src/lib/server/guardrails.ts` (rate limit/timeout/fetch). Never trust client-supplied
-  ids, roles, prices, ownership.
+  ids, roles, prices, ownership. No `dangerouslySetInnerHTML` without sanitization.
 - Migrations: append a new timestamped file in `supabase/migrations/`; never edit an
   applied one. New tables get RLS (owner/admin policies); test the deny case
-  (other user / unauthenticated), not only allow.
+  (other user / unauthenticated), not only allow. After schema changes run
+  `bun run db:types` to regenerate DB types.
 - Secrets server-only: only `NEXT_PUBLIC_*` reaches the client; service-role key never
-  in client code/bundle. New env var → document in `.env.example` (no real values);
+  in client code/bundle. New server env reads belong in `src/lib/server/`,
+  `src/integrations/supabase/`, or route handlers; document new vars in `.env.example`
+  (no real values);
   never commit `.env*`. Auth redirects via `getSafeRedirectPath` only.
 - New external origin → narrow allow-list in `next.config.ts` (CSP/`remotePatterns`).
-  Never loosen production CSP (wildcards, `'unsafe-eval'`) to make a change pass.
+  Never loosen production CSP (wildcards, `'unsafe-eval'`) to make a change pass;
+  restart dev server after `next.config.ts` changes.
 
 ## Frontend
 
@@ -53,11 +61,15 @@ outrank docs — fix stale docs you relied on, in the same change.
   locales. Maps: MapLibre GL, keyless services (`src/lib/maps.ts`,
   `src/lib/server/osm.ts`) — never a Mapbox token (README is stale here).
 - Labelled controls, visible focus, keyboard-operable, mobile-first, no h-overflow.
+  No nested interactive elements (no button/link inside button/link).
 
 ## Verify
 
+- Read `docs/CHANGELOG.md` and relevant `docs/` before changing code; every change adds
+  an Unreleased changelog entry (Added/Changed/Fixed) and fixes docs it makes stale.
 - Non-trivial logic → colocated `*.test.ts` (`bun test`); user flows → Playwright in
-  `e2e/`. Smallest diff fixing the request incl. affected callers; no unrelated refactors.
+  `e2e/` (reuses a server on :3000 — kill stray dev servers if e2e acts oddly). Smallest
+  diff fixing the request incl. affected callers; no unrelated refactors.
 - Before claiming done, run the CI mirror and report actual results (never claim an
   unrun gate; never delete/skip tests for green): `bun run format:check`,
   `bun run typecheck`, `bun run lint`, `bun test`, `bun run build`,

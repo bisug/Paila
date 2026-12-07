@@ -62,17 +62,18 @@ export async function checkoutHotel({ data }: { data: {...} }) {
 | Action file                                                | Exports                                                          |
 | ---------------------------------------------------------- | ---------------------------------------------------------------- |
 | `bookings.ts`                                              | `checkoutHotel`, `listMyBookings`, `getBooking`, `cancelBooking` |
-| `geocode.ts`                                               | `forwardGeocode` (Mapbox, server key)                            |
+| `geocode.ts`                                               | `forwardGeocode` (Nominatim via `lib/server/osm`)                |
 | `compute-route.ts`                                         | `computeRoute` (Directions + polyline decode)                    |
 | `nearby-places.ts`, `search-places.ts`, `place-context.ts` | Map content                                                      |
 | `admin-guide-verifications.ts`                             | approve/reject with `requireAdmin()` + audit event               |
 
 ## API routes (`src/app/api/`)
 
-| Route                 | Guards                  | Behaviour                                                                                                       |
-| --------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `POST /api/scan`      | session + 10 req/min/IP | Validates ≤5 MB JPG/PNG/WebP; 501 unless real recognition or `ENABLE_DEMO_SCAN`; demo returns a labelled sample |
-| `POST /api/translate` | rate-limited            | Server-side translation provider call                                                                           |
+| Route                    | Guards                  | Behaviour                                                                                                       |
+| ------------------------ | ----------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `POST /api/scan`         | session + 10 req/min/IP | Validates ≤5 MB JPG/PNG/WebP; 501 unless real recognition or `ENABLE_DEMO_SCAN`; demo returns a labelled sample |
+| `POST /api/translate`    | rate-limited            | Server-side translation provider call                                                                           |
+| `GET /api/tts?text=&tl=` | session + 30 req/min/IP | Same-origin proxy for Google Translate TTS audio (speech fallback)                                              |
 
 ## Auth plumbing
 
@@ -80,3 +81,12 @@ export async function checkoutHotel({ data }: { data: {...} }) {
 - `integrations/supabase/auth-middleware.ts` — `createAuthenticatedSupabaseClient(token)` resolves the user server-side from the access token; actions derive `userId` from it, never from the payload.
 - `proxy.ts` — refreshes cookies on every navigation, gates `(app)` by session and `(admin)` by role, and preserves `?next=` on redirects.
 - OAuth/email links land on `/auth/callback`, which exchanges the code and forwards to the safe `next` path.
+
+## Catalogue vs database boundary
+
+| Entity                                                                                | Store today                                                    | Target                                   |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------- |
+| Hotels/homestays, events, experiences, transport, guides directory                    | Static TypeScript modules in `src/lib/data/` (hotels included) | Tables + admin CRUD (see README roadmap) |
+| Profiles, roles, bookings, guide verifications, notifications, checkpoints, interests | Supabase tables above                                          | stays                                    |
+
+Static catalogue data needs a deploy to change. Migrate one entity at a time behind the `@/lib/data` import surface so views do not change; keep user-generated/transactional data in tables with RLS.

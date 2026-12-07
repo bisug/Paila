@@ -33,6 +33,10 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 - Quick phrase category tabs in `TranslatorView` with horizontal scrolling and pill controls.
 - Viewfinder standby visual state in `ScannerView` with clear camera permission and upload actions.
 - Collapse/expand indicator buttons for the desktop sidebar in `AppShellNavigation`.
+- Locale parity test (`src/locales/locales.test.ts`) failing CI on missing/extra/empty keys across all 25 locales.
+- Booking stay validation extracted to `src/lib/booking-validation.ts` with unit tests; SOS logic tests (`src/lib/sos.test.ts`).
+- Demo Supabase client warns on queries to unseeded tables instead of silently returning empty results.
+- `bun run db:types` script (regenerates `src/integrations/supabase/types.ts`) and `bun run perf` alias for performance budgets.
 
 ### Changed
 
@@ -61,8 +65,13 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 - Polished `HotelsList` and `HotelCard` with brand terracotta pricing and responsive filters.
 - Replaced browser `alert()` in `HomeFeed` with Sonner `toast.error()`.
 - Adjusted floating map and voice controls in `FootprintMap` and `TranslatorView` to prevent overlap with mobile bottom navigation and the SOS FAB.
+- Agent guide consolidated into root `AGENTS.md` as the single tracked guide (`.agent/` copy removed; root no longer gitignored).
+- Hotel catalog moved into the `src/lib/data` barrel (`@/lib/hotels` → `@/lib/data`); thin routes (hotels, talk, transport, scan, impact) converted to server pages carrying their own metadata, removing title-only `layout.tsx` files; hotel detail pages set per-hotel titles.
 
 ### Fixed
+
+- `nav.hotels` added to all 24 non-en-US locales (previously missing everywhere, falling back to English).
+- Docs: stale Mapbox/Zod references replaced with MapLibre/keyless services and the actual server-boundary validation approach (README, docs/02, 04, 05, 07, 09); CONTRIBUTING env/typecheck references corrected.
 
 - Full-site UX/UI/responsiveness pass (Playwright crawl at 360/768/1024/1440/1920 + axe WCAG 2.2 AA):
   - Contrast: SOS/AMS/check-in banners, sidebar SOS, destructive buttons, scanner eyebrow, hotel review count and impact badge darkened to pass AA.

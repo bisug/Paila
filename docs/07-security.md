@@ -21,7 +21,7 @@
 ## Checklist for any new server-side surface
 
 1. Resolve the session through `createAuthenticatedSupabaseClient` (or `requireAdmin()` for admin surfaces).
-2. Validate inputs with zod or explicit regexes — sizes, types, ranges, ownership.
+2. Validate inputs with explicit type, size, range, and ownership checks — sizes, types, ranges, ownership.
 3. Scope queries with `.eq("user_id", userId)`; never filter ownership only on the client.
 4. Rate-limit public API routes: `checkRateLimit(getClientKey(request, "<scope>"), limit, windowMs)` (in-memory, per-instance — see guardrails comment; Redis needed for multi-instance).
 5. Wrap outbound HTTP in `fetchWithTimeout`.
@@ -29,8 +29,8 @@
 
 ## Secrets
 
-- `.env*` files are gitignored; `SUPABASE_SERVICE_ROLE_KEY` and `MAPBOX_SECRET_TOKEN` are server-only.
-- Public tokens (`NEXT_PUBLIC_*`) ship to the browser — restrict them at the provider (Mapbox URL allow-list) and assume they are visible.
+- `.env*` files are gitignored; `SUPABASE_SERVICE_ROLE_KEY` is server-only.
+- Public tokens (`NEXT_PUBLIC_*`) ship to the browser — restrict them at the provider where applicable and assume they are visible.
 - Never echo secrets into logs, chat, or commits. If a secret reaches a file, rotate it immediately.
 
 ## Headers & CSP

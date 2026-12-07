@@ -11,16 +11,16 @@ Paila is a Next.js 16 (App Router, Turbopack) + React 19 + TypeScript travel pla
 
 ## Scripts
 
-| Command                           | Purpose                                             |
-| --------------------------------- | --------------------------------------------------- |
-| `bun run dev`                     | Dev server (Turbopack)                              |
-| `bun run build`                   | Production build                                    |
-| `bun run lint`                    | Oxlint (`oxlint`)                                   |
-| `bun check`                       | Typecheck TypeScript project                        |
-| `bun run format` / `format:check` | Oxfmt (Oxc formatter)                               |
-| `bun run test:e2e`                | Playwright smoke suite (38 tests, desktop + mobile) |
+| Command                           | Purpose                                   |
+| --------------------------------- | ----------------------------------------- |
+| `bun run dev`                     | Dev server (Turbopack)                    |
+| `bun run build`                   | Production build                          |
+| `bun run lint`                    | Oxlint (`oxlint`)                         |
+| `bun run typecheck`               | TypeScript type checking (`bun check`)    |
+| `bun run format` / `format:check` | Oxfmt (Oxc formatter)                     |
+| `bun run test:e2e`                | Playwright smoke suite (desktop + mobile) |
 
-Run `bun check`, `bun run lint` (`oxlint`), and `bun run test:e2e` before pushing; CI runs the same.
+Run `bun run typecheck`, `bun run lint` (`oxlint`), and `bun run test:e2e` before pushing; CI runs the same.
 
 ## Conventions
 
@@ -28,7 +28,8 @@ Run `bun check`, `bun run lint` (`oxlint`), and `bun run test:e2e` before pushin
 - **Styling**: Tailwind v4 design tokens in `src/styles.css` (terracotta/pine palette, `shadow-card`, `rounded-card`). Use tokens, not raw hex.
 - **i18n**: user-facing strings go in `src/locales/<locale>/common.json` — all 25 locales must get new keys.
 - **Auth/authz**: route guards live in `src/proxy.ts`; admin checks via `requireAdmin()` in server actions; RLS enforces owner-only data.
-- **Env vars**: read them in server-only modules (`src/lib/server/`, `src/lib/config.server.ts`). Only `NEXT_PUBLIC_*` may reach the client. Update `.env.example` when adding one.
+- **Schema types**: after any migration, run `bun run db:types` to regenerate `src/integrations/supabase/types.ts`.
+- **Env vars**: read them in server-only modules (`src/lib/server/`, `src/integrations/supabase/`, route handlers). Only `NEXT_PUBLIC_*` may reach the client. Update `.env.example` when adding one.
 - **Commits**: small, focused commits with conventional-style messages (`feat:`, `fix:`, `chore:`, `refactor:`).
 
 ## Pull requests

@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,7 +12,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { hotels, type Hotel } from "@/lib/hotels";
+import { hotels, type Hotel } from "@/lib/data";
 
 export function HotelsList() {
   const { t } = useTranslation();

@@ -66,7 +66,7 @@ The platform was built as a direct response to a challenge from the **[JunctionX
 | ------------------------------------ | ---------------------------------------------------------------------------------------- |
 | 🏨 **Hotel & Homestay Discovery**    | Browse and book local accommodations with verified listings                              |
 | 🧭 **Guide Verification**            | Connect with trusted guides via a formal ID-based verification workflow                  |
-| 🗺️ **Interactive Footprint Map**     | Explore Nepal's destinations with an embedded Mapbox experience                          |
+| 🗺️ **Interactive Footprint Map**     | Explore Nepal's destinations with an embedded MapLibre experience                        |
 | 🤝 **Translator**                    | Break the language barrier with real-time free machine translation (Google GTX/MyMemory) |
 | 📷 **ID Scanner**                    | Secure profile and booking flows with document scanning                                  |
 | 🚌 **Transport Finder**              | Discover local transport options for seamless travel                                     |
@@ -90,16 +90,16 @@ The platform was built as a direct response to a challenge from the **[JunctionX
 | Backend / Database | [Supabase](https://supabase.com/) (PostgreSQL, Auth, Storage, SSR)                                                      |
 | Styling            | [Tailwind CSS v4](https://tailwindcss.com/), [Shadcn/UI](https://ui.shadcn.com/), [Radix UI](https://www.radix-ui.com/) |
 | State Management   | [TanStack React Query v5](https://tanstack.com/query/latest)                                                            |
-| Validation         | [Zod v4](https://zod.dev/)                                                                                              |
+| Validation         | Server-boundary checks in server actions and API routes                                                                 |
 | Icons              | [Lucide React](https://lucide.dev/)                                                                                     |
 
 ### Integrations
 
-| Integration                                                            | Purpose                                                     |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/) (`react-map-gl`) | Interactive maps, geocoding, and directions                 |
-| Google GTX / MyMemory, Wikipedia, Open-Meteo                           | Free key-less translation, place context, elevation/climate |
-| [i18next](https://www.i18next.com/)                                    | Internationalisation (25 locales)                           |
+| Integration                                                                                      | Purpose                                                     |
+| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) (`react-map-gl`) + OpenFreeMap tiles | Interactive maps, geocoding, and directions (keyless)       |
+| Google GTX / MyMemory, Wikipedia, Open-Meteo                                                     | Free key-less translation, place context, elevation/climate |
+| [i18next](https://www.i18next.com/)                                                              | Internationalisation (25 locales)                           |
 
 ### Tooling
 
@@ -242,7 +242,7 @@ Language detection is automatic via the browser, with a manual switcher availabl
 - [Node.js](https://nodejs.org/) **v22** or later
 - [Bun](https://bun.sh/) **v1.4** or later (`curl -fsSL https://bun.sh/install | bash`)
 - A [Supabase](https://supabase.com/) project (free tier is sufficient)
-- A [Mapbox](https://account.mapbox.com/) account with a public access token
+- No map API keys — maps use MapLibre GL with keyless OpenFreeMap/Nominatim/OSRM services
 
 > [!TIP]
 > **No env vars? Demo mode.** The app boots without any environment variables — `src/integrations/supabase/client.ts` falls back to an in-memory Supabase stand-in so the full UI is explorable locally. Map features light up once real keys are set.
@@ -281,8 +281,6 @@ Copy `.env.example` to `.env` and populate the following:
 | `NEXT_PUBLIC_SUPABASE_URL`      | ✅       | Your Supabase project URL                                                               |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ✅       | Supabase anon key (enables real auth; without it the app runs in demo mode)             |
 | `SUPABASE_SERVICE_ROLE_KEY`     | ✅       | Service role key — **server-side only, never expose to client**                         |
-| `NEXT_PUBLIC_MAPBOX_TOKEN`      | ✅       | Mapbox public token (maps, geocoding, directions)                                       |
-| `MAPBOX_SECRET_TOKEN`           | ⬜       | Server-side Mapbox token, if you restrict the public token                              |
 | `ENABLE_DEMO_SCAN`              | ⬜       | Set to `true` locally to enable the mock document scanner. **Never set in production.** |
 
 > [!CAUTION]
@@ -336,7 +334,6 @@ Click **Deploy**. Vercel will build, optimise, and distribute the app globally v
 ### Post-Deployment Checklist
 
 - [ ] Add your Vercel domain to Supabase **Auth → URL Configuration → Site URL** and **Redirect URLs** (e.g. `https://your-app.vercel.app/auth`)
-- [ ] Restrict your Mapbox public token to your production domain via **Allowed URLs** in your [Mapbox account](https://account.mapbox.com/)
 - [ ] Enable the **Google** OAuth provider in Supabase Auth settings
 - [ ] (Optional) Add a custom domain in the Vercel project settings
 
@@ -350,7 +347,7 @@ Click **Deploy**. Vercel will build, optimise, and distribute the app globally v
 | Supabase RLS              | Row-Level Security policies enforce data isolation at the database level                    |
 | Server-only keys          | `SUPABASE_SERVICE_ROLE_KEY` is never exposed to the client bundle                           |
 | OAuth redirect validation | Only allow-listed URLs in Supabase Auth can receive auth callbacks                          |
-| Maps token restriction    | Restrict `NEXT_PUBLIC_MAPBOX_TOKEN` by allowed URLs in the Mapbox account                   |
+| Maps                      | Keyless MapLibre/OpenFreeMap services — no map tokens to restrict                           |
 | Demo scanner flag         | `ENABLE_DEMO_SCAN` must remain unset in production — it bypasses real document verification |
 | Payment processing        | Do not collect raw card data; use only verified payment SDK providers (e.g. eSewa, Khalti)  |
 

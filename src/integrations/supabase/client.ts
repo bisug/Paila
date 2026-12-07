@@ -289,6 +289,7 @@ function seed(): Store {
 }
 
 const db: Store = seed();
+const warnedUnknownTables = new Set<string>();
 
 // ── Column defaults applied on insert ────────────────────────────────────────
 function withInsertDefaults(table: string, row: Row): Row {
@@ -329,6 +330,13 @@ class Query implements PromiseLike<{ data: any; error: any; count?: number }> {
   constructor(private table: string) {}
 
   private rows(): Row[] {
+    if (!(this.table in db) && !warnedUnknownTables.has(this.table)) {
+      warnedUnknownTables.add(this.table);
+      console.warn(
+        `[demo-supabase] unknown table "${this.table}" — demo store has no seed for it; ` +
+          `results will be empty and may differ from real Supabase.`,
+      );
+    }
     return (db[this.table] ??= []);
   }
 

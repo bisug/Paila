@@ -1,3 +1,5 @@
+"use client";
+
 import { Activity, BookOpenCheck, CircleDollarSign, Lock } from "lucide-react";
 import { impactBadges } from "@/lib/data/impact";
 

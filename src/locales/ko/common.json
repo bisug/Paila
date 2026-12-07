@@ -9,7 +9,8 @@
     "transport": "교통",
     "impact": "영향",
     "profile": "프로필",
-    "notifications": "알림"
+    "notifications": "알림",
+    "hotels": "호텔"
   },
   "actions": {
     "sos": "긴급 SOS",

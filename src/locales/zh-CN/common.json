@@ -9,7 +9,8 @@
     "transport": "交通",
     "impact": "影响",
     "profile": "个人",
-    "notifications": "通知"
+    "notifications": "通知",
+    "hotels": "酒店"
   },
   "actions": {
     "sos": "紧急求助",

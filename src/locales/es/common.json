@@ -9,7 +9,8 @@
     "transport": "Transporte",
     "impact": "Impacto",
     "profile": "Perfil",
-    "notifications": "Notificaciones"
+    "notifications": "Notificaciones",
+    "hotels": "Hoteles"
   },
   "actions": {
     "sos": "SOS de emergencia",

@@ -1,26 +1,10 @@
 "use server";
 import { createAuthenticatedSupabaseClient } from "@/integrations/supabase/auth-middleware";
-import { getHotel, nprToUsdCents } from "@/lib/hotels";
+import { validateStayDates } from "@/lib/booking-validation";
+import { getHotel, nprToUsdCents } from "@/lib/data";
 
 function imageSrc(image: NonNullable<ReturnType<typeof getHotel>>["images"][number]) {
   return typeof image === "string" ? image : image.src;
-}
-
-function parseDateOnly(value: string): Date {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error("Invalid date");
-  const date = new Date(`${value}T00:00:00.000Z`);
-  if (Number.isNaN(date.getTime())) throw new Error("Invalid date");
-  return date;
-}
-
-function todayUtc(): Date {
-  const now = new Date();
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-}
-
-function diffDays(a: string, b: string): number {
-  const ms = parseDateOnly(b).getTime() - parseDateOnly(a).getTime();
-  return Math.round(ms / 86_400_000);
 }
 
 export async function checkoutHotel({
@@ -35,15 +19,7 @@ export async function checkoutHotel({
   const hotel = getHotel(data.hotelSlug);
   if (!hotel) throw new Error("Hotel not found");
 
-  const checkIn = parseDateOnly(data.checkIn);
-  const nights = diffDays(data.checkIn, data.checkOut);
-  if (checkIn < todayUtc()) throw new Error("Check-in cannot be in the past");
-  if (nights < 1) throw new Error("Check-out must be after check-in");
-  if (nights > 30) throw new Error("Bookings are limited to 30 nights");
-  if (!Number.isInteger(data.guests) || data.guests < 1) throw new Error("Invalid guest count");
-  if (data.guests > hotel.maxGuests) {
-    throw new Error(`This hotel hosts up to ${hotel.maxGuests} guests`);
-  }
+  const { nights } = validateStayDates(data.checkIn, data.checkOut, data.guests, hotel.maxGuests);
 
   const totalNpr = nights * hotel.pricePerNight;
   const totalUsdCents = nprToUsdCents(totalNpr);

@@ -16,7 +16,7 @@ import {
   Bed,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { type Hotel, nprToUsdCents } from "@/lib/hotels";
+import { type Hotel, nprToUsdCents } from "@/lib/data";
 import { supabase } from "@/integrations/supabase/client";
 import { checkoutHotel } from "@/lib/actions/bookings";
 import { toast } from "sonner";

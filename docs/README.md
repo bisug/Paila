@@ -30,15 +30,15 @@
 
 ## At a glance
 
-| Layer           | Choice                                                   | Where it lives                 |
-| --------------- | -------------------------------------------------------- | ------------------------------ |
-| Framework       | Next.js 16 (App Router) + React 19                       | `src/app`                      |
-| Styling         | Tailwind CSS v4, oklch design tokens                     | `src/styles.css`               |
-| Backend         | Supabase (Postgres, Auth, Storage) + Next server actions | `src/lib/actions`, `supabase/` |
-| Maps            | Mapbox GL via `react-map-gl`                             | `src/components/views/map`     |
-| i18n            | i18next, 25 locales incl. RTL                            | `src/locales`                  |
-| Testing         | Bun test + Playwright (desktop & mobile)                 | `src/**/*.test.ts`, `e2e/`     |
-| Package manager | Bun 1.4                                                  | `bun.lock`                     |
+| Layer           | Choice                                                     | Where it lives                 |
+| --------------- | ---------------------------------------------------------- | ------------------------------ |
+| Framework       | Next.js 16 (App Router) + React 19                         | `src/app`                      |
+| Styling         | Tailwind CSS v4, oklch design tokens                       | `src/styles.css`               |
+| Backend         | Supabase (Postgres, Auth, Storage) + Next server actions   | `src/lib/actions`, `supabase/` |
+| Maps            | MapLibre GL via `react-map-gl` (keyless OpenFreeMap tiles) | `src/components/views/map`     |
+| i18n            | i18next, 25 locales incl. RTL                              | `src/locales`                  |
+| Testing         | Bun test + Playwright (desktop & mobile)                   | `src/**/*.test.ts`, `e2e/`     |
+| Package manager | Bun 1.4                                                    | `bun.lock`                     |
 
 ## TL;DR commands
 

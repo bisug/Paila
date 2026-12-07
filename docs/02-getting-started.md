@@ -39,16 +39,14 @@ Open http://localhost:3000. With no `.env.local`, the app runs in **demo mode**:
    ```
 3. Copy `.env.example` → `.env.local` and fill in:
 
-| Variable                        | Scope       | Purpose                                                        |
-| ------------------------------- | ----------- | -------------------------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`      | client      | Project URL                                                    |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | client      | Anon key — RLS is the security boundary                        |
-| `SUPABASE_SERVICE_ROLE_KEY`     | server only | Bypasses RLS; **never** expose or use on client paths          |
-| `NEXT_PUBLIC_MAPBOX_TOKEN`      | client      | Maps, geocoding, directions                                    |
-| `MAPBOX_SECRET_TOKEN`           | server only | Server-side Mapbox calls if the public token is URL-restricted |
-| `ENABLE_DEMO_SCAN`              | server only | `true` serves the fixed sample scan; dev-only guard            |
+| Variable                        | Scope       | Purpose                                               |
+| ------------------------------- | ----------- | ----------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | client      | Project URL                                           |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | client      | Anon key — RLS is the security boundary               |
+| `SUPABASE_SERVICE_ROLE_KEY`     | server only | Bypasses RLS; **never** expose or use on client paths |
+| `ENABLE_DEMO_SCAN`              | server only | `true` serves the fixed sample scan; dev-only guard   |
 
-4. Restart `bun run dev`. Middleware now enforces authentication and admin roles.
+4. Restart `bun run dev`. Proxy now enforces authentication and admin roles.
 
 **Admin account:** set the admin email in the `admin_settings` table (row `id=1`, column `admin_email`). Any signup whose auth email matches is auto-promoted via the `promote_admin_on_signup` trigger (`supabase/migrations/20260713090000_admin_promotion.sql`).
 

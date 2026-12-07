@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect as useScriptEffect } from "react";
 function Script({ src }: { src: string; strategy?: string }) {
   useScriptEffect(() => {
