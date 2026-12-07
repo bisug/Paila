@@ -6,6 +6,10 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Added
 
+- Forgot-password reset flow: login reset link, `/update-password` page via existing auth callback.
+- E2E guard suite (`e2e/audit-guards.e2e.ts`): per-route overflow/h1/main/images/console asserts plus axe WCAG 2.2 AA on key routes.
+- Lazy locale chunks: only `en-US` ships initially; other locales load on first selection.
+- Mobile bottom nav gains Hotels and Profile destinations.
 - Himalayan altitude safety and acclimatization engine (`src/lib/altitude-safety.ts`) implementing UIAA/WMS clinical guidelines, ascent velocity calculations, and effective oxygen modeling.
 - Altitude advisory badge `AltitudeAdvisoryBadge` (`src/components/safety/AltitudeAdvisoryBadge.tsx`) embedded in transit and trek views (`TransportView.tsx`) with direct launcher into the Lake Louise AMS self-assessment test.
 - High-altitude Everest Trailhead flight option to Lukla (2,860m) in `src/lib/data/transport.ts`.
@@ -32,6 +36,9 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- Formatting migrated from Bun Fmt to Oxc `oxfmt` (pinned 0.79.0); `bun run lint` adds a design-token guard (`scripts/check-design-tokens.mjs`).
+- Brand terracotta darkened to `#ac3f2e` and small `text-stone-500` moved to `text-stone-600` so text passes WCAG AA on tinted surfaces.
+- Images migrated to `next/image` with responsive sizes; modals dynamic-imported; events section server-rendered (home CLS 0.18 -> 0.04).
 - Updated all dependencies to latest: `next` 16.4.6 (clears the build-time security advisory), `i18next` 27.2.10, `react-i18next` 18.0.3, `maplibre-gl` 6.20.0, `tailwindcss` 4.3.5, `@tanstack/react-query` 5.108.4, plus remaining direct and transitive bumps. `oxlint` stays on 1.94.0 because 1.95.0 SIGILLs on CPUs without BMI2 (oxc#30164). `bun audit` reports no vulnerabilities.
 - Pinned Bun to `1.4.5` in `package.json` and CI.
 - Connected Lake Louise AMS diagnostic sheet in `SosPanel.tsx` with global high-altitude advisory dispatchers and `AppShell`.
@@ -57,6 +64,10 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Translator API failure no longer presents source text as the translation; shows error with retry.
+- Onboarding account-type now routes to interests; signed-out profile shows sign-in prompt; hotel booking preserves return path through login.
+- `/guides` merges verified DB guides with the catalogue (deduped by id and name+place) and wraps names instead of truncating.
+- Removed floating SOS button that covered primary CTAs; fixed offline-state hydration mismatch in the shell badge.
 - Prevented narrow-viewport clipping and overlap: the translator cards shrink below 320px, the voice bar no longer wraps into a tall overlay, and long guide, transit, map, hotel, and language labels wrap instead of truncating.
 - Added `src/app/icon.svg` from the existing brand mark so browsers stop logging a 404 for `/favicon.ico`.
 - Labeled the home search field, translator phrase field, and scanner file upload for assistive technology; login validation errors now use `role="alert"`.
@@ -115,6 +126,8 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Removed
 
+- Unreachable `.dark` palette and `dark:` variants (app is light-only explicit), `MobileSosFab`, unused `useGuideNav` hook, dead exports/CSS classes, and language `flag` fields.
+- Map demo menu gated to development builds; dead disabled Message button on guide profiles.
 - Removed the unused ESLint stack (`eslint`, `@eslint/js`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `globals`, `eslint.config.js`); `bun run lint` already uses Oxlint.
 - Removed `prettier`, `eslint-config-prettier`, `eslint-plugin-prettier`, `.prettierrc`, and `.prettierignore` in favor of native `bun fmt`.
 - Dead modules with no importers: `src/lib/error-capture.ts` and `src/lib/error-page.ts` (leftovers from a pre-Next h3 scaffold), `src/lib/config.server.ts` (empty placeholder).
