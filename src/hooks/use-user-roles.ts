@@ -89,10 +89,16 @@ export function useUserRoles(): UserRolesState {
 
       // Direct roles from DB or JWT
       const dbRoles = (rolesData?.map((r: { role: string }) => r.role) ?? []) as (
-        "admin" | "host" | "guide" | "verifier"
+        | "admin"
+        | "host"
+        | "guide"
+        | "verifier"
       )[];
       const jwtRoles = ((user.app_metadata?.roles as string[] | undefined) ?? []) as (
-        "admin" | "host" | "guide" | "verifier"
+        | "admin"
+        | "host"
+        | "guide"
+        | "verifier"
       )[];
 
       const mergedRolesSet = new Set<"admin" | "host" | "guide" | "verifier">([

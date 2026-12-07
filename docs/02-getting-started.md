@@ -55,20 +55,20 @@ Open http://localhost:3000. With no `.env.local`, the app runs in **demo mode**:
 
 ## Scripts
 
-| Command                       | What it does                         |
-| ----------------------------- | ------------------------------------ |
-| `bun run dev`                 | Dev server                           |
-| `bun run build` / `bun start` | Production build / serve             |
-| `bun run lint`                | Oxlint                               |
-| `bun check`                   | Typecheck TypeScript project         |
-| `bun fmt` / `bun fmt --check` | Bun formatter                        |
-| `bun test`                    | Unit tests                           |
-| `bun run test:e2e`            | Playwright (desktop + mobile Chrome) |
+| Command                           | What it does                         |
+| --------------------------------- | ------------------------------------ |
+| `bun run dev`                     | Dev server                           |
+| `bun run build` / `bun start`     | Production build / serve             |
+| `bun run lint`                    | Oxlint                               |
+| `bun check`                       | Typecheck TypeScript project         |
+| `bun run format` / `format:check` | Oxfmt (Oxc formatter)                |
+| `bun test`                        | Unit tests                           |
+| `bun run test:e2e`                | Playwright (desktop + mobile Chrome) |
 
 ## Quality gates — run before every PR
 
 ```bash
-bun fmt --check
+bun run format:check
 bun run lint
 bun check
 bun test

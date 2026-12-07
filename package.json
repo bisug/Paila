@@ -2,7 +2,6 @@
   "name": "paila",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
   "sideEffects": false,
   "scripts": {
     "dev": "next dev",
@@ -10,8 +9,8 @@
     "start": "next start",
     "lint": "oxlint --ignore-pattern \"public/**\"",
     "typecheck": "bun check",
-    "format": "bun fmt",
-    "format:check": "bun fmt --check",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test": "bun test",
     "test:e2e": "playwright test"
   },
@@ -43,7 +42,9 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "oxfmt": "0.79.0",
     "oxlint": "~1.94.0",
     "typescript": "^7.0.2"
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }

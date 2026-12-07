@@ -103,11 +103,11 @@ The platform was built as a direct response to a challenge from the **[JunctionX
 
 ### Tooling
 
-| Tool                                                              | Purpose                     |
-| ----------------------------------------------------------------- | --------------------------- |
-| [Playwright](https://playwright.dev/)                             | End-to-end testing          |
-| [Oxlint](https://oxc.rs/) + [Bun Fmt](https://bun.sh/docs/format) | Code quality and formatting |
-| [GitHub Actions](https://github.com/features/actions)             | CI: typecheck, lint, build  |
+| Tool                                                  | Purpose                    |
+| ----------------------------------------------------- | -------------------------- |
+| [Playwright](https://playwright.dev/)                 | End-to-end testing         |
+| [Oxc](https://oxc.rs/) (oxlint + oxfmt)               | Linting and formatting     |
+| [GitHub Actions](https://github.com/features/actions) | CI: typecheck, lint, build |
 
 ---
 
@@ -303,7 +303,7 @@ Copy `.env.example` to `.env` and populate the following:
 | `bun run start`     | Start the production server (after `build`)  |
 | `bun run lint`      | Run Oxlint across the codebase               |
 | `bun run typecheck` | Run TypeScript type checking (`bun check`)   |
-| `bun run format`    | Format all files with `bun fmt`              |
+| `bun run format`    | Format all files with `oxfmt` (Oxc)          |
 | `bun run test:e2e`  | Run end-to-end tests with Playwright         |
 
 ---

@@ -15,7 +15,7 @@
 A change is done when all five pass:
 
 ```bash
-bun fmt --check          # formatting
+bun run format:check   # oxfmt
 bun run lint             # oxlint
 bun check                # typecheck
 bun test                 # unit tests
