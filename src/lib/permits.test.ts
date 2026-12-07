@@ -8,7 +8,11 @@ import {
 
 describe("Trekking Permits cryptographic verification", () => {
   test("generates and verifies valid signed permit payload", async () => {
-    const permit = SEED_PERMITS[0];
+    // Seed permits carry fixed 2026 dates; keep this test valid past their expiry.
+    const permit = {
+      ...SEED_PERMITS[0],
+      validTo: new Date(Date.now() + 365 * 86_400_000).toISOString().slice(0, 10),
+    };
     const signature = await signPermit(permit);
     const token = await generatePermitQrPayload({ ...permit, signature });
 
