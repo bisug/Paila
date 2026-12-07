@@ -49,7 +49,18 @@ export async function getWikipediaIntro(name: string): Promise<string | null> {
 }
 
 const MONTH_NAMES = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
 ] as const;
 
 // Decade climate normals from Open-Meteo (ERA5): temperatures from the
@@ -85,11 +96,11 @@ export async function getClimateSummary(lat: number, lng: number): Promise<strin
     const rain = rainJson.daily?.precipitation_sum ?? [];
     if (times.length === 0) return null;
 
-    const monthMaxSum = new Array(12).fill(0) as number[];
-    const monthMaxN = new Array(12).fill(0) as number[];
-    const monthMinSum = new Array(12).fill(0) as number[];
-    const monthMinN = new Array(12).fill(0) as number[];
-    const monthRain = new Array(12).fill(0) as number[];
+    const monthMaxSum = Array.from({ length: 12 }, () => 0);
+    const monthMaxN = Array.from({ length: 12 }, () => 0);
+    const monthMinSum = Array.from({ length: 12 }, () => 0);
+    const monthMinN = Array.from({ length: 12 }, () => 0);
+    const monthRain = Array.from({ length: 12 }, () => 0);
     let years = new Set<string>();
 
     for (let i = 0; i < times.length; i++) {

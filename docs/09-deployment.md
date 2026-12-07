@@ -25,11 +25,11 @@ Vercel (Next.js 16 App Router, Node runtime). Supabase for data/auth/storage. Ma
 2. **Admin** — set `admin_settings.admin_email` (SQL editor or dashboard) so signups with that email are auto-promoted.
 3. **Environment variables** (Vercel → Project → Settings → Environment Variables):
 
-   | Required for a functioning app  | Optional                                            |
-   | ------------------------------- | --------------------------------------------------- |
-   | `NEXT_PUBLIC_SUPABASE_URL`      | `SUPABASE_SERVICE_ROLE_KEY`                         |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `MAPBOX_SECRET_TOKEN`                               |
-   | `NEXT_PUBLIC_MAPBOX_TOKEN`      | —                                                    |
+   | Required for a functioning app  | Optional                    |
+   | ------------------------------- | --------------------------- |
+   | `NEXT_PUBLIC_SUPABASE_URL`      | `SUPABASE_SERVICE_ROLE_KEY` |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `MAPBOX_SECRET_TOKEN`       |
+   | `NEXT_PUBLIC_MAPBOX_TOKEN`      | —                           |
 
    **Do not set `ENABLE_DEMO_SCAN` in production** — it is hard-guarded to non-production builds anyway; belt and suspenders.
 

@@ -73,11 +73,7 @@ async function translateViaMyMemory(
       responseData?: { translatedText?: string };
     };
     const translated = data?.responseData?.translatedText;
-    if (
-      translated &&
-      !translated.startsWith("MYMEMORY WARNING:") &&
-      translated.trim() !== text
-    ) {
+    if (translated && !translated.startsWith("MYMEMORY WARNING:") && translated.trim() !== text) {
       return translated;
     }
     return null;

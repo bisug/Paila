@@ -62,20 +62,20 @@ The platform was built as a direct response to a challenge from the **[JunctionX
 
 ## Features
 
-| Feature                              | Description                                                             |
-| ------------------------------------ | ----------------------------------------------------------------------- |
-| 🏨 **Hotel & Homestay Discovery**    | Browse and book local accommodations with verified listings             |
-| 🧭 **Guide Verification**            | Connect with trusted guides via a formal ID-based verification workflow |
-| 🗺️ **Interactive Footprint Map**     | Explore Nepal's destinations with an embedded Mapbox experience         |
+| Feature                              | Description                                                                              |
+| ------------------------------------ | ---------------------------------------------------------------------------------------- |
+| 🏨 **Hotel & Homestay Discovery**    | Browse and book local accommodations with verified listings                              |
+| 🧭 **Guide Verification**            | Connect with trusted guides via a formal ID-based verification workflow                  |
+| 🗺️ **Interactive Footprint Map**     | Explore Nepal's destinations with an embedded Mapbox experience                          |
 | 🤝 **Translator**                    | Break the language barrier with real-time free machine translation (Google GTX/MyMemory) |
-| 📷 **ID Scanner**                    | Secure profile and booking flows with document scanning                 |
-| 🚌 **Transport Finder**              | Discover local transport options for seamless travel                    |
-| 💬 **Talk**                          | Voice translator + phrasebook for the road                            |
-| 📊 **Community Impact Dashboard**    | Visualise how tourist spending benefits local communities               |
-| 👤 **Traveller & Business Profiles** | Separate account types for tourists and local service providers         |
-| 🔔 **Notifications**                 | Real-time in-app notifications for bookings and updates                 |
-| 🌐 **25-language Support**           | Full i18n support covering major global and regional languages          |
-| 🛡️ **Admin Dashboard**               | Guide verification management and admin controls                        |
+| 📷 **ID Scanner**                    | Secure profile and booking flows with document scanning                                  |
+| 🚌 **Transport Finder**              | Discover local transport options for seamless travel                                     |
+| 💬 **Talk**                          | Voice translator + phrasebook for the road                                               |
+| 📊 **Community Impact Dashboard**    | Visualise how tourist spending benefits local communities                                |
+| 👤 **Traveller & Business Profiles** | Separate account types for tourists and local service providers                          |
+| 🔔 **Notifications**                 | Real-time in-app notifications for bookings and updates                                  |
+| 🌐 **25-language Support**           | Full i18n support covering major global and regional languages                           |
+| 🛡️ **Admin Dashboard**               | Guide verification management and admin controls                                         |
 
 ---
 
@@ -95,11 +95,11 @@ The platform was built as a direct response to a challenge from the **[JunctionX
 
 ### Integrations
 
-| Integration                                                            | Purpose                                     |
-| ---------------------------------------------------------------------- | ------------------------------------------- |
-| [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/) (`react-map-gl`) | Interactive maps, geocoding, and directions |
-| Google GTX / MyMemory, Wikipedia, Open-Meteo                 | Free key-less translation, place context, elevation/climate    |
-| [i18next](https://www.i18next.com/)                                    | Internationalisation (25 locales)           |
+| Integration                                                            | Purpose                                                     |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/) (`react-map-gl`) | Interactive maps, geocoding, and directions                 |
+| Google GTX / MyMemory, Wikipedia, Open-Meteo                           | Free key-less translation, place context, elevation/climate |
+| [i18next](https://www.i18next.com/)                                    | Internationalisation (25 locales)                           |
 
 ### Tooling
 
@@ -348,7 +348,7 @@ Click **Deploy**. Vercel will build, optimise, and distribute the app globally v
 | ------------------------- | ------------------------------------------------------------------------------------------- |
 | Secret management         | Never commit `.env`; use Vercel environment variables for production secrets                |
 | Supabase RLS              | Row-Level Security policies enforce data isolation at the database level                    |
-| Server-only keys          | `SUPABASE_SERVICE_ROLE_KEY` is never exposed to the client bundle                        |
+| Server-only keys          | `SUPABASE_SERVICE_ROLE_KEY` is never exposed to the client bundle                           |
 | OAuth redirect validation | Only allow-listed URLs in Supabase Auth can receive auth callbacks                          |
 | Maps token restriction    | Restrict `NEXT_PUBLIC_MAPBOX_TOKEN` by allowed URLs in the Mapbox account                   |
 | Demo scanner flag         | `ENABLE_DEMO_SCAN` must remain unset in production — it bypasses real document verification |

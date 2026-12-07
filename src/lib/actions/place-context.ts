@@ -33,7 +33,10 @@ function splitSentences(text: string): string[] {
 // Strip parentheticals like "(Nepali: घान्द्रुक pronounced [ɡʱandɾuk])"
 // that Wikipedia intros lead with.
 function stripParentheticals(sentence: string): string {
-  return sentence.replace(/\s*\([^)]*\)/g, "").replace(/\s{2,}/g, " ").trim();
+  return sentence
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
 const CULTURE_RE =
@@ -68,7 +71,10 @@ export async function getPlaceContext({
       ? `${name} sits at ${elevationMeters} m.`
       : "No detailed description available for this place yet.");
 
-  const cultureSentences = sentences.slice(2).filter((s) => CULTURE_RE.test(s)).slice(0, 2);
+  const cultureSentences = sentences
+    .slice(2)
+    .filter((s) => CULTURE_RE.test(s))
+    .slice(0, 2);
   const culture =
     (cultureSentences.length ? cultureSentences.join(" ") : sentences[2]) ??
     "Local history and customs for this place are still being documented.";
