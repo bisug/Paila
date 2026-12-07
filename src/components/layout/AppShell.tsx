@@ -30,12 +30,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarMinimized, setSidebarMinimized] = useState(false);
 
-  // Read the real value on first render so an offline user does not see a green
-  // "online" badge flip to amber. Guard on `window`: Node also exposes a global
-  // `navigator` whose `onLine` is `undefined`, which would render "Offline" in SSR.
-  const [isOnline, setIsOnline] = useState(() =>
-    typeof window === "undefined" ? true : navigator.onLine,
-  );
+  // Start synced with the server render ("online"), then adopt the real value
+  // after mount. Reading navigator.onLine during first client render caused a
+  // hydration mismatch for offline users (server Online vs client Offline).
+  const [isOnline, setIsOnline] = useState(true);
   const [forceOffline, setForceOffline] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
 
@@ -43,6 +41,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (typeof window === "undefined") return;
     const savedForce = localStorage.getItem("force_offline") === "true";
     setForceOffline(savedForce);
+    setIsOnline(navigator.onLine);
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
     const handleOpenSos = () => {
