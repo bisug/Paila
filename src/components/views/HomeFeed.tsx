@@ -456,7 +456,7 @@ function Rating({ rating, reviews }: { rating: number; reviews: number }) {
     <span className="inline-flex items-center gap-1">
       <Star size={11} className="fill-amber-400 stroke-amber-400" />
       <span className="text-xs font-semibold text-stone-700">{rating.toFixed(1)}</span>
-      <span className="text-xs text-stone-500">({reviews})</span>
+      <span className="text-xs text-stone-600">({reviews})</span>
     </span>
   );
 }
@@ -563,7 +563,7 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
             </span>
           </div>
           {weather && (
-            <div className="text-xs font-medium text-stone-500 mt-0.5 tabular-nums">
+            <div className="text-xs font-medium text-stone-600 mt-0.5 tabular-nums">
               Feels like {weather.feelsLike}° · Humidity {weather.humidity}%
             </div>
           )}
@@ -583,20 +583,20 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
 
       <div className="relative grid grid-cols-4 divide-x divide-stone-200/70 border-t border-stone-200/70 bg-white/60 p-2 backdrop-blur-xs">
         <div className="flex flex-col items-center justify-center p-1 text-center">
-          <Mountain size={13} className="text-stone-500 mb-0.5" />
-          <span className="text-xs text-stone-500 font-bold uppercase">Elev</span>
+          <Mountain size={13} className="text-stone-600 mb-0.5" />
+          <span className="text-xs text-stone-600 font-bold uppercase">Elev</span>
           <span className="text-xs font-bold text-stone-900 tabular-nums">{elevation}</span>
         </div>
         <div className="flex flex-col items-center justify-center p-1 text-center">
-          <Wind size={13} className="text-stone-500 mb-0.5" />
-          <span className="text-xs text-stone-500 font-bold uppercase">Wind</span>
+          <Wind size={13} className="text-stone-600 mb-0.5" />
+          <span className="text-xs text-stone-600 font-bold uppercase">Wind</span>
           <span className="text-xs font-bold text-stone-900 tabular-nums">
             {weather ? `${weather.wind} km/h` : "..."}
           </span>
         </div>
         <div className="flex flex-col items-center justify-center p-1 text-center">
-          <Sun size={13} className="text-stone-500 mb-0.5" />
-          <span className="text-xs text-stone-500 font-bold uppercase">UV</span>
+          <Sun size={13} className="text-stone-600 mb-0.5" />
+          <span className="text-xs text-stone-600 font-bold uppercase">UV</span>
           <span
             className={`text-xs font-bold tabular-nums ${weather && weather.uv > 7 ? "text-red-600" : "text-stone-900"}`}
           >
@@ -604,8 +604,8 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
           </span>
         </div>
         <div className="flex flex-col items-center justify-center p-1 text-center">
-          <Sunset size={13} className="text-stone-500 mb-0.5" />
-          <span className="text-xs text-stone-500 font-bold uppercase">Sunset</span>
+          <Sunset size={13} className="text-stone-600 mb-0.5" />
+          <span className="text-xs text-stone-600 font-bold uppercase">Sunset</span>
           <span className="text-xs font-bold text-stone-900 tabular-nums">
             {weather ? weather.sunset : "..."}
           </span>
@@ -638,7 +638,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-bold text-stone-900">Currency Exchange</p>
-            <p className="text-xs font-semibold text-stone-500">
+            <p className="text-xs font-semibold text-stone-600">
               {liveRate ? `1 USD = ${liveRate.toFixed(2)} NPR` : "Loading live rates..."}
             </p>
           </div>
@@ -821,7 +821,7 @@ function CurrencyConverter({ rates }: { rates: Record<string, number> | null }) 
       <div className="space-y-2.5">
         <div>
           <div className="flex justify-between items-center mb-1">
-            <label className="text-xs font-bold uppercase tracking-wide text-stone-500">
+            <label className="text-xs font-bold uppercase tracking-wide text-stone-600">
               You Pay
             </label>
             {rates && (
@@ -847,7 +847,7 @@ function CurrencyConverter({ rates }: { rates: Record<string, number> | null }) 
           />
         </div>
         <div>
-          <label className="text-xs font-bold uppercase tracking-wide text-stone-500 mb-1 block">
+          <label className="text-xs font-bold uppercase tracking-wide text-stone-600 mb-1 block">
             You Receive in Nepal
           </label>
           <div className="w-full text-lg font-bold bg-stone-100/80 text-stone-900 border border-stone-200 rounded-xl px-3 py-2 tabular-nums">
@@ -1003,9 +1003,9 @@ function LocalEventsSection({
           <CalendarDays size={14} className="text-terracotta" />
           <h2 className="text-sm font-bold text-stone-900">Local Festivals & Events Near You</h2>
         </div>
-        <span className="text-xs font-semibold text-stone-500">{enriched.length} upcoming</span>
+        <span className="text-xs font-semibold text-stone-600">{enriched.length} upcoming</span>
       </div>
-      <p className="text-xs text-stone-500 mb-3">
+      <p className="text-xs text-stone-600 mb-3">
         Jatras, pujas, markets, workshops and community nights happening around you.
       </p>
 
@@ -1015,7 +1015,7 @@ function LocalEventsSection({
             <p className="text-xs font-bold uppercase tracking-widest text-terracotta">
               Recommended for you
             </p>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-stone-600">
               {hasBehaviorSignal ? "Based on what you've tapped" : "Based on your interests"}
             </p>
           </div>
@@ -1082,7 +1082,7 @@ function LocalEventsSection({
                       <p className="text-xs font-bold text-stone-900 leading-tight line-clamp-2">
                         {ev.title}
                       </p>
-                      <p className="mt-1 text-xs text-stone-500">
+                      <p className="mt-1 text-xs text-stone-600">
                         {f.date} ·{" "}
                         {ev.distanceKm < 1
                           ? `${Math.round(ev.distanceKm * 1000)} m`
@@ -1097,7 +1097,7 @@ function LocalEventsSection({
                       onClick={() => {
                         handleDismiss({ id: ev.id, category: ev.category, title: ev.title });
                       }}
-                      className="inline-flex min-h-11 items-center text-xs font-semibold text-stone-500 hover:text-terracotta hover:underline"
+                      className="inline-flex min-h-11 items-center text-xs font-semibold text-stone-600 hover:text-terracotta hover:underline"
                     >
                       Not interested
                     </button>
@@ -1132,7 +1132,7 @@ function LocalEventsSection({
                   clearEventPrefs();
                   setPrefs({ counts: {}, lastUpdated: Date.now() });
                 }}
-                className="text-xs font-semibold text-stone-500 hover:text-stone-600 hover:underline"
+                className="text-xs font-semibold text-stone-600 hover:text-stone-600 hover:underline"
               >
                 Reset preferences
               </button>
@@ -1177,7 +1177,7 @@ function LocalEventsSection({
       </div>
 
       {enriched.length === 0 && (
-        <p className="text-xs text-stone-500 italic py-4 text-center">
+        <p className="text-xs text-stone-600 italic py-4 text-center">
           No upcoming {activeCategory.toLowerCase()} events nearby right now.
         </p>
       )}
@@ -1234,7 +1234,7 @@ function LocalEventsSection({
                 <h3 className="text-sm font-bold text-stone-900 leading-snug line-clamp-2">
                   {ev.title}
                 </h3>
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-500">
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600">
                   <span className="inline-flex items-center gap-1">
                     <Clock size={10} />
                     {f.date} · {f.time}
@@ -1324,12 +1324,12 @@ function FeaturedCard({
                 <BadgeCheck size={14} className="inline ml-1.5 text-pine align-text-top" />
               )}
             </h2>
-            <p className="mt-0.5 md:mt-1 text-sm md:text-base text-stone-500 line-clamp-1">
+            <p className="mt-0.5 md:mt-1 text-sm md:text-base text-stone-600 line-clamp-1">
               {experience.subtitle}
             </p>
           </div>
         </div>
-        <div className="mt-3 md:mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm text-stone-500">
+        <div className="mt-3 md:mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm text-stone-600">
           <span className="inline-flex items-center gap-1">
             <MapPin size={11} className="shrink-0 md:w-3 md:h-3" aria-hidden="true" />
             {experience.place}
@@ -1345,7 +1345,7 @@ function FeaturedCard({
             <span className="text-xl md:text-2xl font-bold text-stone-900 tabular-nums">
               {experience.price}
             </span>
-            <span className="ml-1 text-xs md:text-sm text-stone-500">NPR / person</span>
+            <span className="ml-1 text-xs md:text-sm text-stone-600">NPR / person</span>
           </div>
           <button
             type="button"
@@ -1404,14 +1404,14 @@ function ExperienceCard({
           </p>
           {experience.verified && <BadgeCheck size={13} className="shrink-0 mt-0.5 text-pine" />}
         </div>
-        <p className="mt-1 flex items-center gap-1 text-xs text-stone-500">
+        <p className="mt-1 flex items-center gap-1 text-xs text-stone-600">
           <MapPin size={10} aria-hidden="true" />
           {experience.place.split(",")[0]}
         </p>
         <div className="mt-2 flex items-center justify-between">
           <Rating rating={experience.rating} reviews={experience.reviews} />
           <span className="text-xs font-bold text-terracotta tabular-nums">
-            {experience.price} <span className="font-normal text-stone-500">NPR</span>
+            {experience.price} <span className="font-normal text-stone-600">NPR</span>
           </span>
         </div>
       </div>
@@ -1422,13 +1422,13 @@ function ExperienceCard({
 function EmptyState({ query, onClear }: { query: string; onClear?: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 text-center px-8 rounded-2xl bg-white border border-stone-200/80 shadow-xs my-4">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-stone-100 text-stone-500 mb-3 border border-stone-200">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-stone-100 text-stone-600 mb-3 border border-stone-200">
         <Search size={22} />
       </div>
       <p className="text-base font-bold text-stone-900">No experiences found</p>
       {query ? (
         <>
-          <p className="mt-1 text-sm text-stone-500 max-w-sm">
+          <p className="mt-1 text-sm text-stone-600 max-w-sm">
             No results for "<span className="font-semibold text-stone-700">{query}</span>". Try
             searching another destination or activity.
           </p>
@@ -1443,7 +1443,7 @@ function EmptyState({ query, onClear }: { query: string; onClear?: () => void })
           )}
         </>
       ) : (
-        <p className="mt-1 text-sm text-stone-500">Try a different category or destination.</p>
+        <p className="mt-1 text-sm text-stone-600">Try a different category or destination.</p>
       )}
     </div>
   );
@@ -1617,7 +1617,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
           <div className="relative flex-1">
             <Search
               size={15}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-500"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-600"
             />
             <input
               type="search"
@@ -1631,7 +1631,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
           <button
             onClick={handleUseMyLocation}
             disabled={isLoadingLocation}
-            className="h-11 w-11 shrink-0 grid place-items-center rounded-xl border border-stone-200 bg-white text-stone-500 hover:text-terracotta active:scale-95 transition-all"
+            className="h-11 w-11 shrink-0 grid place-items-center rounded-xl border border-stone-200 bg-white text-stone-600 hover:text-terracotta active:scale-95 transition-all"
             aria-label="Use My Location"
             title="Use My Location"
           >
@@ -1648,7 +1648,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
       <div className="bg-white border-b border-stone-100 py-2.5 px-4 md:px-8 overflow-hidden relative">
         <div className="flex items-center gap-2">
           <MapPin size={12} className="text-terracotta shrink-0" aria-hidden="true" />
-          <span className="text-xs font-bold uppercase tracking-widest text-stone-500 shrink-0 border-r border-stone-200 pr-2">
+          <span className="text-xs font-bold uppercase tracking-widest text-stone-600 shrink-0 border-r border-stone-200 pr-2">
             Local Alerts
           </span>
 
@@ -1716,7 +1716,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
               <div className="mb-3 flex items-end justify-between gap-3">
                 <div>
                   <h2 className="text-sm md:text-base font-bold text-stone-900">Today near you</h2>
-                  <p className="mt-0.5 text-xs text-stone-500">
+                  <p className="mt-0.5 text-xs text-stone-600">
                     Weather, elevation, and quick safety context.
                   </p>
                 </div>
@@ -1728,7 +1728,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
               <div className="mb-3 flex items-end justify-between gap-3">
                 <div>
                   <h2 className="text-sm md:text-base font-bold text-stone-900">Essential tools</h2>
-                  <p className="mt-0.5 text-xs text-stone-500">
+                  <p className="mt-0.5 text-xs text-stone-600">
                     Currency, permits, and emergency help.
                   </p>
                 </div>
@@ -1750,11 +1750,11 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
             <div className="flex items-end justify-between gap-4 mb-4">
               <div>
                 <h2 className="text-lg font-bold text-stone-900">Picked for your next visit</h2>
-                <p className="mt-0.5 text-sm text-stone-500">
+                <p className="mt-0.5 text-sm text-stone-600">
                   Suggestions adapt as you mark places visited.
                 </p>
               </div>
-              <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider text-stone-500">
+              <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider text-stone-600">
                 Based on where you've been
               </span>
             </div>
@@ -1787,7 +1787,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                         {rec.experience.title}
                       </p>
                       <div className="mt-1 flex items-center justify-between">
-                        <span className="text-xs text-stone-500">
+                        <span className="text-xs text-stone-600">
                           {rec.depth === "signature"
                             ? "Signature"
                             : rec.depth === "deeper"
@@ -1796,7 +1796,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                         </span>
                         <span className="text-xs font-bold text-terracotta tabular-nums">
                           {rec.experience.price}
-                          <span className="font-normal text-stone-500"> NPR</span>
+                          <span className="font-normal text-stone-600"> NPR</span>
                         </span>
                       </div>
                     </div>
@@ -1804,7 +1804,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                   <button
                     type="button"
                     onClick={() => markVisited(rec.spotId)}
-                    className="shrink-0 border-l border-stone-100 px-3 min-w-[44px] text-xs font-bold uppercase tracking-wider text-stone-500 hover:bg-stone-50"
+                    className="shrink-0 border-l border-stone-100 px-3 min-w-[44px] text-xs font-bold uppercase tracking-wider text-stone-600 hover:bg-stone-50"
                     aria-label={`Mark ${rec.spotLabel} as visited`}
                     title={`Mark ${rec.spotLabel} as visited`}
                   >
@@ -1828,12 +1828,12 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                   <h2 className="text-lg font-bold text-stone-900">
                     {interests.length ? "Recommended for you" : "Recommended nearby"}
                   </h2>
-                  <p className="mt-0.5 text-sm text-stone-500">
+                  <p className="mt-0.5 text-sm text-stone-600">
                     Verified experiences from local hosts and guides.
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="hidden md:inline text-xs font-semibold text-stone-500">
+                  <span className="hidden md:inline text-xs font-semibold text-stone-600">
                     {filtered.length} matches
                   </span>
                   {interests.length > 0 && (
@@ -1866,7 +1866,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                 <div className="mb-4 flex items-end justify-between gap-4">
                   <div>
                     <h2 className="text-lg font-bold text-stone-900">More experiences</h2>
-                    <p className="mt-0.5 text-sm text-stone-500">
+                    <p className="mt-0.5 text-sm text-stone-600">
                       Compare nearby options by place, rating, and price.
                     </p>
                   </div>

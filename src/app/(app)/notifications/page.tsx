@@ -68,7 +68,7 @@ export default function NotificationsPage() {
         <Link
           href="/"
           aria-label="Back to home"
-          className="grid h-11 w-11 place-items-center rounded-lg text-stone-500 hover:bg-stone-100 transition-colors"
+          className="grid h-11 w-11 place-items-center rounded-lg text-stone-600 hover:bg-stone-100 transition-colors"
         >
           <ArrowLeft size={20} />
         </Link>
@@ -84,10 +84,10 @@ export default function NotificationsPage() {
         )}
         {loading ? (
           <div className="flex justify-center py-12">
-            <Loader2 className="animate-spin text-stone-500" />
+            <Loader2 className="animate-spin text-stone-600" />
           </div>
         ) : items.length === 0 ? (
-          <div className="text-center py-12 text-stone-500 text-sm">
+          <div className="text-center py-12 text-stone-600 text-sm">
             <CheckCheck size={32} className="mx-auto mb-2 text-stone-300" />
             You're all caught up.
           </div>
@@ -103,7 +103,7 @@ export default function NotificationsPage() {
                       {!n.read && <span className="sr-only">Unread: </span>}
                       {n.title}
                     </h2>
-                    <span className="text-xs text-stone-500 whitespace-nowrap">
+                    <span className="text-xs text-stone-600 whitespace-nowrap">
                       {new Date(n.created_at).toLocaleDateString()}
                     </span>
                   </div>

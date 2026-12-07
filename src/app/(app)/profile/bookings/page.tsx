@@ -192,7 +192,7 @@ export default function BookingsPage() {
     <div className="min-h-dvh bg-background px-4 pt-5 pb-32 md:pb-8 md:max-w-2xl md:mx-auto">
       <Link
         href="/profile"
-        className="inline-flex min-h-11 items-center gap-1 px-2 -ml-2 text-sm font-medium text-stone-500 hover:text-stone-900"
+        className="inline-flex min-h-11 items-center gap-1 px-2 -ml-2 text-sm font-medium text-stone-600 hover:text-stone-900"
       >
         <ChevronLeft size={16} /> Profile
       </Link>

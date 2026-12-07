@@ -102,7 +102,7 @@ export default function AdminGuidesPage() {
         <div className="text-center">
           <ShieldCheck size={40} className="mx-auto text-stone-300" />
           <h1 className="mt-3 text-lg font-bold text-stone-900">Admins only</h1>
-          <p className="mt-1 text-sm text-stone-500">You don't have access to this page.</p>
+          <p className="mt-1 text-sm text-stone-600">You don't have access to this page.</p>
           <Link href="/" className="mt-4 inline-block text-sm font-semibold text-terracotta">
             Go home
           </Link>
@@ -120,7 +120,7 @@ export default function AdminGuidesPage() {
         <Link
           href="/"
           aria-label="Back to home"
-          className="grid h-11 w-11 place-items-center rounded-lg text-stone-500 hover:bg-stone-100"
+          className="grid h-11 w-11 place-items-center rounded-lg text-stone-600 hover:bg-stone-100"
         >
           <ArrowLeft size={20} />
         </Link>
@@ -158,18 +158,18 @@ export default function AdminGuidesPage() {
               Save
             </button>
           </div>
-          <p className="mt-2 text-xs text-stone-500">
+          <p className="mt-2 text-xs text-stone-600">
             Address shown alongside in-app alerts. Email delivery requires a verified domain to be
             configured by the workspace admin.
           </p>
         </section>
 
         <section>
-          <h2 className="px-1 mb-2 text-xs font-bold uppercase tracking-wider text-stone-500">
+          <h2 className="px-1 mb-2 text-xs font-bold uppercase tracking-wider text-stone-600">
             Pending ({pending.length})
           </h2>
           {pending.length === 0 ? (
-            <p className="px-1 text-sm text-stone-500">No pending submissions.</p>
+            <p className="px-1 text-sm text-stone-600">No pending submissions.</p>
           ) : (
             <div className="space-y-3">
               {pending.map((s) => (
@@ -189,7 +189,7 @@ export default function AdminGuidesPage() {
 
         {reviewed.length > 0 && (
           <section>
-            <h2 className="px-1 mb-2 text-xs font-bold uppercase tracking-wider text-stone-500">
+            <h2 className="px-1 mb-2 text-xs font-bold uppercase tracking-wider text-stone-600">
               Reviewed
             </h2>
             <div className="space-y-3">
@@ -248,10 +248,10 @@ function SubCard({
         <div className="flex items-start justify-between gap-2">
           <div>
             <h3 className="font-bold text-stone-900">{sub.full_name}</h3>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-stone-600">
               {sub.place} · {maskTail(sub.phone)}
             </p>
-            <p className="text-xs text-stone-500 mt-0.5">ID: {maskTail(sub.guide_id_number)}</p>
+            <p className="text-xs text-stone-600 mt-0.5">ID: {maskTail(sub.guide_id_number)}</p>
           </div>
           <span
             className={`text-xs font-bold uppercase tracking-wider rounded-full border px-2 py-0.5 ${statusColor}`}

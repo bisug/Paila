@@ -29,9 +29,7 @@ export default function SettingsPage() {
       <div className="rounded-card bg-card border border-border shadow-card p-4 mb-4">
         <div className="flex items-center justify-between mb-3">
           <p className="text-sm font-bold text-foreground">{t("language.label")}</p>
-          <p className="text-xs font-medium text-muted-foreground">
-            {current.flag} {current.label}
-          </p>
+          <p className="text-xs font-medium text-muted-foreground">{current.label}</p>
         </div>
         <div className="grid grid-cols-2 gap-2 max-h-[60dvh] overflow-y-auto">
           {LANGUAGES.map((lang) => {
@@ -50,7 +48,6 @@ export default function SettingsPage() {
                     : "border-border bg-card text-foreground hover:bg-muted font-medium"
                 }`}
               >
-                <span className="text-base leading-none">{lang.flag}</span>
                 <span className="flex-1 break-words">{lang.label}</span>
               </button>
             );

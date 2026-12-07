@@ -409,7 +409,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                   <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-stone-600">
                           Prepared SOS
                         </p>
                         <p className="mt-1 text-sm font-bold text-stone-900">
@@ -418,7 +418,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                             : "Ready to send"}
                         </p>
                       </div>
-                      <span className="rounded-full bg-stone-100 px-2 py-1 text-xs font-bold uppercase text-stone-500">
+                      <span className="rounded-full bg-stone-100 px-2 py-1 text-xs font-bold uppercase text-stone-600">
                         {latestIncident.mode}
                       </span>
                     </div>
@@ -453,10 +453,10 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                 <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-stone-600">
                         Local SOS queue
                       </p>
-                      <p className="mt-1 text-xs font-semibold text-stone-500">
+                      <p className="mt-1 text-xs font-semibold text-stone-600">
                         {pendingOfflineCount
                           ? `${pendingOfflineCount} SOS item queued offline`
                           : "No offline SOS items waiting"}
@@ -481,11 +481,11 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                             <p className="truncate text-xs font-bold text-stone-800">
                               {incident.contactLabel}
                             </p>
-                            <p className="text-xs font-semibold text-stone-500">
+                            <p className="text-xs font-semibold text-stone-600">
                               {formatPanelDate(incident.createdAt)}
                             </p>
                           </div>
-                          <span className="shrink-0 rounded-full bg-white px-2 py-1 text-xs font-bold text-stone-500">
+                          <span className="shrink-0 rounded-full bg-white px-2 py-1 text-xs font-bold text-stone-600">
                             {incident.status === "queued-offline" ? "Queued" : "Ready"}
                           </span>
                         </div>
@@ -512,7 +512,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                       <span className="block text-sm font-bold text-stone-900">
                         AMS Symptom Checker
                       </span>
-                      <span className="block truncate text-xs text-stone-500">
+                      <span className="block truncate text-xs text-stone-600">
                         Calculate your Lake Louise Score
                       </span>
                     </span>
@@ -531,7 +531,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                         <PhoneCall className="shrink-0 text-red-600" size={18} />
                         <span className="min-w-0">
                           <span className="block truncate">{link.label}</span>
-                          <span className="block text-xs font-semibold text-stone-500">
+                          <span className="block text-xs font-semibold text-stone-600">
                             {link.number}
                           </span>
                         </span>
@@ -630,7 +630,7 @@ function AmsPanel({
 
   return (
     <div className="animate-in fade-in slide-in-from-right-4 space-y-4 pb-4 duration-200">
-      <p className="text-xs font-semibold leading-relaxed text-stone-500">
+      <p className="text-xs font-semibold leading-relaxed text-stone-600">
         Answer based on how you have felt in the past 12-24 hours. The clinical consensus requires a
         headache for diagnosis.
       </p>
@@ -675,7 +675,7 @@ function AmsPanel({
             className="rounded-2xl border border-stone-200/60 bg-white p-4 shadow-sm"
           >
             <h3 className="mb-1 text-sm font-bold text-stone-900">{q.title}</h3>
-            <p className="mb-3 text-xs font-semibold text-stone-500">{q.desc[q.value]}</p>
+            <p className="mb-3 text-xs font-semibold text-stone-600">{q.desc[q.value]}</p>
             <div className="grid grid-cols-4 gap-2">
               {[0, 1, 2, 3].map((val) => (
                 <button

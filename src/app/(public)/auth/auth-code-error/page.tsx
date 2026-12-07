@@ -12,7 +12,7 @@ export default function AuthCodeError() {
           </span>
         </div>
         <h1 className="text-2xl font-semibold text-stone-900 mb-2">Authentication Error</h1>
-        <p className="text-stone-500 text-sm mb-6">
+        <p className="text-stone-600 text-sm mb-6">
           The sign-in link has expired or is invalid. This can happen if the link was already used,
           or if more than 24 hours have passed.
         </p>

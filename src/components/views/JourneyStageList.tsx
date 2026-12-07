@@ -50,7 +50,7 @@ export function JourneyStageList({ activeStageId, onPickStage }: Props) {
                       ? "bg-terracotta text-white"
                       : active
                         ? "bg-pine text-white"
-                        : "bg-white text-stone-500 border border-stone-200"
+                        : "bg-white text-stone-600 border border-stone-200"
                   }`}
                 >
                   {visited ? <CheckCircle2 size={14} /> : stage.order}
@@ -60,9 +60,9 @@ export function JourneyStageList({ activeStageId, onPickStage }: Props) {
                     <p className="text-xs font-bold uppercase tracking-widest text-pine">
                       Day {stage.day}
                     </p>
-                    <span className="text-xs font-semibold text-stone-500">·</span>
-                    <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-stone-500">
-                      <Mountain size={10} className="text-stone-500" />
+                    <span className="text-xs font-semibold text-stone-600">·</span>
+                    <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-stone-600">
+                      <Mountain size={10} className="text-stone-600" />
                       {stage.altitude}
                     </span>
                     {visited ? (
@@ -70,21 +70,21 @@ export function JourneyStageList({ activeStageId, onPickStage }: Props) {
                         Visited
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-stone-50 text-stone-500 border border-stone-200 px-2 py-0.5 text-xs font-bold uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-stone-50 text-stone-600 border border-stone-200 px-2 py-0.5 text-xs font-bold uppercase tracking-wider">
                         <Circle size={8} /> Upcoming
                       </span>
                     )}
                   </div>
                   <p className="mt-1 text-sm font-bold text-stone-900 leading-snug">{stage.name}</p>
-                  <p className="mt-1 text-xs text-stone-500 leading-snug">{stage.blurb}</p>
+                  <p className="mt-1 text-xs text-stone-600 leading-snug">{stage.blurb}</p>
 
                   {leg && (
                     <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-stone-50 border border-stone-100 px-2 py-1 text-xs text-stone-600">
                       <ChevronRight size={12} className="text-terracotta" />
                       <span className="font-semibold">{leg.operator}</span>
-                      <span className="text-stone-500">·</span>
+                      <span className="text-stone-600">·</span>
                       <span>{"duration" in leg ? leg.duration : `${leg.distanceKm} km trek`}</span>
-                      <span className="text-stone-500">·</span>
+                      <span className="text-stone-600">·</span>
                       <span className="font-bold text-stone-700">
                         {leg.price > 0 ? `${leg.price.toLocaleString()} ${leg.priceUnit}` : "Free"}
                       </span>

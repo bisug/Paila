@@ -101,7 +101,7 @@ function NotificationsBell({ t, label }: { t: TFunction; label?: string }) {
       href="/notifications"
       aria-label={t("nav.notifications", "Notifications")}
       title={label ?? t("nav.notifications", "Notifications")}
-      className="relative grid h-11 w-11 place-items-center rounded-lg text-stone-500 hover:bg-stone-100 transition-colors"
+      className="relative grid h-11 w-11 place-items-center rounded-lg text-stone-600 hover:bg-stone-100 transition-colors"
     >
       <Bell size={20} strokeWidth={1.8} />
       {unread > 0 && (
@@ -180,7 +180,7 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
             <Icon
               size={20}
               strokeWidth={active ? 2.5 : 1.8}
-              className={active ? "text-terracotta" : "text-stone-500 group-hover:text-stone-700"}
+              className={active ? "text-terracotta" : "text-stone-600 group-hover:text-stone-700"}
             />
             {!minimized && (
               <>
@@ -210,7 +210,7 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
           size={20}
           strokeWidth={hotelActive(pathname) ? 2.5 : 1.8}
           className={
-            hotelActive(pathname) ? "text-terracotta" : "text-stone-500 group-hover:text-stone-700"
+            hotelActive(pathname) ? "text-terracotta" : "text-stone-600 group-hover:text-stone-700"
           }
         />
         {!minimized && (
@@ -241,7 +241,7 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
           size={20}
           strokeWidth={impactActive(pathname) ? 2.5 : 1.8}
           className={
-            impactActive(pathname) ? "text-terracotta" : "text-stone-500 group-hover:text-stone-700"
+            impactActive(pathname) ? "text-terracotta" : "text-stone-600 group-hover:text-stone-700"
           }
         />
         {!minimized && (
@@ -273,7 +273,7 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
             size={20}
             strokeWidth={isHostBookingsActive ? 2.5 : 1.8}
             className={
-              isHostBookingsActive ? "text-pine" : "text-stone-500 group-hover:text-stone-700"
+              isHostBookingsActive ? "text-pine" : "text-stone-600 group-hover:text-stone-700"
             }
           />
           {!minimized && (
@@ -449,7 +449,7 @@ export function LandscapeRail({
               title={label}
               aria-label={label}
               className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
-                active ? "bg-terracotta/10 text-terracotta" : "text-stone-500 hover:bg-stone-100"
+                active ? "bg-terracotta/10 text-terracotta" : "text-stone-600 hover:bg-stone-100"
               }`}
             >
               <Icon size={18} strokeWidth={active ? 2.5 : 1.8} />
@@ -463,7 +463,7 @@ export function LandscapeRail({
           className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
             hotelActive(pathname)
               ? "bg-terracotta/10 text-terracotta"
-              : "text-stone-500 hover:bg-stone-100"
+              : "text-stone-600 hover:bg-stone-100"
           }`}
         >
           <HotelIcon size={18} strokeWidth={hotelActive(pathname) ? 2.5 : 1.8} />
@@ -475,7 +475,7 @@ export function LandscapeRail({
           className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
             impactActive(pathname)
               ? "bg-terracotta/10 text-terracotta"
-              : "text-stone-500 hover:bg-stone-100"
+              : "text-stone-600 hover:bg-stone-100"
           }`}
         >
           <HeartHandshake size={18} strokeWidth={impactActive(pathname) ? 2.5 : 1.8} />
@@ -490,7 +490,7 @@ export function LandscapeRail({
           className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
             routeActive(pathname, "/profile")
               ? "bg-terracotta/10 text-terracotta"
-              : "text-stone-500 hover:bg-stone-100"
+              : "text-stone-600 hover:bg-stone-100"
           }`}
         >
           <User size={18} strokeWidth={routeActive(pathname, "/profile") ? 2.5 : 1.8} />
@@ -649,7 +649,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
             </Dialog.Title>
             <Dialog.Close asChild>
               <button
-                className="ml-auto h-10 w-10 grid place-items-center rounded-xl text-stone-500 hover:bg-stone-100 transition-colors"
+                className="ml-auto h-10 w-10 grid place-items-center rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
                 aria-label="Close navigation"
               >
                 <X size={18} />
@@ -674,7 +674,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
                   <Icon
                     size={19}
                     strokeWidth={active ? 2.5 : 1.8}
-                    className={active ? "text-terracotta" : "text-stone-500"}
+                    className={active ? "text-terracotta" : "text-stone-600"}
                   />
                   {navLabel(t, item.href, item.label)}
                 </Link>
@@ -692,7 +692,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
               <HotelIcon
                 size={19}
                 strokeWidth={hotelActive(pathname) ? 2.5 : 1.8}
-                className={hotelActive(pathname) ? "text-terracotta" : "text-stone-500"}
+                className={hotelActive(pathname) ? "text-terracotta" : "text-stone-600"}
               />
               {t("nav.hotels", "Hotels")}
             </Link>
@@ -708,7 +708,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
               <HeartHandshake
                 size={19}
                 strokeWidth={impactActive(pathname) ? 2.5 : 1.8}
-                className={impactActive(pathname) ? "text-terracotta" : "text-stone-500"}
+                className={impactActive(pathname) ? "text-terracotta" : "text-stone-600"}
               />
               {t("nav.impact", "Impact")}
             </Link>
@@ -718,7 +718,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
                 onClick={onClose}
                 className="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100"
               >
-                <Building2 size={19} className="text-stone-500" />
+                <Building2 size={19} className="text-stone-600" />
                 <span>Host Stays</span>
                 {pendingHostBookingsCount > 0 && (
                   <span className="ml-auto rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.5">

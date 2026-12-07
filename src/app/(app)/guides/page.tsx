@@ -52,7 +52,7 @@ function BookmarkButton({
       className={`h-9 w-9 rounded-full flex items-center justify-center transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 relative after:absolute after:-inset-2 after:content-[''] ${
         active
           ? "bg-terracotta/10 text-terracotta hover:bg-terracotta/20"
-          : "bg-stone-100 text-stone-500 hover:bg-stone-200 hover:text-stone-600"
+          : "bg-stone-100 text-stone-600 hover:bg-stone-200 hover:text-stone-600"
       } ${pulse ? "scale-125" : "scale-100"}`}
     >
       <Icon size={16} strokeWidth={active ? 2.5 : 2} />
@@ -162,7 +162,7 @@ export default function GuidesIndex() {
           onClick={() => setShowSavedOnly(false)}
           aria-pressed={!showSavedOnly}
           className={`px-4 py-2.5 min-h-[44px] rounded-lg transition-colors ${
-            !showSavedOnly ? "bg-stone-900 text-white" : "text-stone-500 hover:text-stone-900"
+            !showSavedOnly ? "bg-stone-900 text-white" : "text-stone-600 hover:text-stone-900"
           }`}
         >
           All
@@ -172,14 +172,14 @@ export default function GuidesIndex() {
           onClick={() => setShowSavedOnly(true)}
           aria-pressed={showSavedOnly}
           className={`px-3 py-2.5 min-h-[44px] rounded-lg transition-colors inline-flex items-center gap-1.5 ${
-            showSavedOnly ? "bg-stone-900 text-white" : "text-stone-500 hover:text-stone-900"
+            showSavedOnly ? "bg-stone-900 text-white" : "text-stone-600 hover:text-stone-900"
           }`}
         >
           <BookmarkCheck size={12} />
           Saved
           <span
             className={`px-1.5 py-0.5 rounded-md text-xs ${
-              showSavedOnly ? "bg-white/20" : "bg-stone-100 text-stone-500"
+              showSavedOnly ? "bg-white/20" : "bg-stone-100 text-stone-600"
             }`}
           >
             {count}
@@ -188,7 +188,7 @@ export default function GuidesIndex() {
       </div>
 
       {guides === null && !error && (
-        <div className="flex items-center justify-center py-12 text-stone-500">
+        <div className="flex items-center justify-center py-12 text-stone-600">
           <Loader2 size={20} className="animate-spin" />
         </div>
       )}
@@ -201,9 +201,9 @@ export default function GuidesIndex() {
 
       {emptyOnSavedFilter && (
         <div className="rounded-2xl border border-dashed border-stone-200 bg-stone-50 p-6 text-center">
-          <Bookmark size={20} className="mx-auto text-stone-500 mb-2" />
+          <Bookmark size={20} className="mx-auto text-stone-600 mb-2" />
           <p className="text-sm font-semibold text-stone-700">No saved guides yet</p>
-          <p className="text-xs text-stone-500 mt-1">
+          <p className="text-xs text-stone-600 mt-1">
             Tap the bookmark on any guide to save it for later.
           </p>
         </div>
@@ -233,11 +233,11 @@ export default function GuidesIndex() {
                     <p className="font-semibold leading-snug text-stone-900 group-hover:text-terracotta transition-colors">
                       {g.name}
                     </p>
-                    <p className="text-xs text-stone-500 flex items-center gap-1">
+                    <p className="text-xs text-stone-600 flex items-center gap-1">
                       <MapPin size={11} aria-hidden="true" />
                       {g.place}
                     </p>
-                    <p className="text-xs text-stone-500 truncate mt-0.5">{g.specialty}</p>
+                    <p className="text-xs text-stone-600 truncate mt-0.5">{g.specialty}</p>
                   </div>
                 </Link>
                 <div className="flex flex-col items-end gap-1 shrink-0">
@@ -251,7 +251,7 @@ export default function GuidesIndex() {
                     className={`inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full border ${
                       g.available
                         ? "bg-pine-tint text-pine border-pine/20"
-                        : "bg-stone-100 text-stone-500 border-stone-200"
+                        : "bg-stone-100 text-stone-600 border-stone-200"
                     }`}
                     title={g.available ? "Available now" : "Currently unavailable"}
                   >
@@ -295,7 +295,7 @@ export default function GuidesIndex() {
                     <p className="font-semibold leading-snug text-stone-900 group-hover:text-terracotta transition-colors">
                       {g.full_name}
                     </p>
-                    <p className="text-xs text-stone-500 flex items-center gap-1">
+                    <p className="text-xs text-stone-600 flex items-center gap-1">
                       <MapPin size={11} aria-hidden="true" />
                       {g.place}
                     </p>

@@ -135,23 +135,23 @@ function RoadCard({
               {formatPrice(o)}
             </span>
           </div>
-          <p className="text-xs font-medium text-stone-500">{o.operator}</p>
+          <p className="text-xs font-medium text-stone-600">{o.operator}</p>
         </div>
       </div>
 
       <div className="px-4 py-3 bg-stone-50/70 grid grid-cols-2 gap-y-2.5 text-xs border-b border-stone-100">
         <div>
-          <p className="text-stone-500 font-medium mb-0.5">Corridor</p>
+          <p className="text-stone-600 font-medium mb-0.5">Corridor</p>
           <p className="font-bold text-stone-800">
             {o.route.from} → {o.route.to}
           </p>
         </div>
         <div>
-          <p className="text-stone-500 font-medium mb-0.5 flex items-center gap-1">
+          <p className="text-stone-600 font-medium mb-0.5 flex items-center gap-1">
             <Clock size={11} /> Departure
           </p>
           <p className="font-bold text-stone-800">
-            {o.departure} <span className="text-stone-500 font-normal">({o.duration})</span>
+            {o.departure} <span className="text-stone-600 font-normal">({o.duration})</span>
           </p>
         </div>
       </div>
@@ -250,27 +250,27 @@ function FlightCard({
           <div className="flex justify-between items-start gap-2 mb-0.5">
             <h3 className="font-bold text-stone-900 leading-tight">
               {o.airline}{" "}
-              <span className="text-stone-500 font-medium text-xs">· {o.flightNumber}</span>
+              <span className="text-stone-600 font-medium text-xs">· {o.flightNumber}</span>
             </h3>
             <span className="text-sm font-bold text-terracotta whitespace-nowrap">
               {formatPrice(o)}
             </span>
           </div>
-          <p className="text-xs font-medium text-stone-500">Domestic Flight</p>
+          <p className="text-xs font-medium text-stone-600">Domestic Flight</p>
         </div>
       </div>
 
       <div className="px-4 py-3 bg-stone-50/70 grid grid-cols-3 gap-y-2.5 gap-x-3 text-xs border-b border-stone-100">
         <div>
-          <p className="text-stone-500 font-medium mb-0.5">Origin</p>
+          <p className="text-stone-600 font-medium mb-0.5">Origin</p>
           <p className="font-bold text-stone-800">{o.route.from}</p>
         </div>
         <div>
-          <p className="text-stone-500 font-medium mb-0.5">Destination</p>
+          <p className="text-stone-600 font-medium mb-0.5">Destination</p>
           <p className="font-bold text-stone-800">{o.route.to}</p>
         </div>
         <div>
-          <p className="text-stone-500 font-medium mb-0.5 flex items-center gap-1">
+          <p className="text-stone-600 font-medium mb-0.5 flex items-center gap-1">
             <CalendarClock size={11} /> Departure
           </p>
           <p className="font-bold text-stone-800">{o.scheduledDeparture}</p>
@@ -281,7 +281,7 @@ function FlightCard({
         o.route.to.includes("LUA") ||
         o.route.to.includes("JMO")) && (
         <div className="px-4 pt-3 flex items-center justify-between">
-          <span className="text-xs font-bold text-stone-500">Destination Elevation:</span>
+          <span className="text-xs font-bold text-stone-600">Destination Elevation:</span>
           <AltitudeAdvisoryBadge
             altitudeMeters={o.route.to.includes("JMO") ? 2743 : 2860}
             locationName={o.route.to}
@@ -370,26 +370,26 @@ function TrekCard({ o }: { o: TrekOption }) {
               {diffMeta.label}
             </span>
           </div>
-          <p className="text-xs font-medium text-stone-500">{o.operator}</p>
+          <p className="text-xs font-medium text-stone-600">{o.operator}</p>
         </div>
       </div>
       <div className="px-4 py-3 bg-stone-50/50 grid grid-cols-3 gap-x-3 text-xs">
         <div>
-          <p className="text-stone-500 mb-0.5">Distance</p>
+          <p className="text-stone-600 mb-0.5">Distance</p>
           <p className="font-semibold text-stone-800">{o.distanceKm} km</p>
         </div>
         <div>
-          <p className="text-stone-500 mb-0.5">Elevation</p>
+          <p className="text-stone-600 mb-0.5">Elevation</p>
           <p className="font-semibold text-stone-800">+{o.elevationGainM} m</p>
         </div>
         <div>
-          <p className="text-stone-500 mb-0.5">Days</p>
+          <p className="text-stone-600 mb-0.5">Days</p>
           <p className="font-semibold text-stone-800">{o.estimatedDays}</p>
         </div>
       </div>
       {(o.route.to.includes("Poon Hill") || o.elevationGainM >= 1000) && (
         <div className="px-4 py-2 border-t border-stone-100 bg-stone-50/30 flex items-center justify-between">
-          <span className="text-xs font-bold text-stone-500">Max Altitude Profile:</span>
+          <span className="text-xs font-bold text-stone-600">Max Altitude Profile:</span>
           <AltitudeAdvisoryBadge
             altitudeMeters={o.route.to.includes("Poon Hill") ? 3210 : 1940 + o.elevationGainM}
             locationName={o.route.to}
@@ -521,7 +521,7 @@ export function TransportView() {
           <p className="text-sm font-bold text-stone-900 break-words">
             Tribhuvan Airport → Ghandruk
           </p>
-          <p className="text-xs text-stone-500 break-words">
+          <p className="text-xs text-stone-600 break-words">
             See all 5 transport legs in order on the map
           </p>
         </div>
@@ -569,7 +569,7 @@ export function TransportView() {
           <button
             onClick={swapLocations}
             aria-label="Swap origin and destination"
-            className="h-11 w-11 bg-stone-50 rounded-full grid place-items-center text-stone-500 hover:bg-stone-100 hover:text-stone-900 transition-colors shadow-sm border border-stone-100"
+            className="h-11 w-11 bg-stone-50 rounded-full grid place-items-center text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-colors shadow-sm border border-stone-100"
           >
             <ArrowRightLeft size={16} className="rotate-90" />
           </button>
@@ -594,7 +594,7 @@ export function TransportView() {
             <div className="absolute inset-0 flex items-center justify-center bg-stone-50 p-6 text-center">
               <div>
                 <p className="text-sm font-bold text-stone-800">Map unavailable</p>
-                <p className="mt-1 text-xs text-stone-500">{mapLoadError}</p>
+                <p className="mt-1 text-xs text-stone-600">{mapLoadError}</p>
               </div>
             </div>
           ) : (
@@ -633,7 +633,7 @@ export function TransportView() {
               </Map>
               {!mapLoaded && (
                 <div className="absolute inset-0 flex items-center justify-center bg-stone-50">
-                  <p className="text-xs font-semibold text-stone-500 animate-pulse">
+                  <p className="text-xs font-semibold text-stone-600 animate-pulse">
                     Loading Map...
                   </p>
                 </div>
@@ -648,7 +648,7 @@ export function TransportView() {
           {routePoints && routePoints.length > 0 && (
             <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 shadow-float border border-stone-100 flex items-center justify-between z-10">
               <div>
-                <p className="text-xs font-bold text-stone-500 uppercase">Estimated Drive</p>
+                <p className="text-xs font-bold text-stone-600 uppercase">Estimated Drive</p>
                 <p className="text-sm font-bold text-stone-900">
                   {formatDistance(routeDistanceMeters)} • {formatDuration(routeDurationSeconds)}
                 </p>
@@ -671,7 +671,7 @@ export function TransportView() {
               className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
                 tab === t.id
                   ? "bg-white text-stone-900 shadow-xs"
-                  : "text-stone-500 hover:text-stone-800"
+                  : "text-stone-600 hover:text-stone-800"
               }`}
             >
               <span>{t.label}</span>
@@ -697,13 +697,13 @@ export function TransportView() {
         <div className="space-y-4 md:space-y-0 md:grid md:grid-cols-2 md:gap-4">
           {filtered.length === 0 ? (
             <div className="text-center py-12 px-6 border-2 border-dashed border-stone-200 rounded-2xl md:col-span-2">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 text-stone-500 mb-4">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 text-stone-600 mb-4">
                 <CarFront size={20} />
               </div>
               <p className="text-base font-semibold text-stone-800">
                 No {tab === "all" ? "options" : tab} matching this route
               </p>
-              <p className="text-sm text-stone-500 mt-1">
+              <p className="text-sm text-stone-600 mt-1">
                 {tab === "flight"
                   ? "Try airport codes like KTM ↔ PKR, BHR, LUA, or JMO."
                   : "Try a different city pair, or clear the search."}
@@ -850,7 +850,7 @@ function BuyTicketModal({
           <div className="w-full md:max-w-md bg-white rounded-t-sheet md:rounded-modal shadow-tactile border border-stone-100 overflow-hidden pb-safe">
             <div className="flex items-center justify-between p-4 border-b border-stone-100">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+                <p className="text-xs font-bold uppercase tracking-wider text-stone-600">
                   {isFlight ? "Flight ticket" : "Ride ticket"}
                 </p>
                 <p className="text-base font-bold text-stone-900 mt-0.5">{title}</p>
@@ -858,7 +858,7 @@ function BuyTicketModal({
               <button
                 type="button"
                 onClick={finish}
-                className="h-11 w-11 grid place-items-center rounded-full hover:bg-stone-100 text-stone-500"
+                className="h-11 w-11 grid place-items-center rounded-full hover:bg-stone-100 text-stone-600"
                 aria-label="Close ticket"
               >
                 <X size={18} />
@@ -870,13 +870,13 @@ function BuyTicketModal({
                 <div className="p-4 space-y-4">
                   <div className="rounded-xl bg-stone-50 border border-stone-100 p-3 grid grid-cols-2 gap-3 text-xs">
                     <div>
-                      <p className="text-stone-500 font-medium mb-0.5">Route</p>
+                      <p className="text-stone-600 font-medium mb-0.5">Route</p>
                       <p className="font-semibold text-stone-800">
                         {option.route.from} → {option.route.to}
                       </p>
                     </div>
                     <div>
-                      <p className="text-stone-500 font-medium mb-0.5">Departure</p>
+                      <p className="text-stone-600 font-medium mb-0.5">Departure</p>
                       <p className="font-semibold text-stone-800">
                         {isFlight ? option.scheduledDeparture : option.departure}
                       </p>
@@ -928,7 +928,7 @@ function BuyTicketModal({
                       >
                         <Plus size={14} aria-hidden="true" />
                       </button>
-                      <span className="text-xs font-medium text-stone-500 ml-1">
+                      <span className="text-xs font-medium text-stone-600 ml-1">
                         {maxSeats} max available
                       </span>
                     </div>
@@ -973,11 +973,11 @@ function BuyTicketModal({
                   <CheckCircle2 size={28} />
                 </div>
                 <p className="text-base font-bold text-stone-900">Reservation recorded</p>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-stone-600 mt-1">
                   Prototype flow — no ticket was issued and nothing was charged.
                 </p>
                 <div className="mt-4 rounded-xl border border-dashed border-stone-300 p-4 text-left bg-stone-50">
-                  <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+                  <p className="text-xs font-bold uppercase tracking-wider text-stone-600">
                     Prototype reference
                   </p>
                   <p className="text-lg font-bold text-stone-900 tracking-widest mt-0.5">

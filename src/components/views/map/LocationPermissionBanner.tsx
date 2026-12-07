@@ -112,7 +112,7 @@ export function LocationPermissionBanner({ onRetry, onDismiss }: Props) {
                 {copied ? (
                   <Check className="h-3.5 w-3.5 text-pine" />
                 ) : (
-                  <Copy className="h-3.5 w-3.5 text-stone-500" />
+                  <Copy className="h-3.5 w-3.5 text-stone-600" />
                 )}
               </button>
             </div>
@@ -122,7 +122,7 @@ export function LocationPermissionBanner({ onRetry, onDismiss }: Props) {
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-stone-500 hover:bg-destructive/10 hover:text-stone-900"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-stone-600 hover:bg-destructive/10 hover:text-stone-900"
         >
           <X className="h-4 w-4" />
         </button>

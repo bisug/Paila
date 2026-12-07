@@ -14,7 +14,7 @@ export default function SuccessPage() {
     <Suspense
       fallback={
         <div className="min-h-dvh grid place-items-center">
-          <Loader2 className="animate-spin text-stone-500" />
+          <Loader2 className="animate-spin text-stone-600" />
         </div>
       }
     >
@@ -100,7 +100,7 @@ function SuccessContent() {
     }
     return (
       <div className="min-h-dvh grid place-items-center">
-        <Loader2 className="animate-spin text-stone-500" />
+        <Loader2 className="animate-spin text-stone-600" />
       </div>
     );
   }
@@ -116,7 +116,7 @@ function SuccessContent() {
         <h1 className="mt-5 text-h1 font-bold text-stone-900">
           {confirmed ? "Booking confirmed" : "Booking requested"}
         </h1>
-        <p className="mt-2 text-sm text-stone-500">
+        <p className="mt-2 text-sm text-stone-600">
           {confirmed
             ? "Your stay is locked in. We've also added a notification to your inbox."
             : "Your booking is saved and pending confirmation. We'll notify you once it's confirmed."}
@@ -133,7 +133,7 @@ function SuccessContent() {
           )}
           <div className="p-4 space-y-2">
             <h2 className="text-lg font-bold text-stone-900">{booking.hotel_name}</h2>
-            <p className="flex items-center gap-1 text-xs text-stone-500">
+            <p className="flex items-center gap-1 text-xs text-stone-600">
               <MapPin size={12} /> {booking.hotel_location}
             </p>
             <p className="flex items-center gap-1 text-xs text-stone-600 pt-2 border-t border-stone-100">

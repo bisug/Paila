@@ -63,7 +63,7 @@ export default function GuideProfile() {
     return (
       <div className="p-6 text-center" role="status">
         <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-stone-200 border-t-terracotta" />
-        <p className="text-sm text-stone-500">Loading…</p>
+        <p className="text-sm text-stone-600">Loading…</p>
       </div>
     );
   }
@@ -115,7 +115,7 @@ export default function GuideProfile() {
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <h1 className="text-h1 font-bold text-stone-900 truncate">{name}</h1>
-                <p className="text-xs text-stone-500 flex items-center gap-1 mt-0.5">
+                <p className="text-xs text-stone-600 flex items-center gap-1 mt-0.5">
                   <MapPin size={11} aria-hidden="true" />
                   {place}
                 </p>
@@ -128,7 +128,7 @@ export default function GuideProfile() {
                 className={`relative h-9 w-9 rounded-full flex items-center justify-center shrink-0 transition-colors after:absolute after:-inset-2 after:content-[''] ${
                   saved
                     ? "bg-terracotta/10 text-terracotta"
-                    : "bg-stone-100 text-stone-500 hover:bg-stone-200"
+                    : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                 }`}
               >
                 {saved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
@@ -143,7 +143,7 @@ export default function GuideProfile() {
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-stone-700">
                   <Star size={12} className="fill-amber-400 text-amber-400" />
                   {mock.rating}
-                  <span className="text-stone-500 font-normal">({mock.reviews})</span>
+                  <span className="text-stone-600 font-normal">({mock.reviews})</span>
                 </span>
               )}
             </div>
@@ -164,7 +164,7 @@ export default function GuideProfile() {
           >
             <div
               className={`h-9 w-9 rounded-full flex items-center justify-center shrink-0 ${
-                mock.available ? "bg-pine/15 text-pine" : "bg-stone-200 text-stone-500"
+                mock.available ? "bg-pine/15 text-pine" : "bg-stone-200 text-stone-600"
               }`}
             >
               <CalendarClock size={16} />
@@ -202,7 +202,7 @@ export default function GuideProfile() {
         {mock && (
           <div className="grid grid-cols-2 gap-3 mt-5">
             <div className="rounded-2xl border border-stone-200 p-3">
-              <p className="text-xs uppercase tracking-wider text-stone-500 font-semibold">
+              <p className="text-xs uppercase tracking-wider text-stone-600 font-semibold">
                 Experience
               </p>
               <p className="text-sm font-bold text-stone-900 mt-0.5">
@@ -210,16 +210,16 @@ export default function GuideProfile() {
               </p>
             </div>
             <div className="rounded-2xl border border-stone-200 p-3">
-              <p className="text-xs uppercase tracking-wider text-stone-500 font-semibold">
+              <p className="text-xs uppercase tracking-wider text-stone-600 font-semibold">
                 Day rate
               </p>
               <p className="text-sm font-bold text-stone-900 mt-0.5 flex items-center gap-1">
-                <Wallet size={12} className="text-stone-500" />
+                <Wallet size={12} className="text-stone-600" />
                 {mock.priceUnit} {mock.pricePerDay}
               </p>
             </div>
             <div className="rounded-2xl border border-stone-200 p-3 col-span-2">
-              <p className="text-xs uppercase tracking-wider text-stone-500 font-semibold flex items-center gap-1">
+              <p className="text-xs uppercase tracking-wider text-stone-600 font-semibold flex items-center gap-1">
                 <Languages size={11} />
                 Languages
               </p>
@@ -299,12 +299,12 @@ function BookingSlotPicker({
   return (
     <div className="mt-4 rounded-2xl border border-stone-200 p-4">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs uppercase tracking-wider text-stone-500 font-semibold flex items-center gap-1">
+        <p className="text-xs uppercase tracking-wider text-stone-600 font-semibold flex items-center gap-1">
           <CalendarClock size={11} />
           Book a slot
         </p>
         {!available && (
-          <span className="text-xs font-semibold text-stone-500">From {nextAvailable}</span>
+          <span className="text-xs font-semibold text-stone-600">From {nextAvailable}</span>
         )}
       </div>
 

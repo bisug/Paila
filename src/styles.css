@@ -65,8 +65,8 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* ─── JunctionX / Paila brand tokens ─── */
-  /* Darkened from #d35d47 (3.87:1) so terracotta text and buttons pass WCAG AA 4.5:1 on white/sand. */
-  --color-terracotta: #b84834;
+  /* Darkened from #d35d47 (3.87:1) so terracotta passes WCAG AA on white, sand, and its own tints. */
+  --color-terracotta: #ac3f2e;
   --color-terracotta-tint: #fbf0ee;
   --color-pine: #2a5c43;
   --color-pine-tint: #eef5f1;

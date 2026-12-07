@@ -82,7 +82,7 @@ export default function InterestsOnboarding() {
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-stone-900">
             {t("onboarding.title")}
           </h1>
-          <p className="mt-2 text-sm text-stone-500">
+          <p className="mt-2 text-sm text-stone-600">
             {t("onboarding.subtitle", { count: MIN_SELECT })}
           </p>
         </div>
@@ -144,12 +144,12 @@ export default function InterestsOnboarding() {
           <button
             disabled={!userId || saving}
             onClick={() => save([])}
-            className="w-full rounded-xl bg-transparent px-4 py-2.5 text-xs font-semibold text-stone-500 hover:text-stone-900"
+            className="w-full rounded-xl bg-transparent px-4 py-2.5 text-xs font-semibold text-stone-600 hover:text-stone-900"
           >
             {t("actions.skip")}
           </button>
           {!canContinue && count > 0 && (
-            <p className="text-center text-xs text-stone-500">
+            <p className="text-center text-xs text-stone-600">
               {t("onboarding.needMore", { count: MIN_SELECT - count })}
             </p>
           )}

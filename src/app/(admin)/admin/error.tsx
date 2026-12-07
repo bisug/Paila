@@ -21,7 +21,7 @@ export default function AdminError({
           <AlertTriangle size={22} />
         </div>
         <h1 className="text-lg font-bold text-stone-900">Something went wrong</h1>
-        <p className="mt-2 text-sm leading-6 text-stone-500">
+        <p className="mt-2 text-sm leading-6 text-stone-600">
           The admin panel could not finish loading. Try again, and if it repeats, check the network
           or service configuration.
         </p>

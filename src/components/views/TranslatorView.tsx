@@ -641,7 +641,7 @@ function LanguageSelect({
 
   return (
     <label className="min-w-0">
-      <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-500">
+      <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-600">
         {label}
       </span>
       <select
@@ -651,7 +651,7 @@ function LanguageSelect({
       >
         {Object.entries(TRANSLATOR_LANGUAGES).map(([key, lang]) => (
           <option key={key} value={key}>
-            {lang.flag} {lang.label}
+            {lang.label}
           </option>
         ))}
       </select>
@@ -681,7 +681,7 @@ function VoiceBar({
         className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-bold transition-colors ${
           autoSpeak
             ? "border-pine/30 bg-pine/10 text-pine"
-            : "border-stone-200 bg-stone-50 text-stone-500 hover:bg-stone-100"
+            : "border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100"
         }`}
       >
         <Volume2 size={12} />
@@ -757,7 +757,7 @@ function WordMeaningModal({
             <Dialog.Close asChild>
               <button
                 type="button"
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-stone-100 text-stone-500 transition-colors hover:bg-stone-200"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-stone-100 text-stone-600 transition-colors hover:bg-stone-200"
                 aria-label="Close word meaning"
               >
                 <X size={16} />
@@ -768,7 +768,7 @@ function WordMeaningModal({
           <div className="flex min-h-[72px] items-center rounded-2xl border border-stone-100 bg-stone-50 p-4">
             {isLoading ? (
               <div
-                className="flex items-center gap-2 text-sm font-semibold text-stone-500"
+                className="flex items-center gap-2 text-sm font-semibold text-stone-600"
                 role="status"
               >
                 <Loader2 size={16} className="animate-spin" />

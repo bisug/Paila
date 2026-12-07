@@ -116,13 +116,13 @@ export function SidebarGuidesGroup({
             className={`relative flex items-center ${minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3"} py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
               active
                 ? "bg-terracotta/10 text-terracotta"
-                : "text-stone-500 hover:bg-stone-100 hover:text-stone-900"
+                : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
             }`}
           >
             <Icon
               size={20}
               strokeWidth={active ? 2.5 : 1.8}
-              className={active ? "text-terracotta" : "text-stone-500 group-hover:text-stone-600"}
+              className={active ? "text-terracotta" : "text-stone-600 group-hover:text-stone-600"}
             />
             {!minimized && (
               <>

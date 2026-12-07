@@ -70,7 +70,7 @@ export function RoleBadge({ role, size = "sm", showIcon = true, className = "" }
           } ${className}`}
         >
           {showIcon && (
-            <Footprints size={size === "sm" ? 11 : 13} className="shrink-0 text-stone-500" />
+            <Footprints size={size === "sm" ? 11 : 13} className="shrink-0 text-stone-600" />
           )}
           <span>Traveller</span>
         </span>

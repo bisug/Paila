@@ -307,7 +307,7 @@ export default function LoginPage() {
             <Footprints size={28} className="text-white" />
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-stone-900">Welcome to Paila</h1>
-          <p className="mt-2 text-sm font-medium text-stone-500">
+          <p className="mt-2 text-sm font-medium text-stone-600">
             Secure access for bookings, checkpoints, and travel profiles.
           </p>
         </div>
@@ -326,7 +326,7 @@ export default function LoginPage() {
                 className={`min-h-11 rounded-lg px-3 py-2 text-sm font-bold transition ${
                   authMode === mode
                     ? "bg-white text-stone-900 shadow-sm"
-                    : "text-stone-500 hover:text-stone-800"
+                    : "text-stone-600 hover:text-stone-800"
                 }`}
               >
                 {mode === "login" ? "Log in" : "Sign up"}
@@ -360,7 +360,7 @@ export default function LoginPage() {
               className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
                 identifierMode === "email"
                   ? "border-terracotta bg-terracotta/10 text-terracotta"
-                  : "border-stone-200 text-stone-500 hover:text-stone-800"
+                  : "border-stone-200 text-stone-600 hover:text-stone-800"
               }`}
             >
               <Mail size={14} />
@@ -376,7 +376,7 @@ export default function LoginPage() {
               className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
                 identifierMode === "phone"
                   ? "border-terracotta bg-terracotta/10 text-terracotta"
-                  : "border-stone-200 text-stone-500 hover:text-stone-800"
+                  : "border-stone-200 text-stone-600 hover:text-stone-800"
               }`}
             >
               <Phone size={14} />
@@ -387,7 +387,7 @@ export default function LoginPage() {
           <form onSubmit={submitPasswordAuth} className="space-y-3">
             {isSignup && (
               <label className="block">
-                <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-500">
+                <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-600">
                   Full name
                 </span>
                 <input
@@ -402,14 +402,14 @@ export default function LoginPage() {
             )}
 
             <label className="block">
-              <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-500">
+              <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-600">
                 {identifierMode === "email" ? "Email" : "Phone number"}
               </span>
               <div className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2.5 shadow-sm transition focus-within:border-terracotta focus-within:ring-2 focus-within:ring-terracotta/30">
                 {identifierMode === "email" ? (
-                  <Mail size={16} className="shrink-0 text-stone-500" />
+                  <Mail size={16} className="shrink-0 text-stone-600" />
                 ) : (
-                  <Phone size={16} className="shrink-0 text-stone-500" />
+                  <Phone size={16} className="shrink-0 text-stone-600" />
                 )}
                 <input
                   type={identifierMode === "email" ? "email" : "tel"}
@@ -428,11 +428,11 @@ export default function LoginPage() {
             </label>
 
             <label className="block">
-              <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-500">
+              <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-600">
                 Password
               </span>
               <div className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2.5 shadow-sm transition focus-within:border-terracotta focus-within:ring-2 focus-within:ring-terracotta/30">
-                <LockKeyhole size={16} className="shrink-0 text-stone-500" />
+                <LockKeyhole size={16} className="shrink-0 text-stone-600" />
                 <input
                   type={showPassword ? "text" : "password"}
                   value={password}
@@ -444,7 +444,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
-                  className="grid h-11 w-11 -my-2.5 -mr-2 shrink-0 place-items-center rounded-md text-stone-500 hover:bg-stone-100 hover:text-stone-700"
+                  className="grid h-11 w-11 -my-2.5 -mr-2 shrink-0 place-items-center rounded-md text-stone-600 hover:bg-stone-100 hover:text-stone-700"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -467,7 +467,7 @@ export default function LoginPage() {
 
             {isSignup && (
               <label className="block">
-                <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-500">
+                <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-600">
                   Confirm password
                 </span>
                 <input
@@ -489,7 +489,7 @@ export default function LoginPage() {
                     Password meets the minimum requirements.
                   </p>
                 ) : (
-                  <ul className="space-y-1 text-xs font-semibold text-stone-500">
+                  <ul className="space-y-1 text-xs font-semibold text-stone-600">
                     {passwordIssues.map((issue) => (
                       <li key={issue}>{issue}</li>
                     ))}
@@ -577,7 +577,7 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={() => router.push("/")}
-          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold text-stone-500 hover:bg-stone-100 hover:text-stone-800"
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold text-stone-600 hover:bg-stone-100 hover:text-stone-800"
         >
           Browse without account
         </button>

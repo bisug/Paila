@@ -100,13 +100,13 @@ function PlacePill({
             {d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1)} km`}
           </span>
         </div>
-        {p.address && <p className="text-xs text-stone-500 line-clamp-1">{p.address}</p>}
+        {p.address && <p className="text-xs text-stone-600 line-clamp-1">{p.address}</p>}
         {p.rating != null && (
           <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-stone-600">
             <Star size={10} className="fill-amber-400 stroke-amber-400" />
             <span className="font-semibold">{p.rating.toFixed(1)}</span>
             {p.userRatingCount != null && (
-              <span className="text-stone-500">({p.userRatingCount})</span>
+              <span className="text-stone-600">({p.userRatingCount})</span>
             )}
           </p>
         )}
@@ -280,7 +280,7 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
       <Card>
         <SectionHeader icon={Mountain} label="Topography & Climate" />
         {ctxQuery.isLoading ? (
-          <div className="flex items-center gap-2 text-stone-500 text-sm">
+          <div className="flex items-center gap-2 text-stone-600 text-sm">
             <Loader2 size={14} className="animate-spin" /> Loading place context…
           </div>
         ) : ctxQuery.data?.error ? (
@@ -331,7 +331,7 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
             ))}
           </div>
           {ctx.funFact && (
-            <p className="mt-3 text-xs text-stone-500 italic flex items-start gap-1.5">
+            <p className="mt-3 text-xs text-stone-600 italic flex items-start gap-1.5">
               <Sparkles size={12} className="text-amber-500 mt-0.5 shrink-0" />
               {ctx.funFact}
             </p>
@@ -343,13 +343,13 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
       <Card>
         <SectionHeader icon={Compass} label="Places to Explore" />
         {nearbyQuery.isLoading ? (
-          <div className="flex items-center gap-2 text-stone-500 text-sm">
+          <div className="flex items-center gap-2 text-stone-600 text-sm">
             <Loader2 size={14} className="animate-spin" /> Finding nearby attractions…
           </div>
         ) : nearbyQuery.data?.error ? (
           <p className="text-xs text-red-600">{nearbyQuery.data.error}</p>
         ) : (nearbyQuery.data?.explore?.length ?? 0) === 0 ? (
-          <p className="text-xs text-stone-500">No notable attractions found within 8 km.</p>
+          <p className="text-xs text-stone-600">No notable attractions found within 8 km.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {nearbyQuery.data!.explore.slice(0, 6).map((p) => (
@@ -363,13 +363,13 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
       <Card>
         <SectionHeader icon={MapPin} label="Hotspots & Activities" />
         {nearbyQuery.isLoading ? (
-          <div className="flex items-center gap-2 text-stone-500 text-sm">
+          <div className="flex items-center gap-2 text-stone-600 text-sm">
             <Loader2 size={14} className="animate-spin" /> Loading hotspots…
           </div>
         ) : nearbyQuery.data?.error ? (
           <p className="text-xs text-red-600">{nearbyQuery.data.error}</p>
         ) : (nearbyQuery.data?.hotspots?.length ?? 0) === 0 ? (
-          <p className="text-xs text-stone-500">No hotspots found nearby.</p>
+          <p className="text-xs text-stone-600">No hotspots found nearby.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {nearbyQuery.data!.hotspots.slice(0, 6).map((p) => (
@@ -383,7 +383,7 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
       <Card>
         <SectionHeader icon={CalendarDays} label="Upcoming Events" />
         {upcomingEvents.length === 0 ? (
-          <p className="text-xs text-stone-500">No upcoming events within 60 km.</p>
+          <p className="text-xs text-stone-600">No upcoming events within 60 km.</p>
         ) : (
           <div className="space-y-2">
             {upcomingEvents.map((e) => (
@@ -401,7 +401,7 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-stone-900 line-clamp-1">{e.title}</p>
-                  <p className="text-xs text-stone-500 line-clamp-1">
+                  <p className="text-xs text-stone-600 line-clamp-1">
                     {e.place} ·{" "}
                     {e.distance < 1
                       ? `${Math.round(e.distance * 1000)} m`

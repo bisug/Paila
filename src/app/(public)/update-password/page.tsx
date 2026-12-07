@@ -73,7 +73,7 @@ export default function UpdatePasswordPage() {
             <Footprints size={28} className="text-white" />
           </div>
           <h1 className="text-h1 font-bold tracking-tight text-stone-900">Set a new password</h1>
-          <p className="mt-2 text-sm font-medium text-stone-500">
+          <p className="mt-2 text-sm font-medium text-stone-600">
             Choose a new password for your Paila account.
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function UpdatePasswordPage() {
           {!ready ? (
             <p
               role="status"
-              className="flex min-h-11 items-center justify-center gap-2 text-sm font-medium text-stone-500"
+              className="flex min-h-11 items-center justify-center gap-2 text-sm font-medium text-stone-600"
             >
               <Loader2 size={16} className="animate-spin" aria-hidden="true" />
               Checking your reset link…
@@ -104,7 +104,7 @@ export default function UpdatePasswordPage() {
               <div>
                 <label
                   htmlFor="new-password"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-500"
+                  className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-600"
                 >
                   New password
                 </label>
@@ -121,7 +121,7 @@ export default function UpdatePasswordPage() {
               <div>
                 <label
                   htmlFor="confirm-password"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-500"
+                  className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-600"
                 >
                   Confirm new password
                 </label>

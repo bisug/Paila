@@ -9,7 +9,7 @@ export default function RootNotFound() {
           <MapPin size={22} />
         </div>
         <h1 className="text-lg font-bold text-stone-900">Page not found</h1>
-        <p className="mt-2 text-sm leading-6 text-stone-500">
+        <p className="mt-2 text-sm leading-6 text-stone-600">
           This destination is not available in the app yet.
         </p>
         <Link

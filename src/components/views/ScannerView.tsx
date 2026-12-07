@@ -604,7 +604,7 @@ export function ScannerView() {
                 <Dialog.Close asChild>
                   <button
                     type="button"
-                    className="h-11 w-11 grid place-items-center rounded-xl bg-stone-100 text-stone-500 hover:bg-stone-200 transition-colors shrink-0"
+                    className="h-11 w-11 grid place-items-center rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200 transition-colors shrink-0"
                     aria-label="Close scan result"
                   >
                     <X size={16} />
@@ -615,7 +615,7 @@ export function ScannerView() {
               {isAnalyzing ? (
                 <div className="py-12 flex flex-col items-center justify-center text-center">
                   <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-terracotta mb-4"></div>
-                  <p className="text-stone-500 font-medium">Analyzing image...</p>
+                  <p className="text-stone-600 font-medium">Analyzing image...</p>
                 </div>
               ) : aiResult ? (
                 <div className="space-y-4 pb-4">
@@ -647,7 +647,7 @@ export function ScannerView() {
                         ))}
                       </div>
                     ) : (
-                      <p className="px-1 text-sm text-stone-500">No quick facts available.</p>
+                      <p className="px-1 text-sm text-stone-600">No quick facts available.</p>
                     )}
                   </div>
                 </div>
@@ -693,7 +693,7 @@ export function ScannerView() {
                         <h4 className="font-bold text-sm text-stone-900">
                           {permitResult.permit.title}
                         </h4>
-                        <p className="font-mono text-xs text-stone-500">
+                        <p className="font-mono text-xs text-stone-600">
                           {permitResult.permit.permitNumber}
                         </p>
                       </div>
@@ -710,7 +710,7 @@ export function ScannerView() {
                         <p className="font-semibold text-stone-900">
                           {permitResult.permit.trekkerName}
                         </p>
-                        <p className="text-xs text-stone-500 font-mono">
+                        <p className="text-xs text-stone-600 font-mono">
                           {permitResult.permit.passportOrId}
                         </p>
                       </div>
@@ -800,7 +800,7 @@ export function ScannerView() {
                         type="button"
                         onClick={() => setTab(t)}
                         className={`rounded-lg py-2 text-sm font-semibold transition-all ${
-                          tab === t ? "bg-white text-stone-900 shadow-sm" : "text-stone-500"
+                          tab === t ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"
                         }`}
                       >
                         {t === "profile" ? "Verified ID" : "Fair Prices"}

@@ -73,13 +73,13 @@ export function OfflineSyncModal({
                 <Dialog.Title asChild>
                   <h3 className="text-xl font-bold text-stone-900">Offline &amp; Sync</h3>
                 </Dialog.Title>
-                <p className="text-xs text-stone-500 mt-0.5">
+                <p className="text-xs text-stone-600 mt-0.5">
                   Manage offline local storage (prototype preview — cached items are sample values)
                 </p>
               </div>
               <Dialog.Close asChild>
                 <button
-                  className="h-11 w-11 grid place-items-center rounded-xl bg-stone-100 text-stone-500 hover:bg-stone-200 transition-colors"
+                  className="h-11 w-11 grid place-items-center rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200 transition-colors"
                   aria-label="Close offline sync"
                 >
                   <X size={16} />
@@ -96,7 +96,7 @@ export function OfflineSyncModal({
                 )}
                 <div className="min-w-0">
                   <p className="text-sm font-bold text-stone-900">Simulate Offline Mode</p>
-                  <p className="text-xs text-stone-500 mt-0.5 truncate">
+                  <p className="text-xs text-stone-600 mt-0.5 truncate">
                     Force local caching in mountains
                   </p>
                 </div>
@@ -115,7 +115,7 @@ export function OfflineSyncModal({
             </div>
 
             <div className="space-y-3 mb-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+              <p className="text-xs font-bold uppercase tracking-wider text-stone-600">
                 Offline Caching status
               </p>
               {cachedItems.map((item) => (
@@ -128,9 +128,9 @@ export function OfflineSyncModal({
                       <CheckCircle2 size={12} className="text-pine shrink-0" />
                       <span className="truncate">{item.label}</span>
                     </p>
-                    <p className="text-xs text-stone-500 mt-0.5 truncate">{item.desc}</p>
+                    <p className="text-xs text-stone-600 mt-0.5 truncate">{item.desc}</p>
                   </div>
-                  <span className="text-xs font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-md shrink-0">
+                  <span className="text-xs font-bold text-stone-600 bg-stone-100 px-2 py-0.5 rounded-md shrink-0">
                     {item.size}
                   </span>
                 </div>

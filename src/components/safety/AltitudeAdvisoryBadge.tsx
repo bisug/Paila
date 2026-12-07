@@ -45,7 +45,7 @@ export function AltitudeAdvisoryBadge({
       >
         <Mountain size={size === "sm" ? 12 : 14} className="shrink-0" />
         <span className="tabular-nums">{altitudeMeters.toLocaleString()}m</span>
-        {isHigh && <span className="opacity-80">· {profile.label}</span>}
+        {isHigh && <span>· {profile.label}</span>}
       </button>
 
       {/* Advisory Modal */}

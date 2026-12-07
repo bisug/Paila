@@ -95,7 +95,7 @@ export function PermitQrModal({ permit, open, onClose }: PermitQrModalProps) {
             <p className="mt-3 font-mono font-bold text-sm tracking-widest text-stone-900">
               {permit.permitNumber}
             </p>
-            <p className="text-xs font-medium text-stone-500 mt-0.5">
+            <p className="text-xs font-medium text-stone-600 mt-0.5">
               Scan at checkpoint · 100% Offline Verifiable
             </p>
           </div>

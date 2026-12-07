@@ -103,7 +103,7 @@ export default function AccountTypePage() {
           <Footprints size={28} className="text-white" />
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-stone-900">Tell us about you</h1>
-        <p className="mt-2 text-sm text-stone-500 font-medium">How will you use Paila?</p>
+        <p className="mt-2 text-sm text-stone-600 font-medium">How will you use Paila?</p>
       </div>
 
       <div className="mx-auto w-full max-w-sm space-y-3">
@@ -118,12 +118,12 @@ export default function AccountTypePage() {
           </div>
           <div className="flex-1">
             <div className="text-sm font-bold text-stone-900">I'm a Tourist</div>
-            <div className="text-xs text-stone-500">Explore places, book stays and guides</div>
+            <div className="text-xs text-stone-600">Explore places, book stays and guides</div>
           </div>
           {isSaving("tourist") ? (
-            <Loader2 size={16} className="animate-spin text-stone-500" />
+            <Loader2 size={16} className="animate-spin text-stone-600" />
           ) : (
-            <ArrowRight size={16} className="text-stone-500" />
+            <ArrowRight size={16} className="text-stone-600" />
           )}
         </button>
 
@@ -138,12 +138,12 @@ export default function AccountTypePage() {
           </div>
           <div className="flex-1">
             <div className="text-sm font-bold text-stone-900">I'm a Local Guide</div>
-            <div className="text-xs text-stone-500">Offer tours and connect with travellers</div>
+            <div className="text-xs text-stone-600">Offer tours and connect with travellers</div>
           </div>
           {isSaving("guide") ? (
-            <Loader2 size={16} className="animate-spin text-stone-500" />
+            <Loader2 size={16} className="animate-spin text-stone-600" />
           ) : (
-            <ArrowRight size={16} className="text-stone-500" />
+            <ArrowRight size={16} className="text-stone-600" />
           )}
         </button>
 
@@ -163,11 +163,11 @@ export default function AccountTypePage() {
           </div>
           <div className="flex-1">
             <div className="text-sm font-bold text-stone-900">Other business</div>
-            <div className="text-xs text-stone-500">Hotel, restaurant, shop, transport…</div>
+            <div className="text-xs text-stone-600">Hotel, restaurant, shop, transport…</div>
           </div>
           <ChevronDown
             size={16}
-            className={`shrink-0 text-stone-500 transition-transform ${choice === "business" ? "rotate-180" : ""}`}
+            className={`shrink-0 text-stone-600 transition-transform ${choice === "business" ? "rotate-180" : ""}`}
           />
         </button>
 

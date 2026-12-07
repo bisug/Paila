@@ -104,8 +104,8 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
           compact ? "min-h-11 px-2 text-xs font-semibold" : "min-h-11 px-3 text-sm font-semibold"
         }`}
       >
-        <Globe size={compact ? 13 : 15} className="text-stone-500" />
-        <span className="text-xs font-bold leading-none text-stone-500" suppressHydrationWarning>
+        <Globe size={compact ? 13 : 15} className="text-stone-600" />
+        <span className="text-xs font-bold leading-none text-stone-600" suppressHydrationWarning>
           {mounted ? current.code.split("-")[0].toUpperCase() : "EN"}
         </span>
         <span className="hidden sm:inline leading-none" suppressHydrationWarning>

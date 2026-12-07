@@ -23,7 +23,7 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
   return (
     <div className="mb-6">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-stone-500">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-stone-600">
           Local Guides Near You
         </h2>
         <Link
@@ -76,8 +76,8 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
                     )}
                   </div>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="text-xs text-stone-500 truncate">{g.place}</span>
-                    <span className="text-xs font-semibold text-stone-500 shrink-0 tabular-nums">
+                    <span className="text-xs text-stone-600 truncate">{g.place}</span>
+                    <span className="text-xs font-semibold text-stone-600 shrink-0 tabular-nums">
                       {distanceLabel}
                     </span>
                   </div>
@@ -86,7 +86,7 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
                       className={`inline-flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded-full border ${
                         g.available
                           ? "bg-pine-tint text-pine border-pine/20"
-                          : "bg-stone-100 text-stone-500 border-stone-200"
+                          : "bg-stone-100 text-stone-600 border-stone-200"
                       }`}
                     >
                       <span
@@ -115,7 +115,7 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
                 ))}
               </div>
 
-              <div className="mt-2 flex items-center justify-between text-xs text-stone-500 tabular-nums">
+              <div className="mt-2 flex items-center justify-between text-xs text-stone-600 tabular-nums">
                 <span className="inline-flex items-center gap-1">
                   <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                   <span className="font-semibold text-stone-700">{g.rating}</span>
@@ -147,7 +147,7 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
                   Call
                 </a>
               </div>
-              <p className="mt-1.5 text-xs text-stone-500 text-center tracking-wide">{g.phone}</p>
+              <p className="mt-1.5 text-xs text-stone-600 text-center tracking-wide">{g.phone}</p>
             </article>
           );
         })}

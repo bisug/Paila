@@ -107,7 +107,7 @@ export function BookingModal({
             Prototype Booking Recorded
           </p>
           <p className="text-xl font-bold text-stone-900 mb-1">{experience.title}</p>
-          <p className="text-sm text-stone-500">{experience.place}</p>
+          <p className="text-sm text-stone-600">{experience.place}</p>
 
           <div className="mt-3 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-left">
             <p className="text-xs font-semibold text-amber-900 leading-snug">
@@ -118,24 +118,24 @@ export function BookingModal({
 
           <div className="mt-4 rounded-xl bg-stone-50 border border-stone-100 px-4 py-3 text-left">
             <div className="flex justify-between text-sm mb-1">
-              <span className="text-stone-500">Date</span>
+              <span className="text-stone-600">Date</span>
               <span className="font-semibold text-stone-800">{selectedDate}</span>
             </div>
             <div className="flex justify-between text-sm mb-1">
-              <span className="text-stone-500">Host</span>
+              <span className="text-stone-600">Host</span>
               <span className="font-semibold text-stone-800 flex items-center gap-1">
                 {experience.host}
                 {experience.verified && <BadgeCheck size={13} className="text-pine" />}
               </span>
             </div>
             <div className="flex justify-between text-sm mb-2 pb-2 border-b border-stone-200/50">
-              <span className="text-stone-500">Method</span>
+              <span className="text-stone-600">Method</span>
               <span className="font-bold text-stone-700 capitalize">
                 {method === "bank" ? "Direct bank link" : `${method} wallet`}
               </span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-stone-500">Mock amount</span>
+              <span className="text-stone-600">Mock amount</span>
               <span className="font-bold text-pine">{experience.price} NPR</span>
             </div>
           </div>
@@ -155,7 +155,7 @@ export function BookingModal({
             </div>
           </div>
 
-          <p className="mt-4 text-xs text-stone-500">
+          <p className="mt-4 text-xs text-stone-600">
             On the live flow 100% goes to {experience.host}'s eSewa wallet, with no commission.
           </p>
 
@@ -181,7 +181,7 @@ export function BookingModal({
         >
           <Loader2 size={42} className="animate-spin text-terracotta mb-4" />
           <p className="text-lg font-bold text-stone-950">Directing eSewa Wire</p>
-          <p className="text-xs text-stone-500 mt-1 max-w-[200px] leading-relaxed">
+          <p className="text-xs text-stone-600 mt-1 max-w-[200px] leading-relaxed">
             Securing bypass channel to transfer 100% to {experience.host}...
           </p>
         </div>
@@ -225,13 +225,13 @@ export function BookingModal({
                 <p className="text-lg font-bold text-stone-900 mt-1.5">
                   {isBank ? "Bank transfer" : "Direct Transfer Login"}
                 </p>
-                <p className="text-xs text-stone-500 mt-0.5">Amount: Rs. {experience.price}</p>
+                <p className="text-xs text-stone-600 mt-0.5">Amount: Rs. {experience.price}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setStep("select_method")}
                 aria-label="Go back"
-                className="h-11 w-11 shrink-0 grid place-items-center rounded-xl bg-stone-100 text-stone-500 hover:bg-stone-200"
+                className="h-11 w-11 shrink-0 grid place-items-center rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200"
               >
                 ←
               </button>
@@ -309,13 +309,13 @@ export function BookingModal({
                   Step 2 of 3
                 </p>
                 <p className="text-lg font-bold text-stone-900">Choose Payment Method</p>
-                <p className="text-xs text-stone-500 mt-0.5">Pay 100% direct to the host</p>
+                <p className="text-xs text-stone-600 mt-0.5">Pay 100% direct to the host</p>
               </div>
               <button
                 type="button"
                 onClick={() => setStep("form")}
                 aria-label="Go back"
-                className="h-11 w-11 shrink-0 grid place-items-center rounded-xl bg-stone-100 text-stone-500 hover:bg-stone-200"
+                className="h-11 w-11 shrink-0 grid place-items-center rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200"
               >
                 ←
               </button>
@@ -367,9 +367,9 @@ export function BookingModal({
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-stone-500 mt-0.5 leading-snug">{m.desc}</p>
+                    <p className="text-xs text-stone-600 mt-0.5 leading-snug">{m.desc}</p>
                   </div>
-                  <ArrowRight size={16} className="text-stone-500" />
+                  <ArrowRight size={16} className="text-stone-600" />
                 </button>
               ))}
             </div>
@@ -399,12 +399,12 @@ export function BookingModal({
                 Step 1 of 3: Direct Booking
               </p>
               <h2 className="text-lg font-bold text-stone-900 leading-tight">{experience.title}</h2>
-              <p className="mt-0.5 text-sm text-stone-500">{experience.place}</p>
+              <p className="mt-0.5 text-sm text-stone-600">{experience.place}</p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="h-11 w-11 shrink-0 grid place-items-center rounded-xl bg-stone-100 text-stone-500 hover:bg-stone-200 transition-colors"
+              className="h-11 w-11 shrink-0 grid place-items-center rounded-xl bg-stone-100 text-stone-600 hover:bg-stone-200 transition-colors"
               aria-label="Close booking"
             >
               <X size={16} />

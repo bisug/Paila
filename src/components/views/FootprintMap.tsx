@@ -466,7 +466,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                   {viewMode === "journey" ? journeyTitle : "Saved Places"}
                 </h1>
                 {viewMode === "journey" && (
-                  <p className="text-xs text-stone-500 mt-0.5 break-words">{journeySubtitle}</p>
+                  <p className="text-xs text-stone-600 mt-0.5 break-words">{journeySubtitle}</p>
                 )}
               </div>
               <div className="flex items-center gap-1 shrink-0 rounded-full bg-stone-100 p-1">
@@ -476,7 +476,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-2 min-h-[44px] text-xs font-bold transition-colors ${
                     viewMode === "journey"
                       ? "bg-white text-terracotta shadow-sm"
-                      : "text-stone-500 hover:text-stone-800"
+                      : "text-stone-600 hover:text-stone-800"
                   }`}
                   aria-pressed={viewMode === "journey"}
                 >
@@ -489,7 +489,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-2 min-h-[44px] text-xs font-bold transition-colors ${
                     viewMode === "pins"
                       ? "bg-white text-terracotta shadow-sm"
-                      : "text-stone-500 hover:text-stone-800"
+                      : "text-stone-600 hover:text-stone-800"
                   }`}
                   aria-pressed={viewMode === "pins"}
                 >
@@ -517,7 +517,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                 <div className="absolute inset-0 flex items-center justify-center bg-stone-50 p-6 text-center">
                   <div>
                     <p className="text-sm font-bold text-stone-800">Map unavailable</p>
-                    <p className="mt-1 text-xs text-stone-500">{mapLoadError}</p>
+                    <p className="mt-1 text-xs text-stone-600">{mapLoadError}</p>
                   </div>
                 </div>
               ) : (
@@ -651,7 +651,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
 
                   {!mapLoaded && (
                     <div className="absolute inset-0 flex items-center justify-center bg-stone-50">
-                      <p className="text-xs font-semibold text-stone-500 animate-pulse">
+                      <p className="text-xs font-semibold text-stone-600 animate-pulse">
                         Loading Map...
                       </p>
                     </div>
@@ -680,7 +680,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                       {showDemoMenu && (
                         <div className="mt-2 w-56 rounded-2xl bg-white shadow-card-md border border-stone-100 overflow-hidden flex flex-col">
                           <div className="bg-stone-100 px-3 py-2 border-b border-stone-200 flex justify-between items-center">
-                            <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">
+                            <span className="text-xs font-bold text-stone-600 uppercase tracking-wider">
                               Teleport & Visit
                             </span>
                             <button
@@ -740,13 +740,13 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                             {pendingTap.loading ? "Locating…" : pendingTap.name}
                           </p>
                           {pendingTap.address && (
-                            <p className="text-xs text-stone-500 truncate">{pendingTap.address}</p>
+                            <p className="text-xs text-stone-600 truncate">{pendingTap.address}</p>
                           )}
                         </div>
                         <button
                           type="button"
                           onClick={clearPendingTap}
-                          className="shrink-0 grid h-11 w-11 place-items-center text-stone-500 hover:text-stone-700"
+                          className="shrink-0 grid h-11 w-11 place-items-center text-stone-600 hover:text-stone-700"
                           aria-label="Cancel"
                         >
                           <X size={14} />
@@ -819,20 +819,20 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
 
         <div className="md:w-1/3">
           <div className="mx-4 mt-6 md:mx-0 md:mt-0">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-3">
               {viewMode === "journey" ? "Journey Stages" : "Your Checkpoints"}
             </h3>
             {viewMode === "journey" ? (
               <JourneyStageList activeStageId={activeStageId} onPickStage={pickStage} />
             ) : checkpointsQuery.isLoading ? (
-              <div className="flex items-center gap-2 text-stone-500 text-sm">
+              <div className="flex items-center gap-2 text-stone-600 text-sm">
                 <Loader2 size={14} className="animate-spin" /> Loading…
               </div>
             ) : checkpoints.length === 0 ? (
               <div className="rounded-card border border-dashed border-stone-200 bg-white p-5 text-center">
                 <MapPin size={20} className="mx-auto text-stone-300 mb-2" />
                 <p className="text-sm font-semibold text-stone-700">No checkpoints yet</p>
-                <p className="text-xs text-stone-500 mt-1">
+                <p className="text-xs text-stone-600 mt-1">
                   Tap <span className="font-semibold">Pin a spot</span> then tap the map, or use{" "}
                   <span className="font-semibold">Pin my location</span>.
                 </p>
@@ -857,7 +857,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                           activeCheckpointId === c.id
                             ? "bg-terracotta text-white"
-                            : "bg-stone-100 text-stone-500"
+                            : "bg-stone-100 text-stone-600"
                         }`}
                       >
                         {i + 1}
@@ -871,7 +871,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                           {c.name}
                         </p>
                         {c.address && (
-                          <p className="text-xs text-stone-500 mt-0.5 truncate">{c.address}</p>
+                          <p className="text-xs text-stone-600 mt-0.5 truncate">{c.address}</p>
                         )}
                       </div>
                     </button>
@@ -879,7 +879,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                       type="button"
                       onClick={() => removeMut.mutate(c.id)}
                       disabled={removeMut.isPending}
-                      className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-stone-500 hover:text-red-600 hover:bg-red-50 disabled:opacity-50"
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-stone-600 hover:text-red-600 hover:bg-red-50 disabled:opacity-50"
                       aria-label={`Remove ${c.name}`}
                     >
                       <Trash2 size={14} />
@@ -902,7 +902,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
           <div className="mt-6 mx-4 md:mx-0 rounded-2xl bg-white border border-stone-100 p-6 text-center">
             <Plus size={20} className="mx-auto text-stone-300 mb-2" />
             <p className="text-sm font-semibold text-stone-700">Start exploring</p>
-            <p className="text-xs text-stone-500 mt-1 max-w-xs mx-auto">
+            <p className="text-xs text-stone-600 mt-1 max-w-xs mx-auto">
               Search for a place, tap anywhere on the map, or pin your current location — then
               explore topography, culture, food, and nearby spots.
             </p>

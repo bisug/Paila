@@ -37,7 +37,7 @@ export function ImpactDashboard() {
         <h1 className="text-h1 font-bold text-stone-900 leading-tight">
           Your footsteps fund communities.
         </h1>
-        <p className="mt-2 text-sm text-stone-500">Prototype preview with sample values.</p>
+        <p className="mt-2 text-sm text-stone-600">Prototype preview with sample values.</p>
       </div>
 
       {/* ── Metric cards ──────────────────────────────────────────────── */}
@@ -88,7 +88,7 @@ export function ImpactDashboard() {
       {/* ── Achievement badges grid ───────────────────────────────────── */}
       <h2 className="text-sm font-bold text-stone-900 mb-3.5">Unlocked Achievements</h2>
       {impactBadges.length === 0 ? (
-        <p className="rounded-card border border-dashed border-stone-200 bg-white p-6 text-center text-sm text-stone-500">
+        <p className="rounded-card border border-dashed border-stone-200 bg-white p-6 text-center text-sm text-stone-600">
           No trail stamps yet — start exploring to earn your first badge.
         </p>
       ) : (
@@ -101,13 +101,13 @@ export function ImpactDashboard() {
                 className={`rounded-card border p-4 transition-shadow ${
                   badge.unlocked
                     ? "bg-pine-tint border-pine/30 text-stone-900 shadow-card hover:shadow-card-md"
-                    : "bg-white border-dashed border-stone-200 text-stone-500"
+                    : "bg-white border-dashed border-stone-200 text-stone-600"
                 }`}
               >
                 {/* Icon */}
                 <div
                   className={`mb-3 h-11 w-11 grid place-items-center rounded-xl ${
-                    badge.unlocked ? "bg-white shadow-xs" : "bg-stone-100 text-stone-500"
+                    badge.unlocked ? "bg-white shadow-xs" : "bg-stone-100 text-stone-600"
                   }`}
                 >
                   {badge.unlocked ? (
@@ -129,7 +129,7 @@ export function ImpactDashboard() {
                 {/* Status label */}
                 <p
                   className={`mt-2 text-xs font-bold uppercase tracking-wider ${
-                    badge.unlocked ? "text-pine" : "text-stone-500"
+                    badge.unlocked ? "text-pine" : "text-stone-600"
                   }`}
                 >
                   {badge.unlocked ? "✓ Earned" : "Locked"}

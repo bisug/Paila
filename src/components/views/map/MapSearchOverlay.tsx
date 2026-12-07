@@ -84,7 +84,7 @@ export function MapSearchOverlay({ location, onPlaceSelected }: MapSearchOverlay
         }}
         className="flex items-center gap-2 rounded-full bg-white px-3 py-0.5 shadow-card-md pointer-events-auto focus-within:ring-2 focus-within:ring-terracotta/60"
       >
-        <Search size={16} className="text-stone-500 shrink-0" />
+        <Search size={16} className="text-stone-600 shrink-0" />
         <input
           type="text"
           aria-label="Search places"
@@ -104,12 +104,12 @@ export function MapSearchOverlay({ location, onPlaceSelected }: MapSearchOverlay
           placeholder="Search places, temples, hotels..."
           className="min-h-11 flex-1 bg-transparent text-base text-stone-800 placeholder:text-stone-500 outline-none"
         />
-        {searchLoading && <Loader2 size={14} className="animate-spin text-stone-500" />}
+        {searchLoading && <Loader2 size={14} className="animate-spin text-stone-600" />}
         {searchQuery && !searchLoading && (
           <button
             type="button"
             onClick={clearSearch}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-stone-500 hover:text-stone-600"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-stone-600 hover:text-stone-600"
             aria-label="Clear search"
           >
             <X size={14} />
@@ -120,7 +120,7 @@ export function MapSearchOverlay({ location, onPlaceSelected }: MapSearchOverlay
       {showResults && (searchResults.length > 0 || searchError) && (
         <div className="mt-2 max-h-72 overflow-y-auto rounded-2xl bg-white shadow-card-md border border-stone-100 pointer-events-auto">
           {searchError && searchResults.length === 0 && (
-            <p className="px-3 py-3 text-xs text-stone-500">{searchError}</p>
+            <p className="px-3 py-3 text-xs text-stone-600">{searchError}</p>
           )}
           {searchResults.map((p) => (
             <button
@@ -132,7 +132,7 @@ export function MapSearchOverlay({ location, onPlaceSelected }: MapSearchOverlay
               <MapPin size={14} className="text-terracotta shrink-0 mt-0.5" />
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-stone-800 truncate">{p.name}</p>
-                {p.address && <p className="text-xs text-stone-500 truncate">{p.address}</p>}
+                {p.address && <p className="text-xs text-stone-600 truncate">{p.address}</p>}
               </div>
             </button>
           ))}
