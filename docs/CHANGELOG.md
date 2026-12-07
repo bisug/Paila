@@ -64,6 +64,20 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Full-site UX/UI/responsiveness pass (Playwright crawl at 360/768/1024/1440/1920 + axe WCAG 2.2 AA):
+  - Contrast: SOS/AMS/check-in banners, sidebar SOS, destructive buttons, scanner eyebrow, hotel review count and impact badge darkened to pass AA.
+  - Touch targets raised to 44px across sidebar nav/buttons, sync pill, login fields, guide bookmarks, map checkpoint rows and booking actions; mobile bottom-nav labels wrap and hyphenate instead of truncating.
+  - `aria-current` on every nav variant, `aria-pressed` on filter/tab toggles, accordion `aria-expanded`/`aria-controls`, labelled currency converter, SOS note as live region, language menu opens upward in footers and returns focus on Tab.
+  - Layout: hotel booking column moves to `lg` (no more 768px squeeze), impact metrics at `lg`, drawer uses `dvh` + safe-area footer, landscape dock offsets cleared, toasts sit above the mobile nav, fluid `text-h2`/`text-h3` tokens and `65ch` description caps.
+  - Login "Browse without account" no longer loops back to login (home is public in the proxy guard; server actions still enforce auth).
+  - Interests Skip no longer wipes saved interests when editing; scanner sheet only restarts the camera after camera scans; transport no longer claims an issued ticket/QR after a prototype reservation.
+  - Sample TIMS/ACAP permits are labelled as prototype samples (home essentials, profile, permit modal).
+  - Admin approve/reject now confirm with the guide named; admin email save shows saving/success/error feedback; guides list keeps the catalogue visible with a Retry on load error.
+  - Profile save updates the displayed name, age and avatar immediately; bookings tab follows the `?tab=` URL in both directions.
+  - Hotel booking dates seed after mount in local time, removing the SSR hydration mismatch; guide-verify loading state now has a heading.
+- Per-route document titles (`title.template` in root layout + segment layouts) so each page names itself.
+- Performance: MapLibre code-split off `/map` and `/transport` initial bundles (lazy worker setup in `src/lib/maps.ts`), `LOCAL_EVENTS` moved to `src/lib/data/events.ts` so `/preferences` and the map panel stop importing all of `HomeFeed`, one shared cached fetch behind `useUserRoles`, redundant initial auth refresh skipped, unused geolocation path state dropped, event ranking memo no longer invalidated every render.
+- E2E: language-menu keyboard test retries past hydration instead of racing it.
 - Translator API failure no longer presents source text as the translation; shows error with retry.
 - Onboarding account-type now routes to interests; signed-out profile shows sign-in prompt; hotel booking preserves return path through login.
 - `/guides` merges verified DB guides with the catalogue (deduped by id and name+place) and wraps names instead of truncating.
