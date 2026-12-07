@@ -3,7 +3,13 @@ import { useTranslation } from "react-i18next";
 import { Globe, Check } from "lucide-react";
 import { LANGUAGES, setLanguage, type LangCode } from "@/lib/i18n";
 
-export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
+export function LanguageSwitcher({
+  compact = false,
+  menuUp = false,
+}: {
+  compact?: boolean;
+  menuUp?: boolean;
+}) {
   const { i18n, t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -84,7 +90,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         setActiveIndex(last);
         break;
       case "Tab":
-        setOpen(false);
+        close(true);
         break;
     }
   }
@@ -118,7 +124,9 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
           role="menu"
           aria-label={mounted ? t("language.change") : "Change language"}
           onKeyDown={handleListKeyDown}
-          className="absolute right-0 mt-2 w-56 max-h-80 overflow-y-auto rounded-2xl border border-stone-200 bg-white shadow-float z-50 py-1"
+          className={`absolute right-0 w-56 max-h-80 overflow-y-auto rounded-2xl border border-stone-200 bg-white shadow-float z-50 py-1 ${
+            menuUp ? "bottom-full mb-2" : "top-full mt-2"
+          }`}
         >
           {LANGUAGES.map((lang, index) => {
             const active = lang.code === i18n.language;

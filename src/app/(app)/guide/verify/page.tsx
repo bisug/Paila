@@ -164,8 +164,13 @@ export default function GuideVerifyPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60dvh] text-stone-600">
-        <Loader2 className="w-5 h-5 animate-spin" />
+      <div
+        className="flex items-center justify-center min-h-[60dvh] text-stone-600"
+        role="status"
+        aria-label="Loading guide verification form"
+      >
+        <h1 className="sr-only">Get verified as a guide</h1>
+        <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
       </div>
     );
   }
@@ -180,7 +185,7 @@ export default function GuideVerifyPage() {
       </Link>
 
       <h1 className="text-h1 font-bold text-stone-900">Get verified as a guide</h1>
-      <p className="text-sm text-stone-600 mt-1">
+      <p className="text-base leading-relaxed text-stone-600 mt-1">
         Upload a photo of your official Guide ID card. Verified guides show a verified tick next to
         their name.
       </p>
@@ -313,7 +318,7 @@ export default function GuideVerifyPage() {
         <button
           type="submit"
           disabled={locked || submitting}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-terracotta text-white font-semibold py-2.5 hover:bg-terracotta/90 disabled:opacity-50"
+          className="w-full inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-terracotta text-white font-semibold py-2.5 hover:bg-terracotta/90 disabled:opacity-50"
         >
           {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {locked

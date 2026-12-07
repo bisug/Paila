@@ -49,7 +49,7 @@ function BookmarkButton({
           : `Not saved. Save ${label} to your saved guides`
       }
       title={active ? "Remove from saved" : "Save for later"}
-      className={`h-9 w-9 rounded-full flex items-center justify-center transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 relative after:absolute after:-inset-2 after:content-[''] ${
+      className={`h-10 w-10 rounded-full flex items-center justify-center transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 relative after:absolute after:-inset-1 after:content-[''] ${
         active
           ? "bg-terracotta/10 text-terracotta hover:bg-terracotta/20"
           : "bg-stone-100 text-stone-600 hover:bg-stone-200 hover:text-stone-600"
@@ -64,6 +64,7 @@ export default function GuidesIndex() {
   const [guides, setGuides] = useState<GuideRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const { isBookmarked, toggleBookmark, count } = useGuideBookmarks();
 
   useEffect(() => {
@@ -81,7 +82,7 @@ export default function GuidesIndex() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reloadKey]);
 
   const visibleMock = useMemo(() => {
     const base = mockGuides.slice(0, 6);
@@ -195,7 +196,19 @@ export default function GuidesIndex() {
 
       {error && (
         <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-          Couldn't load guides: {error}
+          <p>Couldn't load verified guides: {error}</p>
+          <p className="mt-1 text-xs">Showing the local guide catalogue below.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setError(null);
+              setGuides(null);
+              setReloadKey((k) => k + 1);
+            }}
+            className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700"
+          >
+            Retry
+          </button>
         </div>
       )}
 
@@ -209,7 +222,7 @@ export default function GuidesIndex() {
         </div>
       )}
 
-      {guides !== null && !error && visibleMockMerged.length > 0 && (
+      {(guides !== null || error !== null) && visibleMockMerged.length > 0 && (
         <ul className="space-y-3">
           {visibleMockMerged.map((g) => {
             const saved = isBookmarked(g.id);

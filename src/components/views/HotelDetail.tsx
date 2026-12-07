@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -22,7 +22,8 @@ import { toast } from "sonner";
 function todayPlus(days: number): string {
   const d = new Date();
   d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
 function diffDays(a: string, b: string): number {
@@ -35,13 +36,22 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
   const router = useRouter();
   const checkout = checkoutHotel;
 
-  const [checkIn, setCheckIn] = useState(todayPlus(1));
-  const [checkOut, setCheckOut] = useState(todayPlus(3));
+  // Dates seed after mount: computing "today" during SSR mismatches the
+  // client's timezone-aware value and trips hydration warnings.
+  const [today, setToday] = useState("");
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(2);
   const [submitting, setSubmitting] = useState(false);
   const [activeImg, setActiveImg] = useState(0);
 
-  const nights = diffDays(checkIn, checkOut);
+  useEffect(() => {
+    setToday(todayPlus(0));
+    setCheckIn(todayPlus(1));
+    setCheckOut(todayPlus(3));
+  }, []);
+
+  const nights = checkIn && checkOut ? diffDays(checkIn, checkOut) : 0;
   const totalNpr = nights * hotel.pricePerNight;
   const totalUsd = (nprToUsdCents(totalNpr) / 100).toFixed(2);
 
@@ -124,9 +134,9 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
         )}
       </div>
 
-      <div className="px-4 pt-5 md:grid md:grid-cols-3 md:gap-6 md:px-6 md:max-w-5xl md:mx-auto">
+      <div className="px-4 pt-5 md:grid lg:grid-cols-3 md:gap-6 md:px-6 md:max-w-5xl md:mx-auto">
         {/* Main info */}
-        <div className="md:col-span-2">
+        <div className="lg:col-span-2">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h1 className="text-h1 font-bold text-foreground">{hotel.name}</h1>
@@ -137,7 +147,7 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
             <div className="flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 border border-amber-200">
               <Star size={12} className="fill-amber-500 stroke-amber-500" />
               {hotel.rating}
-              <span className="text-amber-500 font-medium">({hotel.reviewCount})</span>
+              <span className="text-amber-700 font-medium">({hotel.reviewCount})</span>
             </div>
           </div>
 
@@ -175,7 +185,7 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
             </div>
           </div>
 
-          <div className="mt-6 rounded-card border border-border bg-card p-4 text-xs text-muted-foreground">
+          <div className="mt-6 rounded-card border border-border bg-card p-4 text-sm text-muted-foreground">
             <p>
               <span className="font-bold text-foreground">
                 {t("hotels.checkInTime", "Check-in")}:{" "}
@@ -192,10 +202,10 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
         </div>
 
         {/* Booking card */}
-        <aside className="mt-6 md:mt-0">
-          <div className="md:sticky md:top-20 rounded-card border border-border bg-card shadow-card-md p-5">
+        <aside className="mt-6 lg:mt-0">
+          <div className="lg:sticky lg:top-20 rounded-card border border-border bg-card shadow-card-md p-5">
             <p className="text-2xl font-bold text-foreground tabular-nums">
-              NPR {hotel.pricePerNight.toLocaleString()}
+              NPR {hotel.pricePerNight.toLocaleString("en-IN")}
               <span className="text-sm font-medium text-muted-foreground">
                 {" "}
                 / {t("hotels.night", "night")}
@@ -215,7 +225,7 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
                   id="checkIn"
                   type="date"
                   value={checkIn}
-                  min={todayPlus(0)}
+                  min={today || undefined}
                   onChange={(e) => {
                     const next = e.target.value;
                     setCheckIn(next);
@@ -273,14 +283,14 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
             <div className="mt-5 space-y-1.5 text-sm border-t border-border pt-4">
               <div className="flex justify-between text-muted-foreground">
                 <span>
-                  NPR {hotel.pricePerNight.toLocaleString()} × {nights}{" "}
+                  NPR {hotel.pricePerNight.toLocaleString("en-IN")} × {nights}{" "}
                   {nights === 1 ? t("hotels.nightOne", "night") : t("hotels.night", "nights")}
                 </span>
-                <span className="tabular-nums">NPR {totalNpr.toLocaleString()}</span>
+                <span className="tabular-nums">NPR {totalNpr.toLocaleString("en-IN")}</span>
               </div>
               <div className="flex justify-between font-bold text-foreground text-base pt-2 border-t border-border">
                 <span>{t("hotels.total", "Total")}</span>
-                <span className="tabular-nums">NPR {totalNpr.toLocaleString()}</span>
+                <span className="tabular-nums">NPR {totalNpr.toLocaleString("en-IN")}</span>
               </div>
               <p className="text-xs text-muted-foreground">≈ ${totalUsd} USD</p>
             </div>
@@ -306,13 +316,13 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
       </div>
 
       {/* Mobile Sticky Booking Dock */}
-      <div className="fixed bottom-[calc(4rem+max(0px,env(safe-area-inset-bottom)))] left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border p-3.5 px-4 flex items-center justify-between md:hidden shadow-float">
+      <div className="landscape-dock fixed bottom-[calc(4rem+max(0px,env(safe-area-inset-bottom)))] left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border p-3.5 px-4 flex items-center justify-between md:hidden shadow-float">
         <div>
           <p className="text-xs text-muted-foreground font-semibold">
             {nights > 0 ? `${nights} ${nights === 1 ? "night" : "nights"}` : "Per night"}
           </p>
           <p className="text-base font-bold text-foreground leading-tight tabular-nums">
-            NPR {(nights > 0 ? totalNpr : hotel.pricePerNight).toLocaleString()}
+            NPR {(nights > 0 ? totalNpr : hotel.pricePerNight).toLocaleString("en-IN")}
           </p>
         </div>
         <button
@@ -333,7 +343,7 @@ function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; va
     <div className="rounded-xl bg-card border border-border p-3">
       <div className="grid place-items-center text-terracotta mb-1">{icon}</div>
       <p className="text-xs uppercase tracking-wider text-muted-foreground font-bold">{label}</p>
-      <p className="text-xs font-bold text-foreground break-words" title={value}>
+      <p className="text-sm font-bold text-foreground break-words" title={value}>
         {value}
       </p>
     </div>

@@ -145,6 +145,7 @@ export function ScannerView() {
   const lastScanAtRef = useRef(0);
   const barcodeDetectorRef = useRef<any>(null);
   const isDetectingRef = useRef(false);
+  const scanFromCameraRef = useRef(false);
 
   useEffect(() => {
     if (typeof window !== "undefined" && "BarcodeDetector" in window) {
@@ -176,6 +177,7 @@ export function ScannerView() {
   }
 
   async function handleDetectedQr(data: string) {
+    scanFromCameraRef.current = true;
     stopCamera();
     setSheetOpen(true);
     setAiResult(null);
@@ -335,7 +337,8 @@ export function ScannerView() {
     }
   }
 
-  async function analyzeImage(blob: Blob) {
+  async function analyzeImage(blob: Blob, fromCamera = false) {
+    scanFromCameraRef.current = fromCamera;
     setIsAnalyzing(true);
     setSheetOpen(true);
     stopCamera();
@@ -357,7 +360,7 @@ export function ScannerView() {
       console.error(error);
       toast.error("Couldn't analyze the image. Please try again.");
       setSheetOpen(false);
-      startScanner();
+      if (fromCamera) startScanner();
     } finally {
       setIsAnalyzing(false);
     }
@@ -376,7 +379,7 @@ export function ScannerView() {
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     canvas.toBlob(
       (blob) => {
-        if (blob) analyzeImage(blob);
+        if (blob) analyzeImage(blob, true);
       },
       "image/jpeg",
       0.8,
@@ -412,7 +415,7 @@ export function ScannerView() {
       {/* Page header */}
       <div className="mb-5 shrink-0 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">
             Identity & Heritage Scanner
           </p>
           <h1 className="text-h1 font-bold text-white tracking-tight">Scan Sites & Badges</h1>
@@ -421,7 +424,7 @@ export function ScannerView() {
             host's village council QR code.
           </p>
         </div>
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-300 bg-stone-800/80 rounded-full px-3 py-1.5 w-fit border border-stone-700/60 shrink-0">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-100 bg-stone-800/80 rounded-full px-3 py-1.5 w-fit border border-stone-700/60 shrink-0">
           <BadgeCheck size={14} className="text-pine" />
           <span>Offline QR supported</span>
         </div>
@@ -566,7 +569,7 @@ export function ScannerView() {
           if (!open) {
             setSheetOpen(false);
             setAiResult(null);
-            startScanner(); // restart camera when closing
+            if (scanFromCameraRef.current) startScanner();
           }
         }}
       >
@@ -798,8 +801,9 @@ export function ScannerView() {
                       <button
                         key={t}
                         type="button"
+                        aria-pressed={tab === t}
                         onClick={() => setTab(t)}
-                        className={`rounded-lg py-2 text-sm font-semibold transition-all ${
+                        className={`min-h-11 rounded-lg py-2 text-sm font-semibold transition-all ${
                           tab === t ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"
                         }`}
                       >

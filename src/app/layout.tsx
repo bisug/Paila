@@ -3,7 +3,10 @@ import { Providers } from "./providers";
 import "../styles.css";
 
 export const metadata: Metadata = {
-  title: "Paila | Every Journey Begins with a Step",
+  title: {
+    default: "Paila | Every Journey Begins with a Step",
+    template: "%s | Paila",
+  },
   description: "Offline-first Nepal tourism for direct community travel.",
   openGraph: {
     title: "Paila | Every Journey Begins with a Step",
@@ -20,6 +23,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#F9F8F6",
 };
 

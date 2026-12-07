@@ -24,7 +24,12 @@ export function AccountClient({ user }: { user: User }) {
     meta.gender === "female" ? "female" : "male",
   );
 
-  const displayName = meta.full_name || user.email || user.phone || "Traveller";
+  // Saved values update immediately after save; meta only seeds the first paint.
+  const [savedName, setSavedName] = useState(meta.full_name || "");
+  const [savedAge, setSavedAge] = useState<number | null>(meta.age ?? null);
+  const [savedAvatarUrl, setSavedAvatarUrl] = useState(meta.avatar_url || "");
+
+  const displayName = savedName || user.email || user.phone || "Traveller";
 
   // Use email initials as fallback avatar
   const initials = displayName.slice(0, 2).toUpperCase();
@@ -71,6 +76,9 @@ export function AccountClient({ user }: { user: User }) {
         .eq("user_id", user.id);
       if (profileErr) throw profileErr;
 
+      setSavedName(updatedFullName || savedName);
+      setSavedAge(parseInt(age) || null);
+      setSavedAvatarUrl(avatarUrl.trim());
       setIsEditing(false);
       toast.success("Profile saved");
     } catch (err: any) {
@@ -94,9 +102,9 @@ export function AccountClient({ user }: { user: User }) {
       {/* ── Avatar + name ─────────────────────────────────────────────── */}
       <div className="flex flex-col items-center text-center mb-8 relative">
         <div className="relative h-24 w-24 rounded-full bg-terracotta grid place-items-center shadow-card-md mb-3 overflow-hidden border-2 border-white">
-          {meta.avatar_url ? (
+          {savedAvatarUrl ? (
             <img
-              src={meta.avatar_url}
+              src={savedAvatarUrl}
               alt=""
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -114,16 +122,16 @@ export function AccountClient({ user }: { user: User }) {
           </button>
         )}
 
-        <h1 className="text-xl font-bold text-foreground">{displayName}</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">{user.email || user.phone}</p>
+        <h1 className="text-h1 font-bold text-foreground">{displayName}</h1>
+        <p className="text-sm text-muted-foreground mt-0.5 break-all">{user.email || user.phone}</p>
         {!isEditing && (
           <div className="flex flex-wrap items-center justify-center gap-2 mt-1.5">
             <span className="text-xs font-semibold text-foreground bg-muted px-2.5 py-0.5 rounded-full capitalize">
               {gender}
             </span>
-            {meta.age && (
+            {savedAge && (
               <span className="text-xs font-semibold text-pine bg-pine/10 px-2.5 py-0.5 rounded-full">
-                {meta.age} years old
+                {savedAge} years old
               </span>
             )}
           </div>
@@ -286,13 +294,13 @@ export function AccountClient({ user }: { user: User }) {
                 <div className="h-9 w-9 grid place-items-center rounded-xl bg-muted">
                   <Mail size={16} className="text-muted-foreground" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs text-muted-foreground font-medium">Contact info</p>
-                  <p className="text-sm font-semibold text-foreground">
+                  <p className="text-sm font-semibold text-foreground break-all">
                     {user.email || user.phone}
                   </p>
                 </div>
-                <BadgeCheck size={16} className="text-pine ml-auto" />
+                <BadgeCheck size={16} className="text-pine ml-auto shrink-0" />
               </div>
 
               <div className="px-4 py-3 flex items-center gap-3">
@@ -343,7 +351,7 @@ export function AccountClient({ user }: { user: User }) {
                 <Trophy size={24} className="text-white" />
               </div>
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-white/60 mb-0.5">
+                <p className="text-xs font-bold uppercase tracking-widest text-white/85 mb-0.5">
                   Highest Achievement
                 </p>
                 <p className="text-base font-bold text-white">Annapurna Guardian</p>

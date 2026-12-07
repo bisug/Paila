@@ -102,7 +102,7 @@ export default function AccountTypePage() {
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-card bg-terracotta shadow-float">
           <Footprints size={28} className="text-white" />
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900">Tell us about you</h1>
+        <h1 className="text-h1 font-bold tracking-tight text-stone-900">Tell us about you</h1>
         <p className="mt-2 text-sm text-stone-600 font-medium">How will you use Paila?</p>
       </div>
 

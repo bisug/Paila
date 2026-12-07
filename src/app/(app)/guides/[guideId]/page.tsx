@@ -111,7 +111,7 @@ export default function GuideProfile() {
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <h1 className="text-h1 font-bold text-stone-900 truncate">{name}</h1>
+                <h1 className="text-h1 font-bold text-stone-900 break-words">{name}</h1>
                 <p className="text-xs text-stone-600 flex items-center gap-1 mt-0.5">
                   <MapPin size={11} aria-hidden="true" />
                   {place}
@@ -122,7 +122,7 @@ export default function GuideProfile() {
                 onClick={() => toggleBookmark(guideId)}
                 aria-pressed={saved}
                 aria-label={saved ? `Remove ${name} from saved` : `Save ${name}`}
-                className={`relative h-9 w-9 rounded-full flex items-center justify-center shrink-0 transition-colors after:absolute after:-inset-2 after:content-[''] ${
+                className={`relative h-11 w-11 rounded-full flex items-center justify-center shrink-0 transition-colors after:absolute after:-inset-1 after:content-[''] ${
                   saved
                     ? "bg-terracotta/10 text-terracotta"
                     : "bg-stone-100 text-stone-600 hover:bg-stone-200"

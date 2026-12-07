@@ -52,7 +52,9 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Authenticated (app) routes require a session; send visitors to login.
-  const isAppRoute = pathname === "/" || APP_PREFIXES.some((p) => pathname.startsWith(p));
+  // "/" stays public so signed-out visitors can browse the catalogue
+  // ("Browse without account"); server actions still enforce auth.
+  const isAppRoute = APP_PREFIXES.some((p) => pathname.startsWith(p));
   if (isAppRoute && !user) {
     // Preserve the destination so login can return the user to it (open-redirect
     // is handled by getSafeRedirectPath on the login side).

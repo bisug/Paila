@@ -58,7 +58,9 @@ export function BookingModal({
   experience: Experience;
   onClose: () => void;
 }) {
-  const today = new Date().toISOString().slice(0, 10);
+  const pad2 = (n: number) => String(n).padStart(2, "0");
+  const nowDate = new Date();
+  const today = `${nowDate.getFullYear()}-${pad2(nowDate.getMonth() + 1)}-${pad2(nowDate.getDate())}`;
   const [selectedDate, setSelectedDate] = useState(today);
   const [step, setStep] = useState<CheckoutStep>("form");
   const [method, setMethod] = useState<PaymentMethod>("esewa");

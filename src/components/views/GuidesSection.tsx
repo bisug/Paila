@@ -24,9 +24,7 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
   return (
     <div className="mb-6">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-stone-600">
-          Local Guides Near You
-        </h2>
+        <h2 className="text-base font-bold text-stone-900">Local Guides Near You</h2>
         <Link
           href="/guide/verify"
           className="inline-flex items-center gap-1 min-h-[44px] text-xs font-semibold text-pine hover:underline"

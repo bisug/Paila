@@ -72,7 +72,7 @@ export function HotelsList() {
           <p className="text-xs font-bold uppercase tracking-widest text-terracotta">
             Verified stays
           </p>
-          <h1 className="mt-1 text-2xl md:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
+          <h1 className="mt-1 text-h1 font-bold tracking-tight text-foreground flex items-center gap-2">
             <HotelIcon className="text-terracotta" size={25} />
             {t("hotels.title", "Stays in Nepal")}
           </h1>

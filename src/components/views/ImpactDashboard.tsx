@@ -41,7 +41,7 @@ export function ImpactDashboard() {
       </div>
 
       {/* ── Metric cards ──────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6 md:mb-10">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5 mb-6 md:mb-10">
         {metrics.map((m) => {
           const Icon = m.icon;
           return (

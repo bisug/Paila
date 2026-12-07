@@ -306,7 +306,7 @@ export default function LoginPage() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-card bg-terracotta shadow-float">
             <Footprints size={28} className="text-white" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-stone-900">Welcome to Paila</h1>
+          <h1 className="text-h1 font-bold tracking-tight text-stone-900">Welcome to Paila</h1>
           <p className="mt-2 text-sm font-medium text-stone-600">
             Secure access for bookings, checkpoints, and travel profiles.
           </p>
@@ -405,7 +405,7 @@ export default function LoginPage() {
               <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-600">
                 {identifierMode === "email" ? "Email" : "Phone number"}
               </span>
-              <div className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2.5 shadow-sm transition focus-within:border-terracotta focus-within:ring-2 focus-within:ring-terracotta/30">
+              <div className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 shadow-sm transition focus-within:border-terracotta focus-within:ring-2 focus-within:ring-terracotta/30">
                 {identifierMode === "email" ? (
                   <Mail size={16} className="shrink-0 text-stone-600" />
                 ) : (
@@ -422,7 +422,7 @@ export default function LoginPage() {
                   placeholder={identifierMode === "email" ? "you@example.com" : "+9779800000000"}
                   autoComplete={identifierMode === "email" ? "email" : "tel"}
                   inputMode={identifierMode === "email" ? "email" : "tel"}
-                  className="min-w-0 flex-1 bg-transparent text-base font-medium text-stone-900 outline-none placeholder:text-stone-500"
+                  className="min-h-11 min-w-0 flex-1 bg-transparent text-base font-medium text-stone-900 outline-none placeholder:text-stone-500"
                 />
               </div>
             </label>
@@ -431,7 +431,7 @@ export default function LoginPage() {
               <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-stone-600">
                 Password
               </span>
-              <div className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2.5 shadow-sm transition focus-within:border-terracotta focus-within:ring-2 focus-within:ring-terracotta/30">
+              <div className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 shadow-sm transition focus-within:border-terracotta focus-within:ring-2 focus-within:ring-terracotta/30">
                 <LockKeyhole size={16} className="shrink-0 text-stone-600" />
                 <input
                   type={showPassword ? "text" : "password"}
@@ -439,12 +439,12 @@ export default function LoginPage() {
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Minimum 8 characters"
                   autoComplete={isSignup ? "new-password" : "current-password"}
-                  className="min-w-0 flex-1 bg-transparent text-base font-medium text-stone-900 outline-none placeholder:text-stone-500"
+                  className="min-h-11 min-w-0 flex-1 bg-transparent text-base font-medium text-stone-900 outline-none placeholder:text-stone-500"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
-                  className="grid h-11 w-11 -my-2.5 -mr-2 shrink-0 place-items-center rounded-md text-stone-600 hover:bg-stone-100 hover:text-stone-700"
+                  className="grid h-11 w-11 -mr-2 shrink-0 place-items-center rounded-md text-stone-600 hover:bg-stone-100 hover:text-stone-700"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}

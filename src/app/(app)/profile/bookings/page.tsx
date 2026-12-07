@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import {
   Loader2,
   Calendar,
@@ -46,8 +46,9 @@ function statusTone(status: string) {
   }
 }
 
-export default function BookingsPage() {
+function BookingsContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { isHost, isAdmin } = useUserRoles();
 
   const [activeTab, setActiveTab] = useState<TabType>("my");
@@ -60,15 +61,11 @@ export default function BookingsPage() {
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  // Read initial query param ?tab=host on mount
+  // Keep the tab in sync with ?tab= so sidebar deep links work even when
+  // already on this page.
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("tab") === "host") {
-        setActiveTab("host");
-      }
-    }
-  }, []);
+    setActiveTab(searchParams.get("tab") === "host" ? "host" : "my");
+  }, [searchParams]);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -213,18 +210,20 @@ export default function BookingsPage() {
         <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1 border border-border">
           <button
             type="button"
+            aria-pressed={activeTab === "my"}
             onClick={() => {
               setActiveTab("my");
               setStatusFilter("all");
+              router.replace("/profile/bookings?tab=my", { scroll: false });
             }}
-            className={`flex min-h-11 items-center justify-center gap-2 whitespace-nowrap py-2 rounded-lg text-xs font-bold transition-all ${
+            className={`flex min-h-11 min-w-0 items-center justify-center gap-2 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === "my"
                 ? "bg-card text-foreground shadow-xs ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <BookOpen size={14} />
-            <span>My Trips</span>
+            <BookOpen size={14} className="shrink-0" />
+            <span className="min-w-0 truncate">My Trips</span>
             {(myBookings?.length ?? 0) > 0 && (
               <span className="rounded-full bg-muted-foreground/15 text-foreground text-xs px-1.5 py-0.2">
                 {myBookings?.length}
@@ -234,23 +233,25 @@ export default function BookingsPage() {
 
           <button
             type="button"
+            aria-pressed={activeTab === "host"}
             onClick={() => {
               setActiveTab("host");
               setStatusFilter("all");
+              router.replace("/profile/bookings?tab=host", { scroll: false });
             }}
             aria-label={
               pendingHostCount > 0
                 ? `Host Reservations, ${pendingHostCount} pending`
                 : "Host Reservations"
             }
-            className={`flex min-h-11 items-center justify-center gap-2 whitespace-nowrap py-2 rounded-lg text-xs font-bold transition-all ${
+            className={`flex min-h-11 min-w-0 items-center justify-center gap-2 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === "host"
                 ? "bg-card text-foreground shadow-xs ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Building2 size={14} className="text-pine" />
-            <span>Host Reservations</span>
+            <Building2 size={14} className="shrink-0 text-pine" />
+            <span className="min-w-0 truncate">Host Reservations</span>
             {pendingHostCount > 0 && (
               <span className="rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.2">
                 {pendingHostCount}
@@ -268,6 +269,7 @@ export default function BookingsPage() {
             <button
               key={filter}
               type="button"
+              aria-pressed={isSelected}
               onClick={() => setStatusFilter(filter)}
               className={`inline-flex min-h-11 items-center rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors capitalize ${
                 isSelected
@@ -376,7 +378,7 @@ export default function BookingsPage() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleCancel(b.id)}
-                        className="rounded-lg border border-red-200 bg-red-50 text-red-600 px-3 py-1.5 text-xs font-bold hover:bg-red-100 disabled:opacity-50 transition-colors"
+                        className="min-h-11 rounded-lg border border-red-200 bg-red-50 text-red-700 px-3 py-1.5 text-xs font-bold hover:bg-red-100 disabled:opacity-50 transition-colors"
                       >
                         {isBusy ? <Loader2 size={12} className="animate-spin inline mr-1" /> : null}
                         Cancel Request
@@ -390,7 +392,7 @@ export default function BookingsPage() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleHostResponse(b.id, "confirmed")}
-                          className="inline-flex items-center gap-1 rounded-lg bg-pine text-white px-3 py-1.5 text-xs font-bold hover:bg-pine/90 disabled:opacity-50 shadow-xs transition-colors"
+                          className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-pine text-white px-3 py-1.5 text-xs font-bold hover:bg-pine/90 disabled:opacity-50 shadow-xs transition-colors"
                         >
                           {isBusy ? (
                             <Loader2 size={12} className="animate-spin" />
@@ -403,7 +405,7 @@ export default function BookingsPage() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleHostResponse(b.id, "cancelled")}
-                          className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 text-red-600 px-2.5 py-1.5 text-xs font-bold hover:bg-red-100 disabled:opacity-50 transition-colors"
+                          className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-red-200 bg-red-50 text-red-700 px-2.5 py-1.5 text-xs font-bold hover:bg-red-100 disabled:opacity-50 transition-colors"
                         >
                           <X size={13} strokeWidth={2.5} />
                           <span>Decline</span>
@@ -418,5 +420,19 @@ export default function BookingsPage() {
         </ul>
       )}
     </div>
+  );
+}
+
+export default function BookingsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="grid min-h-[50dvh] place-items-center" aria-busy="true">
+          <Loader2 className="animate-spin text-muted-foreground" aria-hidden="true" />
+        </div>
+      }
+    >
+      <BookingsContent />
+    </Suspense>
   );
 }

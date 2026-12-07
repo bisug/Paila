@@ -291,18 +291,18 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                     checkInStatus.overdue
                       ? "animate-soft-pulse bg-stone-900"
                       : isOffline
-                        ? "bg-amber-600"
-                        : "bg-red-600"
+                        ? "bg-amber-700"
+                        : "bg-red-700"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm font-bold uppercase tracking-wider text-white/80">
+                      <p className="text-sm font-bold uppercase tracking-wider text-white">
                         Offline Check-In Status
                       </p>
                       <p className="mt-2 text-2xl font-bold tabular-nums">{checkInStatus.label}</p>
                     </div>
-                    <Clock3 className="mt-1 shrink-0 text-white/80" size={22} />
+                    <Clock3 className="mt-1 shrink-0 text-white" size={22} />
                   </div>
                   <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/20">
                     <div
@@ -310,7 +310,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                       style={{ width: `${Math.max(6, checkInStatus.progress * 100)}%` }}
                     />
                   </div>
-                  <p className="mt-3 text-sm font-bold text-white/85">
+                  <p className="mt-3 text-sm font-bold text-white">
                     {checkInStatus.overdue
                       ? "Alert your emergency contact immediately."
                       : `Last check-in: ${formatPanelDate(checkIn.lastCheckedInAt)}`}
@@ -493,7 +493,10 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                     </div>
                   )}
                   {actionNote && (
-                    <p className="mt-3 rounded-xl bg-stone-50 px-3 py-2 text-xs font-semibold leading-relaxed text-stone-600">
+                    <p
+                      role="status"
+                      className="mt-3 rounded-xl bg-stone-50 px-3 py-2 text-xs font-semibold leading-relaxed text-stone-600"
+                    >
                       {actionNote}
                     </p>
                   )}
@@ -637,7 +640,7 @@ function AmsPanel({
 
       <div
         className={`flex items-start gap-3 rounded-2xl p-4 text-white shadow-md transition-colors ${
-          isSevere ? "bg-red-600" : hasAms ? "bg-amber-500" : "bg-green-600"
+          isSevere ? "bg-red-700" : hasAms ? "bg-amber-700" : "bg-green-700"
         }`}
       >
         {isSevere ? (

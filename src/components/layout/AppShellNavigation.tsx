@@ -128,7 +128,7 @@ function SyncStatusBadge({
         className="grid h-11 w-11 place-items-center rounded-xl transition-colors hover:bg-stone-100 text-stone-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
       >
         <span
-          className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-500 animate-pulse" : "bg-pine"}`}
+          className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
         />
       </button>
     );
@@ -136,14 +136,14 @@ function SyncStatusBadge({
   return (
     <button
       onClick={onOpenSync}
-      className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-wider transition-all select-none ${
+      className={`flex min-h-[44px] items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-wider transition-all select-none ${
         isOffline
           ? "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
           : "bg-pine-tint border-pine/20 text-pine hover:bg-pine-tint/80"
       }`}
     >
       <span
-        className={`h-1.5 w-1.5 rounded-full ${isOffline ? "bg-amber-500 animate-pulse" : "bg-pine"}`}
+        className={`h-1.5 w-1.5 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
       />
       {label}
     </button>
@@ -166,9 +166,10 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
             href={item.href}
             title={minimized ? label : undefined}
             aria-label={minimized ? label : undefined}
+            aria-current={active ? "page" : undefined}
             className={`relative flex items-center ${
               minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
-            } py-2.5 rounded-xl text-sm font-semibold transition-all group ${
+            } py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
               active
                 ? "bg-terracotta/10 text-terracotta font-bold"
                 : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
@@ -195,9 +196,10 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
         href="/hotels"
         title={minimized ? t("nav.hotels", "Hotels") : undefined}
         aria-label={minimized ? t("nav.hotels", "Hotels") : undefined}
+        aria-current={hotelActive(pathname) ? "page" : undefined}
         className={`relative flex items-center ${
           minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
-        } py-2.5 rounded-xl text-sm font-semibold transition-all group ${
+        } py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
           hotelActive(pathname)
             ? "bg-terracotta/10 text-terracotta font-bold"
             : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
@@ -226,9 +228,10 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
         href="/impact"
         title={minimized ? t("nav.impact", "Impact") : undefined}
         aria-label={minimized ? t("nav.impact", "Impact") : undefined}
+        aria-current={impactActive(pathname) ? "page" : undefined}
         className={`relative flex items-center ${
           minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
-        } py-2.5 rounded-xl text-sm font-semibold transition-all group ${
+        } py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
           impactActive(pathname)
             ? "bg-terracotta/10 text-terracotta font-bold"
             : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
@@ -258,9 +261,10 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
           href="/profile/bookings?tab=host"
           title={minimized ? "Host Reservations" : undefined}
           aria-label={minimized ? "Host Reservations" : undefined}
+          aria-current={isHostBookingsActive ? "page" : undefined}
           className={`relative flex items-center ${
             minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
-          } py-2.5 rounded-xl text-sm font-semibold transition-all group ${
+          } py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
             isHostBookingsActive
               ? "bg-pine/10 text-pine font-bold"
               : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
@@ -324,7 +328,7 @@ export function DesktopSidebar({
       >
         <button
           onClick={onToggleMinimized}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-terracotta hover:bg-terracotta/90 transition-all shadow-xs active:scale-95"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-terracotta hover:bg-terracotta/90 transition-all shadow-xs active:scale-95"
           aria-label={minimized ? "Expand navigation" : "Collapse navigation"}
           title={minimized ? "Expand sidebar" : "Paila"}
         >
@@ -348,7 +352,7 @@ export function DesktopSidebar({
               />
               <button
                 onClick={onToggleMinimized}
-                className="grid h-8 w-8 place-items-center rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+                className="grid h-11 w-11 place-items-center rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
                 aria-label="Collapse sidebar"
                 title="Collapse sidebar"
               >
@@ -359,7 +363,7 @@ export function DesktopSidebar({
         ) : (
           <button
             onClick={onToggleMinimized}
-            className="grid h-7 w-7 place-items-center rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+            className="grid h-11 w-11 place-items-center rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
             aria-label="Expand sidebar"
             title="Expand sidebar"
           >
@@ -384,8 +388,8 @@ export function DesktopSidebar({
           aria-label={minimized ? "Emergency SOS" : undefined}
           className={`flex items-center justify-center rounded-xl font-bold transition-all ${
             minimized
-              ? "h-11 w-11 p-0 bg-red-50 text-red-600 hover:bg-red-100 ring-1 ring-red-200"
-              : "w-full px-3.5 py-2.5 gap-3 bg-red-50/80 text-red-600 hover:bg-red-100/80 border border-red-200/60 shadow-xs active:scale-[0.98]"
+              ? "h-11 w-11 p-0 bg-red-50 text-red-700 hover:bg-red-100 ring-1 ring-red-200"
+              : "w-full px-3.5 py-2.5 gap-3 bg-red-50/80 text-red-700 hover:bg-red-100/80 border border-red-200/60 shadow-xs active:scale-[0.98]"
           }`}
         >
           <Shield size={18} strokeWidth={2.2} />
@@ -412,7 +416,7 @@ export function DesktopSidebar({
         )}
         {!minimized && (
           <div className="px-3 py-1.5 pt-1">
-            <LanguageSwitcher />
+            <LanguageSwitcher menuUp />
           </div>
         )}
       </div>
@@ -430,7 +434,7 @@ export function LandscapeRail({
       <div className="flex items-center justify-center h-11 border-b border-stone-100 shrink-0">
         <Link
           href="/"
-          className="flex h-7 w-7 items-center justify-center rounded-lg bg-terracotta hover:bg-terracotta/90 transition-all shadow-xs"
+          className="flex h-11 w-11 items-center justify-center rounded-lg bg-terracotta hover:bg-terracotta/90 transition-all shadow-xs"
           title="Paila Home"
           aria-label="Paila Home"
         >
@@ -448,7 +452,8 @@ export function LandscapeRail({
               href={item.href}
               title={label}
               aria-label={label}
-              className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
+              aria-current={active ? "page" : undefined}
+              className={`flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
                 active ? "bg-terracotta/10 text-terracotta" : "text-stone-600 hover:bg-stone-100"
               }`}
             >
@@ -460,7 +465,8 @@ export function LandscapeRail({
           href="/hotels"
           title={t("nav.hotels", "Hotels")}
           aria-label={t("nav.hotels", "Hotels")}
-          className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
+          aria-current={hotelActive(pathname) ? "page" : undefined}
+          className={`flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
             hotelActive(pathname)
               ? "bg-terracotta/10 text-terracotta"
               : "text-stone-600 hover:bg-stone-100"
@@ -472,7 +478,8 @@ export function LandscapeRail({
           href="/impact"
           title={t("nav.impact", "Impact")}
           aria-label={t("nav.impact", "Impact")}
-          className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
+          aria-current={impactActive(pathname) ? "page" : undefined}
+          className={`flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
             impactActive(pathname)
               ? "bg-terracotta/10 text-terracotta"
               : "text-stone-600 hover:bg-stone-100"
@@ -487,7 +494,8 @@ export function LandscapeRail({
           href="/profile"
           title={t("nav.profile", "Profile")}
           aria-label={t("nav.profile", "Profile")}
-          className={`flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
+          aria-current={routeActive(pathname, "/profile") ? "page" : undefined}
+          className={`flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
             routeActive(pathname, "/profile")
               ? "bg-terracotta/10 text-terracotta"
               : "text-stone-600 hover:bg-stone-100"
@@ -499,7 +507,7 @@ export function LandscapeRail({
           onClick={onOpenSos}
           title={t("actions.sos", "Emergency SOS")}
           aria-label={t("actions.sos", "Emergency SOS")}
-          className="flex items-center justify-center w-10 h-10 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 ring-1 ring-red-200 transition-colors"
+          className="flex items-center justify-center w-11 h-11 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 ring-1 ring-red-200 transition-colors"
         >
           <Shield size={18} strokeWidth={2.2} />
         </button>
@@ -596,14 +604,14 @@ export function MobileBottomNav({ pathname, t }: ShellNavProps) {
               aria-current={active ? "page" : undefined}
             >
               <div
-                className={`flex items-center justify-center w-10 h-7 rounded-full transition-all ${
+                className={`flex items-center justify-center w-10 h-6 rounded-full transition-all ${
                   active ? "bg-terracotta/12 text-terracotta" : "text-muted-foreground"
                 }`}
               >
                 <Icon size={19} strokeWidth={active ? 2.4 : 1.8} />
               </div>
               <span
-                className={`text-xs font-semibold leading-tight truncate max-w-full px-0.5 ${
+                className={`max-w-full text-center text-xs leading-[1.15] font-semibold tracking-tight hyphens-auto ${
                   active ? "text-terracotta font-bold" : "text-muted-foreground"
                 }`}
               >
@@ -633,7 +641,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
         <Dialog.Content
           aria-describedby={undefined}
           onInteractOutside={(e) => e.preventDefault()}
-          className="fixed right-0 top-0 z-50 h-full w-68 max-w-[85vw] bg-card shadow-tactile flex flex-col"
+          className="fixed right-0 top-0 z-50 h-dvh w-68 max-w-[85vw] bg-card shadow-tactile flex flex-col"
         >
           <div className="flex items-center gap-3 px-5 h-16 border-b border-border">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-terracotta shadow-xs">
@@ -649,7 +657,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
             </Dialog.Title>
             <Dialog.Close asChild>
               <button
-                className="ml-auto h-10 w-10 grid place-items-center rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
+                className="ml-auto h-11 w-11 grid place-items-center rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
                 aria-label="Close navigation"
               >
                 <X size={18} />
@@ -665,6 +673,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
                   key={item.href}
                   href={item.href}
                   onClick={onClose}
+                  aria-current={active ? "page" : undefined}
                   className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
                     active
                       ? "bg-terracotta/10 text-terracotta font-bold"
@@ -683,6 +692,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
             <Link
               href="/hotels"
               onClick={onClose}
+              aria-current={hotelActive(pathname) ? "page" : undefined}
               className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
                 hotelActive(pathname)
                   ? "bg-terracotta/10 text-terracotta font-bold"
@@ -699,6 +709,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
             <Link
               href="/impact"
               onClick={onClose}
+              aria-current={impactActive(pathname) ? "page" : undefined}
               className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
                 impactActive(pathname)
                   ? "bg-terracotta/10 text-terracotta font-bold"
@@ -729,7 +740,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
             )}
             <SidebarGuidesGroup variant="drawer" onNavigate={onClose} />
           </nav>
-          <div className="px-3 py-4 border-t border-border space-y-2">
+          <div className="px-3 py-4 border-t border-border space-y-2 [padding-bottom:max(1rem,env(safe-area-inset-bottom))]">
             <div className="px-3 py-1 flex items-center justify-between pb-2 border-b border-border/50">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Active Role
@@ -741,7 +752,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
                 onOpenSos();
                 onClose();
               }}
-              className="flex items-center gap-3 w-full px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold bg-red-50 text-red-600 border border-red-200/60 hover:bg-red-100 transition-colors"
+              className="flex items-center gap-3 w-full px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold bg-red-50 text-red-700 border border-red-200/60 hover:bg-red-100 transition-colors"
             >
               <Shield size={19} strokeWidth={2.2} />
               Emergency SOS
@@ -749,13 +760,14 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
             <Link
               href="/profile"
               onClick={onClose}
+              aria-current={routeActive(pathname, "/profile") ? "page" : undefined}
               className="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-colors"
             >
               <User size={19} strokeWidth={1.8} />
               Profile
             </Link>
             <div className="px-3 py-2">
-              <LanguageSwitcher />
+              <LanguageSwitcher menuUp />
             </div>
           </div>
         </Dialog.Content>

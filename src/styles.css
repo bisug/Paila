@@ -88,8 +88,10 @@
   /* Custom breakpoint */
   --breakpoint-xs: 320px;
 
-  /* Fluid page-title scale (24px → 30px), max/min ratio 1.25 keeps 200% zoom working. */
+  /* Fluid type scale (max/min ratio <=1.25 keeps 200% zoom working). */
   --text-h1: clamp(1.5rem, 1.4rem + 0.8vw, 1.875rem);
+  --text-h2: clamp(1.125rem, 1.05rem + 0.6vw, 1.375rem);
+  --text-h3: clamp(1rem, 0.97rem + 0.25vw, 1.125rem);
 
   /* Animations */
   --animate-marquee: marquee 25s linear infinite;
@@ -147,7 +149,8 @@
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.985 0.004 85);
   --border: oklch(0.9 0.004 70);
-  --input: oklch(0.9 0.004 70);
+  /* Darker than --border: form-field boundaries need 3:1 vs adjacent surfaces (WCAG 1.4.11). */
+  --input: oklch(0.62 0.01 60);
   /* Terracotta focus ring for brand-consistent focus visibility. */
   --ring: oklch(0.5 0.16 32);
 
@@ -184,6 +187,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
   }
 
   h1,
@@ -193,6 +197,7 @@
   h5,
   h6 {
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   /* Systemic focus visibility: terracotta outline for any interactive element
@@ -232,6 +237,15 @@ body {
   padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
 }
 
+/* Keep keyboard-focused elements clear of the sticky header and the fixed
+   mobile bottom nav (WCAG 2.4.11 Focus Not Obscured). */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 button,
 input,
 select {
@@ -257,6 +271,10 @@ select {
   }
   .landscape-show-flex {
     display: flex !important;
+  }
+  /* Bottom-nav offsets no longer apply when the nav becomes a rail. */
+  .landscape-dock {
+    bottom: 1rem !important;
   }
 }
 

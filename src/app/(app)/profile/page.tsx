@@ -135,7 +135,7 @@ export default function ProfileMenu() {
       )}
 
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-foreground">Menu</h1>
+        <h1 className="text-h1 font-bold text-foreground">Menu</h1>
         <p className="text-sm text-muted-foreground mt-0.5">Signed in as {identifier}</p>
         <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
           {roles.map((r) => (
@@ -311,7 +311,9 @@ export default function ProfileMenu() {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <p className="text-sm font-bold text-foreground">Digital Permits (TIMS / ACAP)</p>
+                  <p className="text-sm font-bold text-foreground">
+                    Digital Permits (TIMS / ACAP, Sample)
+                  </p>
                   <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-full bg-pine/10 text-pine border border-pine/30">
                     Offline Valid
                   </span>
@@ -404,7 +406,7 @@ export default function ProfileMenu() {
           <button
             onClick={handleLogout}
             disabled={loggingOut}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 text-red-600 px-4 py-3.5 text-sm font-bold hover:bg-red-100 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 text-red-700 px-4 py-3.5 text-sm font-bold hover:bg-red-100 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {loggingOut ? <Loader2 size={16} className="animate-spin" /> : <LogOut size={16} />}
             {loggingOut ? "Logging out…" : "Log Out"}

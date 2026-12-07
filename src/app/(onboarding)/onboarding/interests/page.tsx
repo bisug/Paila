@@ -16,6 +16,7 @@ export default function InterestsOnboarding() {
   const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<InterestId>>(new Set());
+  const [hasSaved, setHasSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -32,7 +33,10 @@ export default function InterestsOnboarding() {
         .eq("user_id", data.user.id)
         .maybeSingle()
         .then(({ data: row }: { data: { interests: string[] | null } | null }) => {
-          if (row?.interests?.length) setSelected(new Set(row.interests as InterestId[]));
+          if (row?.interests?.length) {
+            setHasSaved(true);
+            setSelected(new Set(row.interests as InterestId[]));
+          }
         });
     });
   }, [router]);
@@ -79,7 +83,7 @@ export default function InterestsOnboarding() {
           <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-card bg-terracotta/10 text-terracotta">
             <Sparkles size={22} />
           </div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-stone-900">
+          <h1 className="text-h1 font-bold tracking-tight text-stone-900">
             {t("onboarding.title")}
           </h1>
           <p className="mt-2 text-sm text-stone-600">
@@ -99,6 +103,8 @@ export default function InterestsOnboarding() {
             return (
               <button
                 key={id}
+                type="button"
+                aria-pressed={active}
                 onClick={() => toggle(id)}
                 className={`relative flex flex-col items-start gap-2 rounded-card border p-4 text-left transition-all active:scale-[0.98] ${
                   active
@@ -142,9 +148,10 @@ export default function InterestsOnboarding() {
             )}
           </button>
           <button
+            type="button"
             disabled={!userId || saving}
-            onClick={() => save([])}
-            className="w-full rounded-xl bg-transparent px-4 py-2.5 text-xs font-semibold text-stone-600 hover:text-stone-900"
+            onClick={() => (hasSaved ? router.push("/") : save([]))}
+            className="w-full min-h-11 rounded-xl bg-transparent px-4 py-2.5 text-xs font-semibold text-stone-600 hover:text-stone-900"
           >
             {t("actions.skip")}
           </button>

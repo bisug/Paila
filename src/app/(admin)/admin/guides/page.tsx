@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { ShieldCheck, AlertCircle, Loader2, Check, X, ArrowLeft, ExternalLink } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import {
   listGuideVerificationReviewData,
@@ -21,6 +22,7 @@ export default function AdminGuidesPage() {
   const [adminEmail, setAdminEmail] = useState("");
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
+  const [savingEmail, setSavingEmail] = useState(false);
   const [error, setError] = useState("");
 
   const loadReviewData = useCallback(async () => {
@@ -62,15 +64,29 @@ export default function AdminGuidesPage() {
   }, [loadReviewData, router]);
 
   async function saveAdminEmail() {
+    setSavingEmail(true);
     setError("");
     try {
       await saveAdminNotificationEmail({ data: { adminEmail } });
+      toast.success("Admin notification email saved");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save admin email");
+      const message = err instanceof Error ? err.message : "Failed to save admin email";
+      setError(message);
+      toast.error(message);
+    } finally {
+      setSavingEmail(false);
     }
   }
 
   async function decide(sub: Submission, status: "approved" | "rejected") {
+    const action = status === "approved" ? "Approve" : "Reject";
+    if (
+      !window.confirm(
+        `${action} the guide verification for ${sub.full_name} (${sub.place})? This decision is final from the review list.`,
+      )
+    ) {
+      return;
+    }
     setBusy(sub.id);
     setError("");
     try {
@@ -129,7 +145,10 @@ export default function AdminGuidesPage() {
 
       <div className="px-4 pt-4 space-y-4">
         {error && (
-          <div className="flex items-start gap-2 rounded-xl bg-red-50 p-3 border border-red-100 text-red-700 text-sm">
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-xl bg-red-50 p-3 border border-red-100 text-red-700 text-sm"
+          >
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
             {error}
           </div>
@@ -153,9 +172,10 @@ export default function AdminGuidesPage() {
             />
             <button
               onClick={saveAdminEmail}
-              className="min-h-11 rounded-xl bg-stone-900 px-4 py-2 text-xs font-bold text-white"
+              disabled={savingEmail}
+              className="min-h-11 rounded-xl bg-stone-900 px-4 py-2 text-xs font-bold text-white disabled:opacity-60"
             >
-              Save
+              {savingEmail ? "Saving…" : "Save"}
             </button>
           </div>
           <p className="mt-2 text-xs text-stone-600">

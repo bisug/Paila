@@ -486,6 +486,7 @@ export function TranslatorView() {
                 <button
                   key={category.label}
                   type="button"
+                  aria-pressed={activeCategoryIndex === idx}
                   onClick={() => setActiveCategoryIndex(idx)}
                   className={`min-h-11 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
                     activeCategoryIndex === idx
@@ -673,7 +674,7 @@ function VoiceBar({
   onToggleListen: () => void;
 }) {
   return (
-    <div className="fixed bottom-[calc(8.75rem+max(0px,env(safe-area-inset-bottom)))] md:bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 rounded-full border border-stone-200/90 bg-white/95 px-4 py-2 shadow-float backdrop-blur-md max-w-[calc(100vw-2rem)] w-auto">
+    <div className="landscape-dock fixed bottom-[calc(8.75rem+max(0px,env(safe-area-inset-bottom)))] md:bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 rounded-full border border-stone-200/90 bg-white/95 px-4 py-2 shadow-float backdrop-blur-md max-w-[calc(100vw-2rem)] w-auto">
       <button
         type="button"
         onClick={onToggleAutoSpeak}

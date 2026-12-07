@@ -56,7 +56,9 @@ export function PageHeader({
           )}
           <h1 className="text-h1 font-bold tracking-tight text-foreground">{title}</h1>
           {description && (
-            <p className="mt-1 text-base leading-relaxed text-muted-foreground">{description}</p>
+            <p className="mt-1 max-w-[65ch] text-base leading-relaxed text-muted-foreground">
+              {description}
+            </p>
           )}
         </div>
       </div>
@@ -69,9 +71,11 @@ export function SectionHeader({ title, description, action, className }: Section
   return (
     <div className={cn("mb-4 flex items-end justify-between gap-4", className)}>
       <div className="min-w-0">
-        <h2 className="text-lg md:text-xl font-bold tracking-tight text-foreground">{title}</h2>
+        <h2 className="text-h2 font-bold tracking-tight text-foreground">{title}</h2>
         {description && (
-          <p className="mt-0.5 text-base leading-relaxed text-muted-foreground">{description}</p>
+          <p className="mt-0.5 max-w-[65ch] text-base leading-relaxed text-muted-foreground">
+            {description}
+          </p>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}

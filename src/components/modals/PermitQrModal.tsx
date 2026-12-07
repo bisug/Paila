@@ -73,13 +73,13 @@ export function PermitQrModal({ permit, open, onClose }: PermitQrModalProps) {
                 {permit.title}
               </Dialog.Title>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Official permit issued by {permit.issuedBy}
+                Prototype sample permit issued by {permit.issuedBy}
               </p>
             </div>
             <Dialog.Close asChild>
               <button
                 type="button"
-                className="h-9 w-9 grid place-items-center rounded-xl bg-muted text-muted-foreground hover:text-foreground transition-colors"
+                className="h-11 w-11 grid place-items-center rounded-xl bg-muted text-muted-foreground hover:text-foreground transition-colors"
                 aria-label="Close"
               >
                 <X size={18} />
@@ -101,7 +101,7 @@ export function PermitQrModal({ permit, open, onClose }: PermitQrModalProps) {
           </div>
 
           {/* ── Permit Details ─────────────────────────────────── */}
-          <div className="space-y-2.5 text-xs">
+          <div className="space-y-2.5 text-sm">
             <div className="flex items-center justify-between p-3 rounded-xl bg-muted/50 border border-border">
               <span className="flex items-center gap-2 text-muted-foreground font-medium">
                 <User size={14} className="text-terracotta" /> Trekker Name
@@ -167,7 +167,7 @@ export function PermitQrModal({ permit, open, onClose }: PermitQrModalProps) {
             <button
               type="button"
               onClick={handleCopy}
-              className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 py-2.5 px-4 text-xs font-bold transition-all"
+              className="flex-1 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 py-2.5 px-4 text-sm font-bold transition-all"
             >
               {copied ? <Check size={14} className="text-pine" /> : <Copy size={14} />}
               <span>{copied ? "Token Copied!" : "Copy Offline Token"}</span>
@@ -175,7 +175,7 @@ export function PermitQrModal({ permit, open, onClose }: PermitQrModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl bg-terracotta hover:bg-terracotta/90 text-white px-5 py-2.5 text-xs font-bold shadow-xs transition-all"
+              className="min-h-11 rounded-xl bg-terracotta hover:bg-terracotta/90 text-white px-5 py-2.5 text-sm font-bold shadow-xs transition-all"
             >
               Done
             </button>
