@@ -70,9 +70,8 @@ export async function signPermit(
   permit: Omit<TrekkingPermit, "signature"> | TrekkingPermit,
 ): Promise<string> {
   const canonical = canonicalPermitString(permit);
-  const subtle: SubtleCrypto =
-    globalThis.crypto?.subtle ??
-    ((await import("crypto")).webcrypto.subtle as unknown as SubtleCrypto);
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) throw new Error("Web Crypto is unavailable in this context (HTTPS required).");
 
   const key = await subtle.importKey(
     "raw",
@@ -86,6 +85,23 @@ export async function signPermit(
   return bufToHex(sigBuf);
 }
 
+// UTF-8-safe base64 without Node Buffer (keeps the Node crypto/Buffer polyfill
+// out of client bundles; TextEncoder/TextDecoder + btoa/atob work everywhere).
+function encodeBase64Utf8(str: string): string {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}
+
+function decodeBase64Utf8(b64: string): string {
+  const binary = atob(b64);
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
 // Serialize signed permit to a compact verifiable string
 export async function generatePermitQrPayload(
   permit: Omit<TrekkingPermit, "signature"> | TrekkingPermit,
@@ -93,11 +109,7 @@ export async function generatePermitQrPayload(
   const signature = await signPermit(permit);
   const fullPermit: TrekkingPermit = { ...permit, signature };
   const jsonStr = JSON.stringify(fullPermit);
-  const b64 =
-    typeof window !== "undefined"
-      ? btoa(unescape(encodeURIComponent(jsonStr)))
-      : Buffer.from(jsonStr).toString("base64");
-  return `${PERMIT_PREFIX}${b64}`;
+  return `${PERMIT_PREFIX}${encodeBase64Utf8(jsonStr)}`;
 }
 
 export type PermitVerificationResult = {
@@ -114,10 +126,7 @@ export async function verifyPermitQrPayload(rawInput: string): Promise<PermitVer
     let jsonStr = "";
     if (rawInput.startsWith(PERMIT_PREFIX)) {
       const b64 = rawInput.slice(PERMIT_PREFIX.length);
-      jsonStr =
-        typeof window !== "undefined"
-          ? decodeURIComponent(escape(atob(b64)))
-          : Buffer.from(b64, "base64").toString("utf-8");
+      jsonStr = decodeBase64Utf8(b64);
     } else {
       // Direct JSON payload
       jsonStr = rawInput;
