@@ -101,12 +101,12 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         aria-label={mounted ? t("language.change") : "Change language"}
         suppressHydrationWarning
         className={`flex items-center gap-1.5 rounded-full border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition-colors ${
-          compact ? "h-8 px-2 text-xs font-semibold" : "h-11 px-3 text-sm font-semibold"
+          compact ? "min-h-11 px-2 text-xs font-semibold" : "min-h-11 px-3 text-sm font-semibold"
         }`}
       >
         <Globe size={compact ? 13 : 15} className="text-stone-500" />
-        <span className="leading-none" suppressHydrationWarning>
-          {mounted ? current.flag : "🌐"}
+        <span className="text-xs font-bold leading-none text-stone-500" suppressHydrationWarning>
+          {mounted ? current.code.split("-")[0].toUpperCase() : "EN"}
         </span>
         <span className="hidden sm:inline leading-none" suppressHydrationWarning>
           {mounted ? current.label : "Language"}
@@ -142,7 +142,6 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
                   index === activeIndex ? "bg-stone-50" : ""
                 } ${active ? "font-bold text-terracotta" : "font-medium text-stone-700"}`}
               >
-                <span className="text-base leading-none">{lang.flag}</span>
                 <span className="flex-1">{lang.label}</span>
                 {active && <Check size={14} className="text-terracotta" />}
               </button>

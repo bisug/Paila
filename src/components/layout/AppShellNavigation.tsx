@@ -105,7 +105,7 @@ function NotificationsBell({ t, label }: { t: TFunction; label?: string }) {
     >
       <Bell size={20} strokeWidth={1.8} />
       {unread > 0 && (
-        <span className="absolute top-1.5 right-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-red-600 px-1 text-[11px] font-bold leading-none text-white">
+        <span className="absolute top-1.5 right-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-red-600 px-1 text-xs font-bold leading-none text-white">
           {unread > 9 ? "9+" : unread}
         </span>
       )}
@@ -125,7 +125,7 @@ function SyncStatusBadge({
         onClick={onOpenSync}
         aria-label={label}
         title={label}
-        className="grid h-10 w-10 place-items-center rounded-xl transition-colors hover:bg-stone-100 text-stone-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+        className="grid h-11 w-11 place-items-center rounded-xl transition-colors hover:bg-stone-100 text-stone-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
       >
         <span
           className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-500 animate-pulse" : "bg-pine"}`}
@@ -136,7 +136,7 @@ function SyncStatusBadge({
   return (
     <button
       onClick={onOpenSync}
-      className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-all select-none ${
+      className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-wider transition-all select-none ${
         isOffline
           ? "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
           : "bg-pine-tint border-pine/20 text-pine hover:bg-pine-tint/80"
@@ -165,6 +165,7 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
             key={item.href}
             href={item.href}
             title={minimized ? label : undefined}
+            aria-label={minimized ? label : undefined}
             className={`relative flex items-center ${
               minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
             } py-2.5 rounded-xl text-sm font-semibold transition-all group ${
@@ -193,6 +194,7 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
       <Link
         href="/hotels"
         title={minimized ? t("nav.hotels", "Hotels") : undefined}
+        aria-label={minimized ? t("nav.hotels", "Hotels") : undefined}
         className={`relative flex items-center ${
           minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
         } py-2.5 rounded-xl text-sm font-semibold transition-all group ${
@@ -223,6 +225,7 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
       <Link
         href="/impact"
         title={minimized ? t("nav.impact", "Impact") : undefined}
+        aria-label={minimized ? t("nav.impact", "Impact") : undefined}
         className={`relative flex items-center ${
           minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
         } py-2.5 rounded-xl text-sm font-semibold transition-all group ${
@@ -254,6 +257,7 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
         <Link
           href="/profile/bookings?tab=host"
           title={minimized ? "Host Reservations" : undefined}
+          aria-label={minimized ? "Host Reservations" : undefined}
           className={`relative flex items-center ${
             minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
           } py-2.5 rounded-xl text-sm font-semibold transition-all group ${
@@ -276,7 +280,7 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
             <>
               <span className="truncate">Host Stays</span>
               {pendingHostBookingsCount > 0 ? (
-                <span className="ml-auto rounded-full bg-terracotta text-white text-[10px] font-bold px-1.5 py-0.5">
+                <span className="ml-auto rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.5">
                   {pendingHostBookingsCount}
                 </span>
               ) : isHostBookingsActive ? (
@@ -308,7 +312,7 @@ export function DesktopSidebar({
         hidden md:flex landscape-hide
         flex-col
         ${minimized ? "md:w-20" : "md:w-64 lg:w-72"}
-        md:min-h-screen
+        md:min-h-dvh
         bg-card border-r border-border
         md:sticky md:top-0 md:h-screen md:overflow-y-auto
         z-40 shrink-0
@@ -332,7 +336,7 @@ export function DesktopSidebar({
               <span className="text-lg font-bold text-foreground tracking-tight leading-none">
                 Paila
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground mt-0.5">
+              <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground mt-0.5">
                 Nepal
               </span>
             </div>
@@ -377,9 +381,10 @@ export function DesktopSidebar({
         <button
           onClick={onOpenSos}
           title={minimized ? "Emergency SOS" : undefined}
+          aria-label={minimized ? "Emergency SOS" : undefined}
           className={`flex items-center justify-center rounded-xl font-bold transition-all ${
             minimized
-              ? "h-10 w-10 p-0 bg-red-50 text-red-600 hover:bg-red-100 ring-1 ring-red-200"
+              ? "h-11 w-11 p-0 bg-red-50 text-red-600 hover:bg-red-100 ring-1 ring-red-200"
               : "w-full px-3.5 py-2.5 gap-3 bg-red-50/80 text-red-600 hover:bg-red-100/80 border border-red-200/60 shadow-xs active:scale-[0.98]"
           }`}
         >
@@ -389,8 +394,9 @@ export function DesktopSidebar({
         <Link
           href="/profile"
           title={minimized ? "Profile" : undefined}
+          aria-label={minimized ? "Profile" : undefined}
           className={`flex items-center justify-center rounded-xl font-semibold text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-colors ${
-            minimized ? "h-10 w-10 p-0" : "w-full px-3 py-2.5 gap-3"
+            minimized ? "h-11 w-11 p-0" : "w-full px-3 py-2.5 gap-3"
           }`}
         >
           <User size={19} strokeWidth={1.8} />
@@ -398,7 +404,7 @@ export function DesktopSidebar({
         </Link>
         {!minimized && (
           <div className="px-3 py-1 flex items-center justify-between border-t border-border/50 pt-2">
-            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
               Role
             </span>
             <RoleBadge role={currentRole} size="sm" />
@@ -517,9 +523,7 @@ export function MobileHeader({
           <Footprints size={14} className="text-white" />
         </div>
         <div className="flex items-center gap-1.5 min-w-0">
-          <span className="text-[15px] font-bold text-foreground tracking-tight shrink-0">
-            Paila
-          </span>
+          <span className="text-base font-bold text-foreground tracking-tight shrink-0">Paila</span>
           {title && title !== "Home" && (
             <>
               <span className="text-muted-foreground/40">/</span>
@@ -554,7 +558,7 @@ export function MobileHeader({
         <NotificationsBell t={t} />
         <button
           onClick={onToggleDrawer}
-          className="md:hidden landscape-show-flex h-9 w-9 md:h-10 md:w-10 flex items-center justify-center rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
+          className="md:hidden landscape-show-flex h-11 w-11 flex items-center justify-center rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
           aria-label={t("actions.menu")}
         >
           <Menu size={20} />
@@ -590,16 +594,21 @@ export function MobileSosFab({
 }
 
 export function MobileBottomNav({ pathname, t }: ShellNavProps) {
+  const items = [
+    ...navItems,
+    { href: "/hotels", label: "Hotels", icon: HotelIcon },
+    { href: "/profile", label: "Profile", icon: User },
+  ];
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border md:hidden landscape-hide"
+      className="fixed bottom-0 left-0 right-0 z-30 bg-card border-t border-border md:hidden landscape-hide"
       style={{ paddingBottom: "max(0px, env(safe-area-inset-bottom))" }}
     >
       <div
         className="grid items-center h-16"
-        style={{ gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))` }}
+        style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
       >
-        {navItems.map((item) => {
+        {items.map((item) => {
           const Icon = item.icon;
           const active = routeActive(pathname, item.href);
           return (
@@ -619,7 +628,7 @@ export function MobileBottomNav({ pathname, t }: ShellNavProps) {
                 <Icon size={19} strokeWidth={active ? 2.4 : 1.8} />
               </div>
               <span
-                className={`text-[11px] font-semibold leading-tight tracking-tight truncate max-w-full px-0.5 ${
+                className={`text-xs font-semibold leading-tight truncate max-w-full px-0.5 ${
                   active ? "text-terracotta font-bold" : "text-muted-foreground"
                 }`}
               >
@@ -658,7 +667,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
             <Dialog.Title asChild>
               <div className="flex flex-col">
                 <span className="font-bold text-foreground tracking-tight leading-none">Paila</span>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground mt-0.5">
+                <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground mt-0.5">
                   Nepal
                 </span>
               </div>
@@ -737,7 +746,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
                 <Building2 size={19} className="text-stone-500" />
                 <span>Host Stays</span>
                 {pendingHostBookingsCount > 0 && (
-                  <span className="ml-auto rounded-full bg-terracotta text-white text-[10px] font-bold px-1.5 py-0.5">
+                  <span className="ml-auto rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.5">
                     {pendingHostBookingsCount}
                   </span>
                 )}
@@ -747,7 +756,7 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
           </nav>
           <div className="px-3 py-4 border-t border-border space-y-2">
             <div className="px-3 py-1 flex items-center justify-between pb-2 border-b border-border/50">
-              <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Active Role
               </span>
               <RoleBadge role={currentRole} size="sm" />

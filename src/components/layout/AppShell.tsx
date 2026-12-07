@@ -4,8 +4,15 @@ import { useMemo, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { navItems, navKeyFor } from "@/lib/data";
-import { SosPanel } from "@/components/modals/SosPanel";
-import { OfflineSyncModal } from "@/components/layout/OfflineSyncModal";
+import dynamic from "next/dynamic";
+
+const SosPanel = dynamic(() => import("@/components/modals/SosPanel").then((m) => m.SosPanel), {
+  ssr: false,
+});
+const OfflineSyncModal = dynamic(
+  () => import("@/components/layout/OfflineSyncModal").then((m) => m.OfflineSyncModal),
+  { ssr: false },
+);
 import {
   DesktopSidebar,
   LandscapeRail,
@@ -93,7 +100,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [pathname, t]);
 
   return (
-    <div className="min-h-screen bg-stone-100 font-sans flex flex-col md:flex-row">
+    <div className="min-h-dvh bg-stone-100 font-sans flex flex-col md:flex-row">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-card-md"
+      >
+        {t("actions.skipToContent", "Skip to content")}
+      </a>
       <DesktopSidebar
         pathname={pathname}
         t={t}
@@ -115,7 +128,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           onToggleDrawer={() => setSidebarOpen(!sidebarOpen)}
         />
 
-        <main className="flex-1 pb-0 md:pb-6 min-h-0">
+        <main id="main-content" tabIndex={-1} className="flex-1 pb-0 md:pb-6 min-h-0">
           <div className="w-full h-full md:max-w-5xl xl:max-w-6xl md:mx-auto">{children}</div>
         </main>
       </div>

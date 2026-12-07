@@ -63,7 +63,7 @@ export function OfflineSyncModal({
           className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-4"
         >
           <div
-            className="w-full md:max-w-md max-h-[85vh] overflow-y-auto rounded-[30px] bg-white p-6 shadow-float animate-slide-up"
+            className="w-full md:max-w-md max-h-[85dvh] overflow-y-auto rounded-3xl bg-white p-6 shadow-float animate-slide-up"
             style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
           >
             <div className="mx-auto w-10 h-1 bg-stone-200 rounded-full mb-5 md:hidden" />
@@ -73,7 +73,9 @@ export function OfflineSyncModal({
                 <Dialog.Title asChild>
                   <h3 className="text-xl font-bold text-stone-900">Offline &amp; Sync</h3>
                 </Dialog.Title>
-                <p className="text-xs text-stone-500 mt-0.5">Manage offline local storage</p>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Manage offline local storage (prototype preview — cached items are sample values)
+                </p>
               </div>
               <Dialog.Close asChild>
                 <button
@@ -94,7 +96,7 @@ export function OfflineSyncModal({
                 )}
                 <div className="min-w-0">
                   <p className="text-sm font-bold text-stone-900">Simulate Offline Mode</p>
-                  <p className="text-[11px] text-stone-500 mt-0.5 truncate">
+                  <p className="text-xs text-stone-500 mt-0.5 truncate">
                     Force local caching in mountains
                   </p>
                 </div>
@@ -113,7 +115,7 @@ export function OfflineSyncModal({
             </div>
 
             <div className="space-y-3 mb-6">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+              <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
                 Offline Caching status
               </p>
               {cachedItems.map((item) => (
@@ -126,9 +128,9 @@ export function OfflineSyncModal({
                       <CheckCircle2 size={12} className="text-pine shrink-0" />
                       <span className="truncate">{item.label}</span>
                     </p>
-                    <p className="text-[11px] text-stone-500 mt-0.5 truncate">{item.desc}</p>
+                    <p className="text-xs text-stone-500 mt-0.5 truncate">{item.desc}</p>
                   </div>
-                  <span className="text-[11px] font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-md shrink-0">
+                  <span className="text-xs font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-md shrink-0">
                     {item.size}
                   </span>
                 </div>

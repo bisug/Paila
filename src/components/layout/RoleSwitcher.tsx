@@ -24,11 +24,11 @@ export function RoleSwitcher({ className = "" }: { className?: string }) {
   return (
     <div className={`rounded-2xl border border-border bg-card p-3 shadow-card ${className}`}>
       <div className="flex items-center justify-between mb-2 px-1">
-        <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+        <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
           <SlidersHorizontal size={13} className="text-terracotta" />
           Perspective / Role Preview
         </span>
-        <span className="text-[10px] font-medium text-muted-foreground">
+        <span className="text-xs font-medium text-muted-foreground">
           {roles.length} system role{roles.length === 1 ? "" : "s"}
         </span>
       </div>
@@ -51,7 +51,7 @@ export function RoleSwitcher({ className = "" }: { className?: string }) {
               role="radio"
               aria-checked={isSelected}
               onClick={() => setActiveRole(opt.id)}
-              className={`relative flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-bold transition-all ${
+              className={`relative flex min-h-11 items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-bold transition-all ${
                 isSelected
                   ? "bg-card text-foreground shadow-xs ring-1 ring-border"
                   : "text-muted-foreground hover:text-foreground hover:bg-card/50"
@@ -59,7 +59,7 @@ export function RoleSwitcher({ className = "" }: { className?: string }) {
             >
               <span>{opt.label}</span>
               {badgeCount > 0 && (
-                <span className="h-4 min-w-[16px] px-1 rounded-full bg-terracotta text-white text-[9px] font-extrabold grid place-items-center">
+                <span className="h-4 min-w-[16px] px-1 rounded-full bg-terracotta text-white text-xs font-bold grid place-items-center">
                   {badgeCount}
                 </span>
               )}

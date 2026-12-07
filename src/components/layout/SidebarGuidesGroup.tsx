@@ -83,8 +83,9 @@ export function SidebarGuidesGroup({
               key={item.href}
               href={item.href}
               title={item.label}
+              aria-label={item.label}
               onClick={onNavigate}
-              className={`relative flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
+              className={`relative flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
                 active
                   ? "bg-terracotta/15 text-terracotta"
                   : "text-terracotta/70 hover:bg-terracotta/10"
@@ -110,8 +111,9 @@ export function SidebarGuidesGroup({
           <Link
             key={item.href}
             href={item.href}
+            aria-label={minimized ? item.label : undefined}
             onClick={onNavigate}
-            className={`relative flex items-center ${minimized ? "justify-center w-10 h-10 mx-auto" : "gap-3 px-3"} py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
+            className={`relative flex items-center ${minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3"} py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
               active
                 ? "bg-terracotta/10 text-terracotta"
                 : "text-stone-500 hover:bg-stone-100 hover:text-stone-900"
@@ -127,7 +129,7 @@ export function SidebarGuidesGroup({
                 <span className="truncate">{item.label}</span>
                 {item.badge && (
                   <span
-                    className={`ml-auto text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${toneClasses(
+                    className={`ml-auto text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${toneClasses(
                       item.badge.tone,
                     )}`}
                   >
