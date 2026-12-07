@@ -46,6 +46,9 @@ jobs:
       - name: Build
         run: bun run build
 
+      - name: Performance budgets
+        run: bun scripts/check-perf-budgets.mjs
+
       - name: Cache Playwright browsers
         uses: actions/cache@v4
         with:
