@@ -27,9 +27,9 @@ export function AltitudeAdvisoryBadge({
   const isExtreme = altitudeMeters >= 5000;
 
   const toneClasses = isExtreme
-    ? "bg-red-50 text-red-700 border-red-300 dark:bg-red-950/40 dark:text-red-300"
+    ? "bg-red-50 text-red-700 border-red-300"
     : isHigh
-      ? "bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300"
+      ? "bg-amber-50 text-amber-800 border-amber-300"
       : "bg-muted text-muted-foreground border-border";
 
   return (
@@ -39,8 +39,8 @@ export function AltitudeAdvisoryBadge({
         onClick={() => isHigh && setOpen(true)}
         disabled={!isHigh}
         title={isHigh ? "Click to view Himalayan Acclimatization Advisory" : undefined}
-        className={`inline-flex items-center gap-1.5 font-bold uppercase tracking-wider rounded-full border transition-all ${toneClasses} ${
-          size === "sm" ? "text-[10px] px-2 py-0.5" : "text-xs px-2.5 py-1"
+        className={`inline-flex min-h-11 items-center gap-1.5 font-bold uppercase tracking-wider rounded-full border transition-all ${toneClasses} ${
+          size === "sm" ? "text-xs px-2 py-0.5" : "text-xs px-2.5 py-1"
         } ${isHigh ? "cursor-pointer hover:opacity-90 active:scale-95" : "cursor-default"} ${className}`}
       >
         <Mountain size={size === "sm" ? 12 : 14} className="shrink-0" />
@@ -54,7 +54,7 @@ export function AltitudeAdvisoryBadge({
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm animate-fade-in" />
           <Dialog.Content
             aria-describedby={undefined}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-sm rounded-2xl bg-card border border-border p-5 shadow-tactile animate-in fade-in zoom-in-95 max-h-[85vh] overflow-y-auto"
+            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-card border border-border p-5 shadow-tactile animate-in fade-in zoom-in-95 max-h-[85dvh] overflow-y-auto"
           >
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-2">
@@ -74,7 +74,7 @@ export function AltitudeAdvisoryBadge({
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  className="h-8 w-8 grid place-items-center rounded-lg bg-muted text-muted-foreground hover:text-foreground transition-colors"
+                  className="h-11 w-11 grid place-items-center rounded-lg bg-muted text-muted-foreground hover:text-foreground transition-colors"
                   aria-label="Close advisory"
                 >
                   <X size={16} />
@@ -89,14 +89,14 @@ export function AltitudeAdvisoryBadge({
                   <Activity size={14} className="text-terracotta" />
                   Effective Oxygen
                 </span>
-                <span className="text-sm font-extrabold text-foreground tabular-nums">
+                <span className="text-sm font-bold text-foreground tabular-nums">
                   ~{profile.oxygenPercentage}% of sea level
                 </span>
               </div>
               <div className="h-2 rounded-full bg-border overflow-hidden">
                 <div
-                  className="h-full bg-terracotta transition-all"
-                  style={{ width: `${profile.oxygenPercentage}%` }}
+                  className="h-full w-full origin-left bg-terracotta transition-transform"
+                  style={{ transform: `scaleX(${profile.oxygenPercentage / 100})` }}
                 />
               </div>
             </div>
@@ -107,7 +107,7 @@ export function AltitudeAdvisoryBadge({
                 {profile.warnings.map((w, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2 p-2.5 rounded-lg bg-amber-50/80 border border-amber-200 text-amber-900 text-[11px] leading-snug"
+                    className="flex items-start gap-2 p-2.5 rounded-lg bg-amber-50/80 border border-amber-200 text-amber-900 text-xs leading-snug"
                   >
                     <AlertTriangle size={14} className="text-amber-600 shrink-0 mt-0.5" />
                     <span>{w}</span>
@@ -118,11 +118,11 @@ export function AltitudeAdvisoryBadge({
 
             {/* Clinical Recommendations */}
             <div className="space-y-2 mb-4">
-              <h4 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
                 <Info size={12} />
                 Clinical Himalayan Guidelines
               </h4>
-              <ul className="space-y-1.5 text-xs text-stone-600 dark:text-stone-300">
+              <ul className="space-y-1.5 text-xs text-stone-600">
                 {profile.recommendations.map((rec, i) => (
                   <li key={i} className="flex items-start gap-2 leading-relaxed">
                     <span className="h-1.5 w-1.5 rounded-full bg-pine shrink-0 mt-1.5" />
@@ -145,7 +145,7 @@ export function AltitudeAdvisoryBadge({
                     window.dispatchEvent(new CustomEvent("paila_open_sos_ams"));
                   }
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-terracotta text-white py-2.5 px-3 text-xs font-bold hover:bg-terracotta/90 transition-all shadow-xs"
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-terracotta text-white py-2.5 px-3 text-xs font-bold hover:bg-terracotta/90 transition-all shadow-xs"
               >
                 <HeartPulse size={15} />
                 <span>Take Lake Louise AMS Self-Assessment</span>

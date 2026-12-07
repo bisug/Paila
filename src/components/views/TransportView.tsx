@@ -131,7 +131,7 @@ function RoadCard({
             <h3 className="font-bold text-stone-900 leading-tight">
               {isShared ? (o.iconType === "bus" ? "Local Bus" : "Shared Jeep") : "Private Taxi"}
             </h3>
-            <span className="text-sm font-extrabold text-terracotta whitespace-nowrap">
+            <span className="text-sm font-bold text-terracotta whitespace-nowrap">
               {formatPrice(o)}
             </span>
           </div>
@@ -159,7 +159,7 @@ function RoadCard({
       {purchased && (
         <div className="mx-4 mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200/80 px-3 py-2">
           <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-          <p className="text-[11px] font-bold text-emerald-800">
+          <p className="text-xs font-bold text-emerald-800">
             Ticket confirmed — show QR at boarding
           </p>
         </div>
@@ -167,7 +167,7 @@ function RoadCard({
 
       <div className="p-3.5 flex items-center justify-between gap-2">
         <div
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold uppercase tracking-wider ${statusMeta.text}`}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-bold uppercase tracking-wider ${statusMeta.text}`}
         >
           <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dot}`} />
           {statusMeta.label}
@@ -175,21 +175,21 @@ function RoadCard({
         {isFull ? (
           <button
             onClick={onFindLocal}
-            className="flex items-center gap-1.5 bg-stone-100 text-stone-800 px-3.5 py-2 min-h-[40px] rounded-xl text-xs font-bold hover:bg-stone-200 transition-colors active:scale-95"
+            className="flex items-center gap-1.5 bg-stone-100 text-stone-800 px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold hover:bg-stone-200 transition-colors active:scale-95"
           >
             <Car size={14} /> Find Local Ride
           </button>
         ) : canBuyTicket ? (
           <button
             onClick={() => onBuy(o)}
-            className="flex items-center gap-1.5 bg-terracotta text-white px-4 py-2 min-h-[40px] rounded-xl text-xs font-bold shadow-xs hover:bg-terracotta/90 transition-all active:scale-95"
+            className="flex items-center gap-1.5 bg-terracotta text-white px-4 py-2 min-h-[44px] rounded-xl text-xs font-bold shadow-xs hover:bg-terracotta/90 transition-all active:scale-95"
           >
             <Ticket size={14} /> {purchased ? "Buy Again" : "Buy Ticket"}
           </button>
         ) : (
           <a
             href={`tel:${o.contact}`}
-            className="flex items-center gap-1.5 bg-terracotta text-white px-4 py-2 min-h-[40px] rounded-xl text-xs font-bold shadow-xs hover:bg-terracotta/90 transition-all active:scale-95"
+            className="flex items-center gap-1.5 bg-terracotta text-white px-4 py-2 min-h-[44px] rounded-xl text-xs font-bold shadow-xs hover:bg-terracotta/90 transition-all active:scale-95"
           >
             <Phone size={14} /> Request Ride
           </a>
@@ -252,7 +252,7 @@ function FlightCard({
               {o.airline}{" "}
               <span className="text-stone-500 font-medium text-xs">· {o.flightNumber}</span>
             </h3>
-            <span className="text-sm font-extrabold text-terracotta whitespace-nowrap">
+            <span className="text-sm font-bold text-terracotta whitespace-nowrap">
               {formatPrice(o)}
             </span>
           </div>
@@ -281,7 +281,7 @@ function FlightCard({
         o.route.to.includes("LUA") ||
         o.route.to.includes("JMO")) && (
         <div className="px-4 pt-3 flex items-center justify-between">
-          <span className="text-[11px] font-bold text-stone-500">Destination Elevation:</span>
+          <span className="text-xs font-bold text-stone-500">Destination Elevation:</span>
           <AltitudeAdvisoryBadge
             altitudeMeters={o.route.to.includes("JMO") ? 2743 : 2860}
             locationName={o.route.to}
@@ -293,14 +293,14 @@ function FlightCard({
       {o.note && (
         <div className="mx-4 mt-3 flex gap-2 rounded-xl bg-amber-50 border border-amber-200/80 p-2.5">
           <AlertTriangle size={14} className="text-amber-600 shrink-0 mt-0.5" />
-          <p className="text-[11px] leading-snug font-medium text-amber-900">{o.note}</p>
+          <p className="text-xs leading-snug font-medium text-amber-900">{o.note}</p>
         </div>
       )}
 
       {purchased && (
         <div className="mx-4 mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200/80 px-3 py-2">
           <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
-          <p className="text-[11px] font-bold text-emerald-800">
+          <p className="text-xs font-bold text-emerald-800">
             E-ticket confirmed — check in 60 min before departure
           </p>
         </div>
@@ -308,7 +308,7 @@ function FlightCard({
 
       <div className="p-3.5 flex items-center justify-between gap-3">
         <div
-          className={`inline-flex min-w-0 items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold uppercase tracking-wider ${statusMeta.text}`}
+          className={`inline-flex min-w-0 items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-bold uppercase tracking-wider ${statusMeta.text}`}
         >
           <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dot} shrink-0`} />
           <span className="break-words">{statusMeta.label}</span>
@@ -318,7 +318,8 @@ function FlightCard({
             <a
               href={`tel:${o.officePhone}`}
               title="Call airline office"
-              className="flex items-center gap-1.5 bg-stone-100 text-stone-700 px-3 py-2 min-h-[40px] rounded-xl text-xs font-bold hover:bg-stone-200 transition-colors"
+              aria-label="Call airline office"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-stone-100 px-3 py-2 text-xs font-bold text-stone-700 hover:bg-stone-200 transition-colors"
             >
               <Phone size={13} />
             </a>
@@ -326,14 +327,14 @@ function FlightCard({
           {canBuy ? (
             <button
               onClick={() => onBuy(o)}
-              className="flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl text-xs font-bold shadow-xs transition-all bg-terracotta text-white hover:bg-terracotta/90 active:scale-95"
+              className="flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl text-xs font-bold shadow-xs transition-all bg-terracotta text-white hover:bg-terracotta/90 active:scale-95"
             >
               <Ticket size={13} /> {purchased ? "Buy Again" : "Buy Ticket"}
             </button>
           ) : (
             <button
               onClick={onFindLocal}
-              className="flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl text-xs font-bold shadow-xs transition-all bg-stone-100 text-stone-800 hover:bg-stone-200 active:scale-95"
+              className="flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl text-xs font-bold shadow-xs transition-all bg-stone-100 text-stone-800 hover:bg-stone-200 active:scale-95"
             >
               <Car size={13} /> Try Local Vehicles
             </button>
@@ -364,7 +365,7 @@ function TrekCard({ o }: { o: TrekOption }) {
               {o.route.from} → {o.route.to}
             </p>
             <span
-              className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded-full ${diffMeta.bg} ${diffMeta.text}`}
+              className={`text-xs font-bold uppercase px-2 py-0.5 rounded-full ${diffMeta.bg} ${diffMeta.text}`}
             >
               {diffMeta.label}
             </span>
@@ -388,7 +389,7 @@ function TrekCard({ o }: { o: TrekOption }) {
       </div>
       {(o.route.to.includes("Poon Hill") || o.elevationGainM >= 1000) && (
         <div className="px-4 py-2 border-t border-stone-100 bg-stone-50/30 flex items-center justify-between">
-          <span className="text-[11px] font-bold text-stone-500">Max Altitude Profile:</span>
+          <span className="text-xs font-bold text-stone-500">Max Altitude Profile:</span>
           <AltitudeAdvisoryBadge
             altitudeMeters={o.route.to.includes("Poon Hill") ? 3210 : 1940 + o.elevationGainM}
             locationName={o.route.to}
@@ -419,7 +420,10 @@ export function TransportView() {
     setTab("road");
     setLocalNotice("Showing local road alternatives below.");
     if (typeof window !== "undefined")
-      window.scrollTo({ top: window.innerHeight * 0.4, behavior: "smooth" });
+      window.scrollTo({
+        top: window.innerHeight * 0.4,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
   }, []);
 
   const mapLoadError: string | null = null;
@@ -496,7 +500,7 @@ export function TransportView() {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-28 pt-4">
+    <div className="min-h-dvh bg-background pb-28 pt-4">
       <div className="px-4 md:px-8">
         <PageHeader
           title="Transit & Route"
@@ -511,13 +515,13 @@ export function TransportView() {
         className="mx-4 md:mx-8 mb-4 flex items-center justify-between gap-3 rounded-2xl border border-terracotta/30 bg-terracotta/5 px-4 py-3 hover:bg-terracotta/10 transition-colors"
       >
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-terracotta">
+          <p className="text-xs font-bold uppercase tracking-widest text-terracotta">
             Mock journey
           </p>
           <p className="text-sm font-bold text-stone-900 break-words">
             Tribhuvan Airport → Ghandruk
           </p>
-          <p className="text-[11px] text-stone-500 break-words">
+          <p className="text-xs text-stone-500 break-words">
             See all 5 transport legs in order on the map
           </p>
         </div>
@@ -644,7 +648,7 @@ export function TransportView() {
           {routePoints && routePoints.length > 0 && (
             <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 shadow-float border border-stone-100 flex items-center justify-between z-10">
               <div>
-                <p className="text-[11px] font-bold text-stone-500 uppercase">Estimated Drive</p>
+                <p className="text-xs font-bold text-stone-500 uppercase">Estimated Drive</p>
                 <p className="text-sm font-bold text-stone-900">
                   {formatDistance(routeDistanceMeters)} • {formatDuration(routeDurationSeconds)}
                 </p>
@@ -664,7 +668,7 @@ export function TransportView() {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`px-3.5 py-2 min-h-[40px] rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
                 tab === t.id
                   ? "bg-white text-stone-900 shadow-xs"
                   : "text-stone-500 hover:text-stone-800"
@@ -672,7 +676,7 @@ export function TransportView() {
             >
               <span>{t.label}</span>
               <span
-                className={`text-[11px] px-1.5 py-0.5 rounded-full font-semibold ${
+                className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${
                   tab === t.id
                     ? "bg-terracotta/10 text-terracotta font-bold"
                     : "bg-stone-200/70 text-stone-600"
@@ -740,7 +744,8 @@ export function TransportView() {
           </p>
           <button
             onClick={() => setLocalNotice(null)}
-            className="text-amber-700 hover:text-amber-900"
+            aria-label="Dismiss notice"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-amber-700 hover:text-amber-900"
           >
             <X size={14} />
           </button>
@@ -750,9 +755,9 @@ export function TransportView() {
       <div className="mx-4 md:mx-8 mt-8 flex items-start gap-3 rounded-xl bg-blue-50 p-4 border border-blue-100">
         <Info size={18} className="text-blue-500 shrink-0 mt-0.5" />
         <p className="text-xs font-medium text-blue-800 leading-snug">
-          Tickets are issued instantly for available departures. If a route is full or weather-held,
-          switch to local vehicles — community-verified taxis and on-demand cabs cover most
-          corridors.
+          This prototype does not issue tickets — call the operator to reserve seats. If a route is
+          full or weather-held, switch to local vehicles — community-verified taxis and on-demand
+          cabs cover most corridors.
         </p>
       </div>
 
@@ -845,7 +850,7 @@ function BuyTicketModal({
           <div className="w-full md:max-w-md bg-white rounded-t-sheet md:rounded-modal shadow-tactile border border-stone-100 overflow-hidden pb-safe">
             <div className="flex items-center justify-between p-4 border-b border-stone-100">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
                   {isFlight ? "Flight ticket" : "Ride ticket"}
                 </p>
                 <p className="text-base font-bold text-stone-900 mt-0.5">{title}</p>
@@ -923,7 +928,7 @@ function BuyTicketModal({
                       >
                         <Plus size={14} aria-hidden="true" />
                       </button>
-                      <span className="text-[11px] font-medium text-stone-500 ml-1">
+                      <span className="text-xs font-medium text-stone-500 ml-1">
                         {maxSeats} max available
                       </span>
                     </div>
@@ -931,14 +936,14 @@ function BuyTicketModal({
 
                   <div className="flex items-center justify-between rounded-xl bg-stone-900 text-white p-3">
                     <div>
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-stone-300">
+                      <p className="text-xs font-bold uppercase tracking-wider text-stone-300">
                         Total
                       </p>
                       <p className="text-lg font-bold">
                         {total.toLocaleString()} {option.priceUnit}
                       </p>
                     </div>
-                    <p className="text-[11px] text-stone-300">
+                    <p className="text-xs text-stone-300">
                       {seats} × {option.price.toLocaleString()}
                     </p>
                   </div>
@@ -972,13 +977,13 @@ function BuyTicketModal({
                   Prototype flow — no ticket was issued and nothing was charged.
                 </p>
                 <div className="mt-4 rounded-xl border border-dashed border-stone-300 p-4 text-left bg-stone-50">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
                     Prototype reference
                   </p>
                   <p className="text-lg font-bold text-stone-900 tracking-widest mt-0.5">
                     {reference}
                   </p>
-                  <p className="text-[11px] text-stone-600 mt-2">
+                  <p className="text-xs text-stone-600 mt-2">
                     {seats} seat{seats > 1 ? "s" : ""} · {name}
                   </p>
                 </div>

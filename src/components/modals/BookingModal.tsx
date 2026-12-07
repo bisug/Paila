@@ -93,24 +93,24 @@ export function BookingModal({
     return (
       <ModalShell onClose={onClose} title="Booking confirmed">
         <div
-          className="w-full md:max-w-md max-h-[90vh] overflow-y-auto rounded-modal bg-white p-6 shadow-float text-center animate-slide-up"
+          className="w-full md:max-w-md max-h-[90dvh] overflow-y-auto rounded-modal bg-white p-6 shadow-float text-center animate-slide-up"
           style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
         >
           <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-pine-tint relative">
             <CheckCircle2 size={36} className="text-pine" strokeWidth={2} />
-            <span className="absolute -top-1 -right-1 bg-terracotta text-white rounded-full p-1 shadow-sm animate-bounce">
+            <span className="absolute -top-1 -right-1 bg-terracotta text-white rounded-full p-1 shadow-sm">
               <Sparkles size={10} />
             </span>
           </div>
 
-          <p className="text-[11px] font-bold uppercase tracking-widest text-pine mb-1">
+          <p className="text-xs font-bold uppercase tracking-widest text-pine mb-1">
             Prototype Booking Recorded
           </p>
           <p className="text-xl font-bold text-stone-900 mb-1">{experience.title}</p>
           <p className="text-sm text-stone-500">{experience.place}</p>
 
           <div className="mt-3 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-left">
-            <p className="text-[11px] font-semibold text-amber-900 leading-snug">
+            <p className="text-xs font-semibold text-amber-900 leading-snug">
               No payment was taken, no wallet was charged, and {experience.host} has not been
               notified. This screen shows the intended confirmation layout.
             </p>
@@ -130,7 +130,9 @@ export function BookingModal({
             </div>
             <div className="flex justify-between text-sm mb-2 pb-2 border-b border-stone-200/50">
               <span className="text-stone-500">Method</span>
-              <span className="font-bold text-stone-700 capitalize">{method} wallet</span>
+              <span className="font-bold text-stone-700 capitalize">
+                {method === "bank" ? "Direct bank link" : `${method} wallet`}
+              </span>
             </div>
             <div className="flex justify-between text-sm">
               <span className="text-stone-500">Mock amount</span>
@@ -174,7 +176,7 @@ export function BookingModal({
     return (
       <ModalShell onClose={onClose} title="Processing payment">
         <div
-          className="w-full md:max-w-md max-h-[90vh] overflow-y-auto rounded-modal bg-white px-5 py-12 shadow-float text-center flex flex-col items-center justify-center animate-slide-up"
+          className="w-full md:max-w-md max-h-[90dvh] overflow-y-auto rounded-modal bg-white px-5 py-12 shadow-float text-center flex flex-col items-center justify-center animate-slide-up"
           style={{ paddingBottom: "max(3rem, env(safe-area-inset-bottom))" }}
         >
           <Loader2 size={42} className="animate-spin text-terracotta mb-4" />
@@ -190,17 +192,22 @@ export function BookingModal({
   // ── 3. Wallet Login Screen ───────────────────────────────────────────────
   if (step === "auth_wallet") {
     const isEsewa = method === "esewa";
+    const isBank = method === "bank";
     const brandColor = isEsewa
       ? "text-green-600 border-green-200 bg-green-50"
-      : "text-purple-600 border-purple-200 bg-purple-50";
+      : isBank
+        ? "text-stone-700 border-stone-200 bg-stone-50"
+        : "text-purple-600 border-purple-200 bg-purple-50";
     const btnColor = isEsewa
       ? "bg-green-600 hover:bg-green-700"
-      : "bg-purple-600 hover:bg-purple-700";
+      : isBank
+        ? "bg-stone-800 hover:bg-stone-900"
+        : "bg-purple-600 hover:bg-purple-700";
 
     return (
       <ModalShell onClose={onClose} title="Wallet login">
         <div
-          className="w-full md:max-w-md max-h-[90vh] overflow-y-auto rounded-modal bg-white shadow-float animate-slide-up"
+          className="w-full md:max-w-md max-h-[90dvh] overflow-y-auto rounded-modal bg-white shadow-float animate-slide-up"
           style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
         >
           <div className="mx-auto pt-3 pb-1 w-10">
@@ -211,11 +218,13 @@ export function BookingModal({
             <div className="mb-5 flex items-start justify-between gap-4 pt-3">
               <div>
                 <span
-                  className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${brandColor}`}
+                  className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${brandColor}`}
                 >
-                  {isEsewa ? "eSewa Direct" : "Khalti Checkout"}
+                  {isEsewa ? "eSewa Direct" : isBank ? "Direct Bank Link" : "Khalti Checkout"}
                 </span>
-                <p className="text-lg font-bold text-stone-900 mt-1.5">Direct Transfer Login</p>
+                <p className="text-lg font-bold text-stone-900 mt-1.5">
+                  {isBank ? "Bank transfer" : "Direct Transfer Login"}
+                </p>
                 <p className="text-xs text-stone-500 mt-0.5">Amount: Rs. {experience.price}</p>
               </div>
               <button
@@ -255,15 +264,16 @@ export function BookingModal({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                   maxLength={10}
-                  className="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm font-semibold outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/30"
+                  className="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-base font-semibold outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/30"
                 />
               </div>
 
-              <div className="flex gap-2.5 p-3 rounded-xl bg-blue-50 border border-blue-100 text-[11px] text-blue-800 font-medium leading-normal">
+              <div className="flex gap-2.5 p-3 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-800 font-medium leading-normal">
                 <ShieldCheck size={16} className="shrink-0 mt-0.5" />
                 <span>
-                  Prototype checkout: no wallet is charged and no payment request is sent. Your
-                  number is only used to label this mockup.
+                  {isBank
+                    ? "Prototype checkout: no payment request is sent and no transfer is made. Your number is only used to label this mockup."
+                    : "Prototype checkout: no wallet is charged and no payment request is sent. Your number is only used to label this mockup."}
                 </span>
               </div>
 
@@ -285,7 +295,7 @@ export function BookingModal({
     return (
       <ModalShell onClose={onClose} title="Choose payment method">
         <div
-          className="w-full md:max-w-md max-h-[90vh] overflow-y-auto rounded-modal bg-white shadow-float animate-slide-up"
+          className="w-full md:max-w-md max-h-[90dvh] overflow-y-auto rounded-modal bg-white shadow-float animate-slide-up"
           style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
         >
           <div className="mx-auto pt-3 pb-1 w-10">
@@ -295,7 +305,7 @@ export function BookingModal({
             {/* Header */}
             <div className="mb-5 flex items-start justify-between gap-4 pt-3">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-terracotta mb-1">
+                <p className="text-xs font-bold uppercase tracking-widest text-terracotta mb-1">
                   Step 2 of 3
                 </p>
                 <p className="text-lg font-bold text-stone-900">Choose Payment Method</p>
@@ -319,7 +329,7 @@ export function BookingModal({
                   name: "eSewa Direct Wallet",
                   desc: "Instantly wire funds directly",
                   tag: "RECOMMENDED",
-                  color: "border-green-300 bg-green-50/30 text-green-700 text-[11px] font-bold",
+                  color: "border-green-300 bg-green-50/30 text-green-700 text-xs font-bold",
                 },
                 {
                   id: "khalti",
@@ -352,7 +362,7 @@ export function BookingModal({
                     <div className="flex items-center gap-2">
                       <p className="font-bold text-sm text-stone-900">{m.name}</p>
                       {m.tag && (
-                        <span className="bg-green-100 text-green-800 text-[8px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                        <span className="bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                           {m.tag}
                         </span>
                       )}
@@ -373,7 +383,7 @@ export function BookingModal({
   return (
     <ModalShell onClose={onClose} title={experience.title}>
       <div
-        className="w-full md:max-w-md max-h-[90vh] overflow-y-auto rounded-modal bg-white shadow-float"
+        className="w-full md:max-w-md max-h-[90dvh] overflow-y-auto rounded-modal bg-white shadow-float"
         style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
       >
         {/* Sheet handle */}
@@ -385,7 +395,7 @@ export function BookingModal({
           {/* Header */}
           <div className="mb-5 flex items-start justify-between gap-4 pt-3">
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-terracotta mb-1">
+              <p className="text-xs font-bold uppercase tracking-widest text-terracotta mb-1">
                 Step 1 of 3: Direct Booking
               </p>
               <h2 className="text-lg font-bold text-stone-900 leading-tight">{experience.title}</h2>

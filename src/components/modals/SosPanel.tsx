@@ -240,12 +240,12 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
           className="fixed inset-0 z-50 flex flex-col justify-end p-4 md:items-center md:justify-center"
         >
           <div
-            className="no-scrollbar max-h-[90vh] w-full overflow-y-auto rounded-[34px] border border-white/50 bg-white/[0.94] p-5 shadow-tactile backdrop-blur-2xl md:max-w-md"
+            className="no-scrollbar max-h-[90dvh] w-full overflow-y-auto rounded-3xl border border-stone-200 bg-white p-5 shadow-tactile md:max-w-md"
             style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-red-600">
+                <p className="text-xs font-bold uppercase tracking-wider text-red-600">
                   {amsOpen
                     ? "AMS Medical Check"
                     : isOffline
@@ -253,7 +253,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                       : "Emergency SOS"}
                 </p>
                 <Dialog.Title asChild>
-                  <h2 className="mt-1 text-2xl font-black text-stone-950">
+                  <h2 className="mt-1 text-2xl font-bold text-stone-950">
                     {amsOpen ? "Lake Louise Score" : "Safety checkpoint panel"}
                   </h2>
                 </Dialog.Title>
@@ -287,7 +287,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
             ) : (
               <div className="animate-in fade-in space-y-4 duration-200">
                 <div
-                  className={`rounded-[28px] p-4 text-white shadow-xl ${
+                  className={`rounded-2xl p-4 text-white shadow-xl ${
                     checkInStatus.overdue
                       ? "animate-soft-pulse bg-stone-900"
                       : isOffline
@@ -297,10 +297,10 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm font-black uppercase tracking-[0.12em] text-white/80">
+                      <p className="text-sm font-bold uppercase tracking-wider text-white/80">
                         Offline Check-In Status
                       </p>
-                      <p className="mt-2 text-2xl font-black tabular-nums">{checkInStatus.label}</p>
+                      <p className="mt-2 text-2xl font-bold tabular-nums">{checkInStatus.label}</p>
                     </div>
                     <Clock3 className="mt-1 shrink-0 text-white/80" size={22} />
                   </div>
@@ -321,7 +321,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                   <button
                     type="button"
                     onClick={handleCheckIn}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-pine px-3 text-sm font-black text-white shadow-sm transition-transform active:scale-[0.98]"
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-pine px-3 text-sm font-bold text-white shadow-sm transition-transform active:scale-[0.98]"
                   >
                     <CheckCircle2 size={17} />
                     Check in now
@@ -329,7 +329,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                   <button
                     type="button"
                     onClick={handleResetPlan}
-                    className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-stone-200 bg-white px-3 text-sm font-black text-stone-700 shadow-sm transition-transform active:scale-[0.98]"
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-stone-200 bg-white px-3 text-sm font-bold text-stone-700 shadow-sm transition-transform active:scale-[0.98]"
                   >
                     <RotateCcw size={16} />
                     Reset
@@ -339,17 +339,17 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                 <div className="rounded-2xl border border-red-100 bg-red-50/70 p-4 shadow-sm">
                   <div className="mb-3 flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs font-black uppercase tracking-[0.14em] text-red-700">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-red-700">
                         Emergency dispatch
                       </p>
-                      <h3 className="mt-1 text-base font-black text-stone-950">
+                      <h3 className="mt-1 text-base font-bold text-stone-950">
                         {selectedContact.label}
                       </h3>
                       <p className="mt-0.5 text-xs font-semibold text-stone-600">
                         {selectedContact.description}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-black text-red-700">
+                    <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-red-700">
                       {selectedContact.number}
                     </span>
                   </div>
@@ -366,12 +366,8 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                             : "border-red-100 bg-white/60 text-stone-600"
                         }`}
                       >
-                        <span className="block truncate text-[11px] font-black">
-                          {contact.label}
-                        </span>
-                        <span className="block text-[11px] font-bold opacity-70">
-                          {contact.number}
-                        </span>
+                        <span className="block truncate text-xs font-bold">{contact.label}</span>
+                        <span className="block text-xs font-bold opacity-70">{contact.number}</span>
                       </button>
                     ))}
                   </div>
@@ -381,7 +377,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                       type="button"
                       onClick={handlePrepareSos}
                       disabled={isLocating}
-                      className="col-span-2 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-red-600 px-3 text-sm font-black text-white shadow-sm transition-transform active:scale-[0.98] disabled:cursor-wait disabled:bg-red-300"
+                      className="col-span-2 flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-red-600 px-3 text-sm font-bold text-white shadow-sm transition-transform active:scale-[0.98] disabled:cursor-wait disabled:bg-red-300"
                     >
                       <RadioTower size={17} className={isLocating ? "animate-pulse" : ""} />
                       {isLocating
@@ -392,7 +388,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                     </button>
                     <a
                       href={callHref}
-                      className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-3 text-sm font-black text-red-700 shadow-sm transition-transform active:scale-[0.98]"
+                      className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-3 text-sm font-bold text-red-700 shadow-sm transition-transform active:scale-[0.98]"
                     >
                       <PhoneCall size={16} />
                       Call
@@ -401,7 +397,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                       type="button"
                       onClick={handleCaptureLocation}
                       disabled={isLocating}
-                      className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-3 text-sm font-black text-red-700 shadow-sm transition-transform active:scale-[0.98] disabled:cursor-wait disabled:text-red-300"
+                      className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-3 text-sm font-bold text-red-700 shadow-sm transition-transform active:scale-[0.98] disabled:cursor-wait disabled:text-red-300"
                     >
                       <MapPin size={16} />
                       Locate
@@ -413,7 +409,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                   <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs font-black uppercase tracking-[0.14em] text-stone-500">
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">
                           Prepared SOS
                         </p>
                         <p className="mt-1 text-sm font-bold text-stone-900">
@@ -422,20 +418,21 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                             : "Ready to send"}
                         </p>
                       </div>
-                      <span className="rounded-full bg-stone-100 px-2 py-1 text-[11px] font-black uppercase text-stone-500">
+                      <span className="rounded-full bg-stone-100 px-2 py-1 text-xs font-bold uppercase text-stone-500">
                         {latestIncident.mode}
                       </span>
                     </div>
                     <textarea
                       readOnly
+                      aria-label="Your SOS message"
                       value={latestIncident.message}
-                      className="min-h-28 w-full resize-none rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs font-semibold leading-relaxed text-stone-700 outline-none"
+                      className="min-h-28 w-full resize-none rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs font-semibold leading-relaxed text-stone-700 outline-none focus-visible:ring-2 focus-visible:ring-terracotta/60"
                     />
                     <div className="mt-3 grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={handleCopyMessage}
-                        className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white text-xs font-black text-stone-700 transition-transform active:scale-[0.98]"
+                        className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white text-xs font-bold text-stone-700 transition-transform active:scale-[0.98]"
                       >
                         <Copy size={14} />
                         Copy
@@ -443,7 +440,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                       {smsHref && (
                         <a
                           href={smsHref}
-                          className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-stone-900 text-xs font-black text-white transition-transform active:scale-[0.98]"
+                          className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-stone-900 text-xs font-bold text-white transition-transform active:scale-[0.98]"
                         >
                           <MessageSquare size={14} />
                           Open SMS
@@ -456,7 +453,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                 <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <div>
-                      <p className="text-xs font-black uppercase tracking-[0.14em] text-stone-500">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-stone-500">
                         Local SOS queue
                       </p>
                       <p className="mt-1 text-xs font-semibold text-stone-500">
@@ -466,7 +463,7 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                       </p>
                     </div>
                     <span
-                      className={`rounded-full px-2 py-1 text-[11px] font-black uppercase ${
+                      className={`rounded-full px-2 py-1 text-xs font-bold uppercase ${
                         isOffline ? "bg-amber-100 text-amber-700" : "bg-pine-tint text-pine"
                       }`}
                     >
@@ -484,11 +481,11 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                             <p className="truncate text-xs font-bold text-stone-800">
                               {incident.contactLabel}
                             </p>
-                            <p className="text-[11px] font-semibold text-stone-500">
+                            <p className="text-xs font-semibold text-stone-500">
                               {formatPanelDate(incident.createdAt)}
                             </p>
                           </div>
-                          <span className="shrink-0 rounded-full bg-white px-2 py-1 text-[11px] font-black text-stone-500">
+                          <span className="shrink-0 rounded-full bg-white px-2 py-1 text-xs font-bold text-stone-500">
                             {incident.status === "queued-offline" ? "Queued" : "Ready"}
                           </span>
                         </div>
@@ -528,13 +525,13 @@ export function SosPanel({ isOffline, onClose, initialAmsOpen = false }: SosPane
                     <a
                       key={link.id}
                       href={`tel:${sanitizePhoneNumber(link.number)}`}
-                      className="flex min-h-14 items-center justify-between rounded-2xl border border-stone-100 bg-white px-4 text-sm font-black text-stone-900 shadow-md transition-transform active:scale-[0.98]"
+                      className="flex min-h-14 items-center justify-between rounded-2xl border border-stone-100 bg-white px-4 text-sm font-bold text-stone-900 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <span className="flex min-w-0 items-center gap-3">
                         <PhoneCall className="shrink-0 text-red-600" size={18} />
                         <span className="min-w-0">
                           <span className="block truncate">{link.label}</span>
-                          <span className="block text-[11px] font-semibold text-stone-500">
+                          <span className="block text-xs font-semibold text-stone-500">
                             {link.number}
                           </span>
                         </span>
@@ -639,19 +636,19 @@ function AmsPanel({
       </p>
 
       <div
-        className={`flex items-start gap-3 rounded-[22px] p-4 text-white shadow-md transition-colors ${
+        className={`flex items-start gap-3 rounded-2xl p-4 text-white shadow-md transition-colors ${
           isSevere ? "bg-red-600" : hasAms ? "bg-amber-500" : "bg-green-600"
         }`}
       >
         {isSevere ? (
-          <ShieldAlert size={24} className="mt-0.5 shrink-0 animate-bounce" />
+          <ShieldAlert size={24} className="mt-0.5 shrink-0" />
         ) : hasAms ? (
           <AlertTriangle size={24} className="mt-0.5 shrink-0" />
         ) : (
           <CheckCircle2 size={24} className="mt-0.5 shrink-0" />
         )}
         <div>
-          <p className="text-xs font-black uppercase tracking-wider opacity-85">
+          <p className="text-xs font-bold uppercase tracking-wider opacity-85">
             Lake Louise Score: {amsScore}
           </p>
           <h3 className="mt-0.5 text-base font-bold">
@@ -678,7 +675,7 @@ function AmsPanel({
             className="rounded-2xl border border-stone-200/60 bg-white p-4 shadow-sm"
           >
             <h3 className="mb-1 text-sm font-bold text-stone-900">{q.title}</h3>
-            <p className="mb-3 text-[11px] font-semibold text-stone-500">{q.desc[q.value]}</p>
+            <p className="mb-3 text-xs font-semibold text-stone-500">{q.desc[q.value]}</p>
             <div className="grid grid-cols-4 gap-2">
               {[0, 1, 2, 3].map((val) => (
                 <button
@@ -687,7 +684,7 @@ function AmsPanel({
                   onClick={() => q.setter(val)}
                   aria-pressed={q.value === val}
                   aria-label={`${q.title}: ${q.desc[val]}`}
-                  className={`rounded-xl border py-2 text-xs font-bold transition-colors ${
+                  className={`min-h-11 rounded-xl border py-2 text-xs font-bold transition-colors ${
                     q.value === val
                       ? "border-stone-900 bg-stone-900 text-white shadow-sm"
                       : "border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100"

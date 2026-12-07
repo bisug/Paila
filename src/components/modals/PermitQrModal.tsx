@@ -61,11 +61,11 @@ export function PermitQrModal({ permit, open, onClose }: PermitQrModalProps) {
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm animate-fade-in" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md rounded-2xl bg-card border border-border p-6 shadow-tactile animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto"
+          className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md rounded-2xl bg-card border border-border p-6 shadow-tactile animate-in fade-in zoom-in-95 max-h-[90dvh] overflow-y-auto"
         >
           <div className="flex items-start justify-between mb-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pine/10 text-pine border border-pine/30 text-[11px] font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pine/10 text-pine border border-pine/30 text-xs font-bold uppercase tracking-wider">
                 <ShieldCheck size={13} />
                 Cryptographically Signed Pass
               </span>
@@ -95,7 +95,7 @@ export function PermitQrModal({ permit, open, onClose }: PermitQrModalProps) {
             <p className="mt-3 font-mono font-bold text-sm tracking-widest text-stone-900">
               {permit.permitNumber}
             </p>
-            <p className="text-[11px] font-medium text-stone-500 mt-0.5">
+            <p className="text-xs font-medium text-stone-500 mt-0.5">
               Scan at checkpoint · 100% Offline Verifiable
             </p>
           </div>
@@ -138,14 +138,14 @@ export function PermitQrModal({ permit, open, onClose }: PermitQrModalProps) {
           {/* ── Passage Logs History ───────────────────────────── */}
           {logs.length > 0 && (
             <div className="mt-4 pt-3 border-t border-border">
-              <h4 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-2 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2 flex items-center gap-1.5">
                 <History size={13} className="text-pine" /> Checkpoint Passage History
               </h4>
               <div className="space-y-1.5">
                 {logs.map((log) => (
                   <div
                     key={log.id}
-                    className="flex items-center justify-between p-2 rounded-lg bg-pine-tint/40 border border-pine/20 text-[11px]"
+                    className="flex items-center justify-between p-2 rounded-lg bg-pine-tint/40 border border-pine/20 text-xs"
                   >
                     <div>
                       <p className="font-bold text-pine">{log.checkpointName}</p>
@@ -153,7 +153,7 @@ export function PermitQrModal({ permit, open, onClose }: PermitQrModalProps) {
                         Elevation {log.altitudeMeters}m · Verified by {log.verifierRole}
                       </p>
                     </div>
-                    <span className="font-mono text-[10px] text-muted-foreground">
+                    <span className="font-mono text-xs text-muted-foreground">
                       {new Date(log.timestamp).toLocaleDateString()}
                     </span>
                   </div>
@@ -167,7 +167,7 @@ export function PermitQrModal({ permit, open, onClose }: PermitQrModalProps) {
             <button
               type="button"
               onClick={handleCopy}
-              className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 dark:bg-stone-800 dark:hover:bg-stone-700 dark:text-stone-200 py-2.5 px-4 text-xs font-bold transition-all"
+              className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 py-2.5 px-4 text-xs font-bold transition-all"
             >
               {copied ? <Check size={14} className="text-pine" /> : <Copy size={14} />}
               <span>{copied ? "Token Copied!" : "Copy Offline Token"}</span>

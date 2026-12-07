@@ -2,7 +2,7 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightLeft, Copy, Mic, Sparkles, Volume2, X } from "lucide-react";
+import { ArrowRightLeft, Copy, Loader2, Mic, Volume2, X } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import {
@@ -63,6 +63,8 @@ export function TranslatorView() {
   const [targetLang, setTargetLang] = useState<TranslatorLangKey>(DEFAULT_TARGET_LANG);
   const [sourceText, setSourceText] = useState("");
   const [targetText, setTargetText] = useState("");
+  const [translateFailed, setTranslateFailed] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [isTranslating, setIsTranslating] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [interimText, setInterimText] = useState("");
@@ -131,6 +133,7 @@ export function TranslatorView() {
 
       const localTranslation = getLocalTranslation(targetLang, text);
       if (localTranslation) {
+        setTranslateFailed(false);
         setTargetText(localTranslation);
         setIsTranslating(false);
         return;
@@ -151,13 +154,14 @@ export function TranslatorView() {
         if (!response.ok) throw new Error("Translation API failed");
 
         const data: { translatedText?: string } = await response.json();
-        setTargetText(
-          data.translatedText || `[${TRANSLATOR_LANGUAGES[targetLang].label}]: ${text}`,
-        );
+        if (!data.translatedText) throw new Error("Empty translation response");
+        setTranslateFailed(false);
+        setTargetText(data.translatedText);
       } catch (error) {
         if (controller.signal.aborted) return;
         console.warn("Translation error", error);
-        setTargetText(`[${TRANSLATOR_LANGUAGES[targetLang].label}]: ${text}`);
+        setTranslateFailed(true);
+        setTargetText("");
       } finally {
         if (!controller.signal.aborted) setIsTranslating(false);
       }
@@ -167,7 +171,7 @@ export function TranslatorView() {
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [sourceLang, sourceText, targetLang]);
+  }, [sourceLang, sourceText, targetLang, retryCount]);
 
   useEffect(() => {
     if (!autoSpeak || !targetText || isTranslating) return;
@@ -404,16 +408,13 @@ export function TranslatorView() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50 pb-44 md:pb-24">
+    <div className="flex min-h-dvh flex-col bg-stone-50 pb-44 md:pb-24">
       <section className="border-b border-stone-200 bg-white px-4 py-5 md:px-8 md:py-7">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-terracotta">
-            Travel translator
-          </p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-stone-950 md:text-4xl">
+          <h1 className="text-h1 font-bold tracking-tight text-stone-950">
             Translate, listen, and learn useful words on the road
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600 md:text-base">
+          <p className="mt-2 max-w-2xl text-base leading-relaxed text-stone-600">
             Use quick phrases, voice input, and word lookup for common travel conversations.
           </p>
         </div>
@@ -444,11 +445,11 @@ export function TranslatorView() {
         </div>
       </section>
 
-      <main className="grid flex-1 gap-5 px-4 py-5 md:grid-cols-2 md:px-8 md:py-6 pb-28 md:pb-24">
+      <div className="grid flex-1 gap-5 px-4 py-5 md:grid-cols-2 md:px-8 md:py-6 pb-28 md:pb-24">
         <section className="flex min-h-[300px] min-w-0 flex-col rounded-card border border-stone-200 bg-white p-4 md:p-5 shadow-card transition-shadow hover:shadow-card-md">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-terracotta">
+              <p className="text-xs font-bold uppercase tracking-wider text-terracotta">
                 Translate from {TRANSLATOR_LANGUAGES[sourceLang].label}
               </p>
               <p className="mt-0.5 text-xs text-stone-600">Type or select a quick travel phrase.</p>
@@ -457,7 +458,7 @@ export function TranslatorView() {
               <button
                 type="button"
                 onClick={() => handleSourceTextChange("")}
-                className="grid h-9 w-9 place-items-center rounded-lg text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-700"
+                className="grid h-11 w-11 place-items-center rounded-lg text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-700"
                 aria-label="Clear source text"
               >
                 <X size={16} />
@@ -486,7 +487,7 @@ export function TranslatorView() {
                   key={category.label}
                   type="button"
                   onClick={() => setActiveCategoryIndex(idx)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`min-h-11 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
                     activeCategoryIndex === idx
                       ? "bg-terracotta text-white shadow-xs"
                       : "bg-stone-100 text-stone-600 hover:bg-stone-200/80"
@@ -502,7 +503,7 @@ export function TranslatorView() {
                   key={phrase}
                   type="button"
                   onClick={() => handleSourceTextChange(phrase)}
-                  className="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 shadow-xs transition-all hover:border-terracotta/40 hover:bg-terracotta/5 hover:text-terracotta active:scale-95"
+                  className="min-h-11 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 shadow-xs transition-all hover:border-terracotta/40 hover:bg-terracotta/5 hover:text-terracotta active:scale-95"
                 >
                   {phrase}
                 </button>
@@ -514,7 +515,7 @@ export function TranslatorView() {
         <section className="flex min-h-[300px] min-w-0 flex-col rounded-card border border-stone-200 bg-white p-4 md:p-5 shadow-card transition-shadow hover:shadow-card-md">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-pine">
+              <p className="text-xs font-bold uppercase tracking-wider text-pine">
                 Translation in {TRANSLATOR_LANGUAGES[targetLang].label}
               </p>
               <p className="mt-0.5 text-xs text-stone-600">
@@ -531,7 +532,7 @@ export function TranslatorView() {
                     .catch(() => toast.error("Could not copy"));
                 }}
                 disabled={!targetText}
-                className="grid h-9 w-9 place-items-center rounded-xl bg-stone-100 text-stone-700 transition-colors hover:bg-stone-200 disabled:cursor-not-allowed disabled:text-stone-300"
+                className="grid h-11 w-11 place-items-center rounded-xl bg-stone-100 text-stone-700 transition-colors hover:bg-stone-200 disabled:cursor-not-allowed disabled:text-stone-300"
                 aria-label="Copy translation"
                 title="Copy"
               >
@@ -541,7 +542,7 @@ export function TranslatorView() {
                 type="button"
                 onClick={() => speakText(targetText, targetLang)}
                 disabled={!targetText}
-                className="grid h-9 w-9 place-items-center rounded-xl bg-stone-100 text-stone-700 transition-colors hover:bg-stone-200 disabled:cursor-not-allowed disabled:text-stone-300"
+                className="grid h-11 w-11 place-items-center rounded-xl bg-stone-100 text-stone-700 transition-colors hover:bg-stone-200 disabled:cursor-not-allowed disabled:text-stone-300"
                 aria-label="Play translation"
                 title="Pronounce"
               >
@@ -561,7 +562,7 @@ export function TranslatorView() {
                     key={`${word}-${index}`}
                     type="button"
                     onClick={() => handleWordClick(word, targetLang)}
-                    className="rounded-lg px-1.5 py-0.5 text-left border border-transparent hover:border-pine/30 hover:bg-pine/10 hover:text-pine transition-all cursor-pointer"
+                    className="rounded-lg px-1.5 py-2 text-left border border-transparent hover:border-pine/30 hover:bg-pine/10 hover:text-pine transition-all cursor-pointer"
                     title="Tap for definition"
                   >
                     {word}
@@ -579,13 +580,28 @@ export function TranslatorView() {
                 aria-live="polite"
                 className="mt-4 flex items-center gap-2 text-xs font-semibold text-terracotta"
               >
-                <Sparkles size={15} className="animate-pulse" />
+                <Loader2 size={15} className="animate-spin" />
                 Translating...
+              </div>
+            )}
+            {translateFailed && !isTranslating && (
+              <div
+                role="alert"
+                className="mt-4 flex flex-wrap items-center gap-3 text-sm font-semibold text-terracotta"
+              >
+                <span>Translation failed. Check your connection and try again.</span>
+                <button
+                  type="button"
+                  onClick={() => setRetryCount((c) => c + 1)}
+                  className="min-h-11 rounded-lg border border-terracotta/40 px-3 font-semibold text-terracotta transition-colors hover:bg-terracotta/10"
+                >
+                  Retry
+                </button>
               </div>
             )}
           </div>
         </section>
-      </main>
+      </div>
 
       <VoiceBar
         autoSpeak={autoSpeak}
@@ -625,7 +641,7 @@ function LanguageSelect({
 
   return (
     <label className="min-w-0">
-      <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-stone-500">
+      <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-500">
         {label}
       </span>
       <select
@@ -662,7 +678,7 @@ function VoiceBar({
         type="button"
         onClick={onToggleAutoSpeak}
         aria-pressed={autoSpeak}
-        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors ${
+        className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-bold transition-colors ${
           autoSpeak
             ? "border-pine/30 bg-pine/10 text-pine"
             : "border-stone-200 bg-stone-50 text-stone-500 hover:bg-stone-100"
@@ -685,7 +701,7 @@ function VoiceBar({
         }
         className={`relative grid h-12 w-12 shrink-0 place-items-center rounded-full shadow-md transition-all active:scale-95 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:shadow-none ${
           isListening
-            ? "bg-red-500 ring-4 ring-red-500/30 animate-pulse animate-mic-ring text-white"
+            ? "bg-red-500 ring-4 ring-red-500/30 animate-mic-ring text-white"
             : "bg-terracotta text-white hover:bg-terracotta/90"
         }`}
       >
@@ -733,7 +749,7 @@ function WordMeaningModal({
           <Dialog.Title className="sr-only">Word meaning</Dialog.Title>
           <div className="mb-4 flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="mb-1 text-[11px] font-bold uppercase tracking-widest text-terracotta">
+              <p className="mb-1 text-xs font-bold uppercase tracking-widest text-terracotta">
                 Word meaning
               </p>
               <h3 className="break-words text-2xl font-bold text-stone-900">{word}</h3>
@@ -755,7 +771,7 @@ function WordMeaningModal({
                 className="flex items-center gap-2 text-sm font-semibold text-stone-500"
                 role="status"
               >
-                <Sparkles size={16} className="animate-pulse" />
+                <Loader2 size={16} className="animate-spin" />
                 Fetching meaning...
               </div>
             ) : (
