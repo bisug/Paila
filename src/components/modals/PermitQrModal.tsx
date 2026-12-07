@@ -20,7 +20,7 @@ import {
   type CheckpointPassageLog,
 } from "@/lib/permits";
 import { QrCodeSvg } from "@/components/ui/QrCodeSvg";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 type PermitQrModalProps = {
   permit: TrekkingPermit;

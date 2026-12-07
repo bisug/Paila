@@ -21,7 +21,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { PlaceDetailPanel, type FocusedPlace } from "@/components/views/map/PlaceDetailPanel";
 import { LocationPermissionBanner } from "@/components/views/map/LocationPermissionBanner";
 import { MapSearchOverlay, type PlaceResult } from "@/components/views/map/MapSearchOverlay";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { supabase } from "@/integrations/supabase/client";
 import { journeyStages, journeyTitle, journeySubtitle, type JourneyStage } from "@/lib/journey";
 import { useVisitTracker } from "@/hooks/use-visit-tracker";

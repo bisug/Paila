@@ -29,7 +29,7 @@ import {
   SheetDescription,
 } from "@/components/ui/sheet";
 import type { LucideIcon } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 import Image from "next/image";
 import weatherBackdrop from "@/assets/hotels/phewa-shore.jpg";

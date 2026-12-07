@@ -21,7 +21,7 @@ import { addCheckpoint, removeCheckpoint } from "@/lib/checkpoints";
 import { CULTURE_TIPS } from "@/lib/data/culture-tips";
 import { calculateDistance } from "@/lib/location";
 import { LOCAL_EVENTS } from "@/lib/data/events";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 export type FocusedPlace = {
   id: string;

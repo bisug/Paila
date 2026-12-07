@@ -29,7 +29,7 @@ import {
   AlertCircle,
   PhoneCall,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import Image from "next/image";
 import type { LedgerTab } from "@/lib/data/experiences";
 import { pine } from "@/lib/data/colors";

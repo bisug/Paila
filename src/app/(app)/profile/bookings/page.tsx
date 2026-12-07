@@ -24,7 +24,7 @@ import {
 } from "@/lib/actions/bookings";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRoles } from "@/hooks/use-user-roles";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 type Booking = Awaited<ReturnType<typeof listMyBookings>>[number];
 type HostBooking = Awaited<ReturnType<typeof listHostBookings>>[number];

@@ -17,7 +17,7 @@ import {
   CalendarClock,
   Check,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { supabase } from "@/integrations/supabase/client";
 import { guides as mockGuides } from "@/lib/data/guides";
 import { useGuideBookmarks } from "@/hooks/use-guide-bookmarks";

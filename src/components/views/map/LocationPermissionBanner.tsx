@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { MapPinOff, X, RefreshCw, ChevronDown, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 interface Props {
   onRetry: () => void;

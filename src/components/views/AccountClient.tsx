@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { supabase } from "@/integrations/supabase/client";
 import { BadgeCheck, Mail, Mountain, Trophy, ArrowLeft, Edit2, Check, X } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
