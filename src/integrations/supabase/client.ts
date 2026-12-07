@@ -466,6 +466,7 @@ class Query implements PromiseLike<{ data: any; error: any; count?: number }> {
     return { data: out, error: null };
   }
 
+  // eslint-disable-next-line unicorn/no-thenable -- mirrors Supabase PostgREST builder (awaitable query)
   then<TResult1 = { data: any; error: any; count?: number }, TResult2 = never>(
     onfulfilled?:
       | ((value: { data: any; error: any; count?: number }) => TResult1 | PromiseLike<TResult1>)

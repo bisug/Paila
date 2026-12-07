@@ -1,15 +1,15 @@
 export const TRANSLATOR_LANGUAGES = {
-  en: { label: "English", code: "en-US", flag: "🇬🇧", tlCode: "en" },
-  hi: { label: "Hindi", code: "hi-IN", flag: "🇮🇳", tlCode: "hi" },
-  zh: { label: "Mandarin", code: "zh-CN", flag: "🇨🇳", tlCode: "zh" },
-  es: { label: "Spanish", code: "es-ES", flag: "🇪🇸", tlCode: "es" },
-  fr: { label: "French", code: "fr-FR", flag: "🇫🇷", tlCode: "fr" },
-  ja: { label: "Japanese", code: "ja-JP", flag: "🇯🇵", tlCode: "ja" },
-  ne: { label: "Nepali", code: "ne-NP", flag: "🇳🇵", tlCode: "ne" },
-  mai: { label: "Maithili", code: "mai-NP", flag: "🇳🇵", tlCode: "mai" },
-  bho: { label: "Bhojpuri", code: "bho-NP", flag: "🇳🇵", tlCode: "bho" },
-  new: { label: "Newari", code: "new-NP", flag: "🇳🇵", tlCode: "new" },
-  thl: { label: "Tharu", code: "thl-NP", flag: "🇳🇵", tlCode: "thl" },
+  en: { label: "English", code: "en-US", tlCode: "en" },
+  hi: { label: "Hindi", code: "hi-IN", tlCode: "hi" },
+  zh: { label: "Mandarin", code: "zh-CN", tlCode: "zh" },
+  es: { label: "Spanish", code: "es-ES", tlCode: "es" },
+  fr: { label: "French", code: "fr-FR", tlCode: "fr" },
+  ja: { label: "Japanese", code: "ja-JP", tlCode: "ja" },
+  ne: { label: "Nepali", code: "ne-NP", tlCode: "ne" },
+  mai: { label: "Maithili", code: "mai-NP", tlCode: "mai" },
+  bho: { label: "Bhojpuri", code: "bho-NP", tlCode: "bho" },
+  new: { label: "Newari", code: "new-NP", tlCode: "new" },
+  thl: { label: "Tharu", code: "thl-NP", tlCode: "thl" },
 } as const;
 
 export type TranslatorLangKey = keyof typeof TRANSLATOR_LANGUAGES;
