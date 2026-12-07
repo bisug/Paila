@@ -5,7 +5,7 @@
   "sideEffects": false,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "bun scripts/copy-maplibre-worker.mjs && next build",
     "start": "next start",
     "lint": "oxlint --ignore-pattern \"public/**\" && bun scripts/check-design-tokens.mjs",
     "typecheck": "bun check",
