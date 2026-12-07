@@ -1,7 +1,7 @@
 "use server";
 
-import { createChatCompletion, hasAiProvider } from "@/lib/server/ai";
-import { getElevationMeters } from "@/lib/server/osm";
+import { createTtlCache } from "@/lib/server/cache";
+import { getClimateSummary, getElevationMeters, getWikipediaIntro } from "@/lib/server/osm";
 import { assertLatLng, enforceMapRateLimit, sanitizePlaceName } from "@/lib/server/maps-guardrails";
 
 type PlaceContext = {
@@ -14,6 +14,32 @@ type PlaceContext = {
   funFact: string;
 };
 
+// Free-source place context (no AI): Wikipedia intro + Open-Meteo elevation
+// and climate normals, fetched in parallel and cached 24h server-side —
+// the same facts would cost an AI call per user/place before.
+const contextCache = createTtlCache<PlaceContext>({
+  maxEntries: 500,
+  ttlMs: 24 * 60 * 60 * 1000,
+});
+
+function splitSentences(text: string): string[] {
+  return text
+    .replace(/\s+/g, " ")
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+// Strip parentheticals like "(Nepali: घान्द्रुक pronounced [ɡʱandɾuk])"
+// that Wikipedia intros lead with.
+function stripParentheticals(sentence: string): string {
+  return sentence.replace(/\s*\([^)]*\)/g, "").replace(/\s{2,}/g, " ").trim();
+}
+
+const CULTURE_RE =
+  /cultur|tradition|people|ethnic|festival|heritage|historic|community|settlement|village life/i;
+const FUNFACT_RE = /known for|famous|renowned|best known|popular/i;
+
 export async function getPlaceContext({
   data,
 }: {
@@ -24,86 +50,45 @@ export async function getPlaceContext({
   const coords = assertLatLng(data);
   const name = sanitizePlaceName(data.name);
 
-  // 1) Elevation (best-effort, via free Open-Meteo elevation API)
-  let elevationMeters: number | null = null;
-  try {
-    elevationMeters = await getElevationMeters(coords.lat, coords.lng);
-  } catch {
-    /* ignore elevation failures */
-  }
+  const cacheKey = `${coords.lat.toFixed(2)},${coords.lng.toFixed(2)}|${name.toLowerCase()}`;
+  const cached = contextCache.get(cacheKey);
+  if (cached) return { context: cached, error: null };
 
-  if (!hasAiProvider()) {
-    return {
-      context: {
-        elevationMeters,
-        topography: "AI place context is not configured.",
-        climate: "Add OPENAI_API_KEY to enable generated climate notes.",
-        culture: "Add OPENAI_API_KEY to enable generated cultural context.",
-        languages: [],
-        food: [],
-        funFact: "",
-      },
-      error: null,
-    };
-  }
+  const [elevationMeters, wiki, climate] = await Promise.all([
+    getElevationMeters(coords.lat, coords.lng),
+    getWikipediaIntro(name).catch(() => null),
+    getClimateSummary(coords.lat, coords.lng).catch(() => null),
+  ]);
 
-  // 2) AI-generated location context (structured JSON)
-  const prompt = `You are a knowledgeable Nepal travel guide. For the location below, return a JSON object describing it for a curious traveler. Be concise, factual, and specific to the region (not generic).
+  const sentences = wiki ? splitSentences(wiki) : [];
+  const lead = sentences.slice(0, 2).map(stripParentheticals).join(" ");
+  const topography =
+    lead ||
+    (elevationMeters !== null
+      ? `${name} sits at ${elevationMeters} m.`
+      : "No detailed description available for this place yet.");
 
-Location: "${name}"
-Coordinates: ${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}
-${elevationMeters !== null ? `Elevation: ${elevationMeters} m` : ""}
+  const cultureSentences = sentences.slice(2).filter((s) => CULTURE_RE.test(s)).slice(0, 2);
+  const culture =
+    (cultureSentences.length ? cultureSentences.join(" ") : sentences[2]) ??
+    "Local history and customs for this place are still being documented.";
 
-Return ONLY a JSON object matching this exact shape:
-{
-  "topography": "1-2 sentence description of the terrain and geography",
-  "climate": "1 sentence about climate / best season",
-  "culture": "2-3 sentences about the dominant ethnic groups, traditions, and notable cultural features",
-  "languages": ["primary language", "secondary language", ...],
-  "food": ["signature dish 1", "signature dish 2", "signature dish 3", "signature dish 4"],
-  "funFact": "one surprising or memorable detail about this place"
-}`;
+  const funFact =
+    sentences.find((s, i) => i >= 2 && FUNFACT_RE.test(s) && !cultureSentences.includes(s)) ?? "";
 
-  try {
-    const aiRes = await createChatCompletion({
-      messages: [
-        { role: "system", content: "You return only valid JSON, no markdown, no preamble." },
-        { role: "user", content: prompt },
-      ],
-      responseFormat: { type: "json_object" },
-      timeoutMs: 12_000,
-    });
+  const context: PlaceContext = {
+    elevationMeters,
+    topography,
+    climate: climate ?? "Climate averages unavailable for this spot right now.",
+    culture,
+    languages: [],
+    food: [],
+    funFact,
+  };
 
-    if (aiRes.error) {
-      if (aiRes.status === 429)
-        return { context: null, error: "Rate limit reached. Try again in a moment." };
-      if (aiRes.status === 402) return { context: null, error: "AI provider quota exhausted." };
-      return { context: null, error: `AI error ${aiRes.status}: ${aiRes.error.slice(0, 160)}` };
-    }
+  // Only cache substantive results; a transient upstream outage must not
+  // pin an empty context for 24h.
+  if (wiki || climate) contextCache.set(cacheKey, context);
 
-    const content = aiRes.content;
-    if (!content) return { context: null, error: "Empty AI response" };
-
-    let parsed: Partial<PlaceContext>;
-    try {
-      parsed = JSON.parse(content);
-    } catch {
-      return { context: null, error: "Could not parse AI response" };
-    }
-
-    return {
-      context: {
-        elevationMeters,
-        topography: parsed.topography ?? "—",
-        climate: parsed.climate ?? "—",
-        culture: parsed.culture ?? "—",
-        languages: Array.isArray(parsed.languages) ? parsed.languages.slice(0, 6) : [],
-        food: Array.isArray(parsed.food) ? parsed.food.slice(0, 8) : [],
-        funFact: parsed.funFact ?? "",
-      },
-      error: null,
-    };
-  } catch (e) {
-    return { context: null, error: e instanceof Error ? e.message : "AI request failed" };
-  }
+  return { context, error: null };
 }
