@@ -3,7 +3,12 @@
 import { useState } from "react";
 import { experiences } from "@/lib/data";
 import { HomeFeed } from "@/components/views/HomeFeed";
-import { BookingModal } from "@/components/modals/BookingModal";
+import dynamic from "next/dynamic";
+
+const BookingModal = dynamic(
+  () => import("@/components/modals/BookingModal").then((m) => m.BookingModal),
+  { ssr: false },
+);
 
 export default function Index() {
   const [bookingOpen, setBookingOpen] = useState(false);

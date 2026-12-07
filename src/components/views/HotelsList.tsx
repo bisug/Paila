@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   Star,
@@ -12,7 +13,7 @@ import { useTranslation } from "react-i18next";
 import { hotels, type Hotel } from "@/lib/hotels";
 
 function imageSrc(image: Hotel["images"][number]) {
-  return typeof image === "string" ? image : image.src;
+  return image;
 }
 
 export function HotelsList() {
@@ -69,7 +70,7 @@ export function HotelsList() {
   }
 
   return (
-    <div className="min-h-screen bg-background px-4 md:px-8 pt-5 pb-28 md:pb-8">
+    <div className="min-h-dvh bg-background px-4 md:px-8 pt-5 pb-28 md:pb-8">
       <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-terracotta">
@@ -102,7 +103,7 @@ export function HotelsList() {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs font-bold text-terracotta hover:underline"
+              className="inline-flex min-h-11 items-center px-2 text-xs font-bold text-terracotta hover:underline"
             >
               Reset filters
             </button>
@@ -112,7 +113,7 @@ export function HotelsList() {
           <div className="flex min-w-0 flex-col gap-1">
             <label
               htmlFor="district"
-              className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground"
+              className="text-xs font-bold uppercase tracking-wide text-muted-foreground"
             >
               {t("hotels.district", "District")}
             </label>
@@ -134,7 +135,7 @@ export function HotelsList() {
             <div className="flex min-w-0 flex-col gap-1">
               <label
                 htmlFor="minPrice"
-                className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground"
+                className="text-xs font-bold uppercase tracking-wide text-muted-foreground"
               >
                 {t("hotels.minPrice", "Min NPR")}
               </label>
@@ -156,7 +157,7 @@ export function HotelsList() {
             <div className="flex min-w-0 flex-col gap-1">
               <label
                 htmlFor="maxPrice"
-                className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground"
+                className="text-xs font-bold uppercase tracking-wide text-muted-foreground"
               >
                 {t("hotels.maxPrice", "Max NPR")}
               </label>
@@ -187,7 +188,7 @@ export function HotelsList() {
           <div className="flex min-w-0 flex-col gap-1">
             <label
               htmlFor="minRating"
-              className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground"
+              className="text-xs font-bold uppercase tracking-wide text-muted-foreground"
             >
               {t("hotels.minRating", "Min rating")}
             </label>
@@ -224,8 +225,8 @@ export function HotelsList() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {filtered.map((h) => (
-          <HotelCard key={h.id} hotel={h} />
+        {filtered.map((h, i) => (
+          <HotelCard key={h.id} hotel={h} priority={i === 0} />
         ))}
         {filtered.length === 0 && (
           <div className="col-span-full rounded-card border border-dashed border-border bg-card p-8 text-center flex flex-col items-center">
@@ -239,7 +240,7 @@ export function HotelsList() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-terracotta/30 bg-terracotta/10 px-4 py-2 text-xs font-bold text-terracotta hover:bg-terracotta/20 transition-colors active:scale-95"
+                className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-terracotta/30 bg-terracotta/10 px-4 py-2 text-xs font-bold text-terracotta hover:bg-terracotta/20 transition-colors active:scale-95"
               >
                 Reset filters
               </button>
@@ -251,7 +252,7 @@ export function HotelsList() {
   );
 }
 
-function HotelCard({ hotel }: { hotel: Hotel }) {
+function HotelCard({ hotel, priority = false }: { hotel: Hotel; priority?: boolean }) {
   const { t } = useTranslation();
   return (
     <Link
@@ -259,16 +260,19 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
       className="group block overflow-hidden rounded-card bg-card border border-border shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-md"
     >
       <div className="relative aspect-[16/11] overflow-hidden bg-muted">
-        <img
+        <Image
           src={imageSrc(hotel.images[0])}
           alt={hotel.name}
-          loading="lazy"
-          className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          priority={priority}
+          loading={priority ? undefined : "lazy"}
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
         />
-        <div className="absolute left-2 top-2 rounded-full bg-card/95 px-2 py-0.5 text-[11px] font-bold text-foreground shadow-card">
+        <div className="absolute left-2 top-2 rounded-full bg-card/95 px-2 py-0.5 text-xs font-bold text-foreground shadow-card">
           {hotel.district}
         </div>
-        <div className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-stone-950/80 px-2 py-0.5 text-[11px] font-bold text-white backdrop-blur">
+        <div className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-stone-950/80 px-2 py-0.5 text-xs font-bold text-white backdrop-blur">
           <Star size={10} className="fill-amber-400 stroke-amber-400" />
           {hotel.rating}
         </div>
@@ -278,7 +282,7 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
           <h3 className="text-sm font-bold text-foreground leading-snug line-clamp-2">
             {hotel.name}
           </h3>
-          <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground truncate">
+          <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground truncate">
             <MapPin size={10} className="shrink-0" /> {hotel.location}
           </p>
         </div>
@@ -287,7 +291,7 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
           {hotel.amenities.slice(0, 2).map((amenity) => (
             <span
               key={amenity}
-              className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground"
+              className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground"
             >
               {amenity}
             </span>
@@ -295,12 +299,12 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-2.5">
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted-foreground">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground">
             <Users size={11} /> {hotel.maxGuests} max
           </span>
-          <p className="text-right text-sm font-extrabold text-terracotta tabular-nums">
+          <p className="text-right text-sm font-bold text-terracotta tabular-nums">
             NPR {hotel.pricePerNight.toLocaleString()}
-            <span className="block text-[10px] font-semibold text-muted-foreground">
+            <span className="block text-xs font-semibold text-muted-foreground">
               / {t("hotels.night", "night")}
             </span>
           </p>

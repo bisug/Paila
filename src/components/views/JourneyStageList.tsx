@@ -45,7 +45,7 @@ export function JourneyStageList({ activeStageId, onPickStage }: Props) {
             >
               <div className="flex items-start gap-3 p-3">
                 <span
-                  className={`relative z-10 mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-bold shadow-sm ${
+                  className={`relative z-10 mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold shadow-sm ${
                     visited
                       ? "bg-terracotta text-white"
                       : active
@@ -57,20 +57,20 @@ export function JourneyStageList({ activeStageId, onPickStage }: Props) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-pine">
+                    <p className="text-xs font-bold uppercase tracking-widest text-pine">
                       Day {stage.day}
                     </p>
-                    <span className="text-[11px] font-semibold text-stone-500">·</span>
-                    <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-stone-500">
+                    <span className="text-xs font-semibold text-stone-500">·</span>
+                    <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-stone-500">
                       <Mountain size={10} className="text-stone-500" />
                       {stage.altitude}
                     </span>
                     {visited ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-terracotta/10 text-terracotta border border-terracotta/30 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-terracotta/10 text-terracotta border border-terracotta/30 px-2 py-0.5 text-xs font-bold uppercase tracking-wider">
                         Visited
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-stone-50 text-stone-500 border border-stone-200 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-stone-50 text-stone-500 border border-stone-200 px-2 py-0.5 text-xs font-bold uppercase tracking-wider">
                         <Circle size={8} /> Upcoming
                       </span>
                     )}
@@ -79,7 +79,7 @@ export function JourneyStageList({ activeStageId, onPickStage }: Props) {
                   <p className="mt-1 text-xs text-stone-500 leading-snug">{stage.blurb}</p>
 
                   {leg && (
-                    <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-stone-50 border border-stone-100 px-2 py-1 text-[11px] text-stone-600">
+                    <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-stone-50 border border-stone-100 px-2 py-1 text-xs text-stone-600">
                       <ChevronRight size={12} className="text-terracotta" />
                       <span className="font-semibold">{leg.operator}</span>
                       <span className="text-stone-500">·</span>
@@ -96,7 +96,7 @@ export function JourneyStageList({ activeStageId, onPickStage }: Props) {
                       {activities.map((a) => (
                         <span
                           key={a.id}
-                          className="inline-flex items-center gap-1 rounded-full bg-pine/10 text-pine border border-pine/20 px-2 py-0.5 text-[11px] font-semibold"
+                          className="inline-flex items-center gap-1 rounded-full bg-pine/10 text-pine border border-pine/20 px-2 py-0.5 text-xs font-semibold"
                         >
                           <MapPin size={9} />
                           {a.title.split(/[—·]/)[0].trim().slice(0, 32)}

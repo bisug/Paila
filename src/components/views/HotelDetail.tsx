@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -19,7 +20,7 @@ import { checkoutHotel } from "@/lib/actions/bookings";
 import { toast } from "sonner";
 
 function imageSrc(image: Hotel["images"][number]) {
-  return typeof image === "string" ? image : image.src;
+  return image;
 }
 
 function todayPlus(days: number): string {
@@ -65,7 +66,7 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
     } = await supabase.auth.getSession();
     if (!session?.user) {
       toast.info(t("hotels.signInToBook", "Sign in to complete your booking"));
-      router.push("/login");
+      router.push(`/login?next=${encodeURIComponent(window.location.pathname)}`);
       return;
     }
 
@@ -83,14 +84,17 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-40 md:pb-10">
+    <div className="min-h-dvh bg-background pb-40 md:pb-10">
       {/* Gallery */}
       <div className="relative">
-        <div className="aspect-[16/10] md:aspect-[16/7] overflow-hidden bg-muted">
-          <img
+        <div className="relative aspect-[16/10] md:aspect-[16/7] overflow-hidden bg-muted">
+          <Image
             src={imageSrc(hotel.images[activeImg])}
-            alt={hotel.name}
-            className="h-full w-full object-cover"
+            alt={`${hotel.name} in ${hotel.location}, photo ${activeImg + 1} of ${hotel.images.length}`}
+            fill
+            sizes="100vw"
+            priority={activeImg === 0}
+            className="object-cover"
           />
         </div>
         <Link
@@ -114,7 +118,7 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
                 aria-current={i === activeImg}
               >
                 <span
-                  className={`h-1.5 rounded-full transition-all ${
+                  className={`h-1.5 rounded-full transition-[width] ${
                     i === activeImg ? "w-6 bg-card" : "w-1.5 bg-card/60"
                   }`}
                 />
@@ -129,7 +133,7 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
         <div className="md:col-span-2">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{hotel.name}</h1>
+              <h1 className="text-h1 font-bold text-foreground">{hotel.name}</h1>
               <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
                 <MapPin size={14} /> {hotel.location}
               </p>
@@ -141,7 +145,9 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
             </div>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-foreground">{hotel.description}</p>
+          <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-foreground">
+            {hotel.description}
+          </p>
 
           <div className="mt-5 grid grid-cols-3 gap-3 text-center">
             <Stat
@@ -280,7 +286,7 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
                 <span>{t("hotels.total", "Total")}</span>
                 <span className="tabular-nums">NPR {totalNpr.toLocaleString()}</span>
               </div>
-              <p className="text-[11px] text-muted-foreground">≈ ${totalUsd} USD</p>
+              <p className="text-xs text-muted-foreground">≈ ${totalUsd} USD</p>
             </div>
 
             <button
@@ -293,7 +299,7 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
                 ? t("hotels.processing", "Processing…")
                 : t("hotels.requestBooking", "Request booking")}
             </button>
-            <p className="mt-3 text-[11px] text-center text-muted-foreground">
+            <p className="mt-3 text-xs text-center text-muted-foreground">
               {t(
                 "hotels.pendingNotice",
                 "Payment is not connected yet. Requests stay pending until the hotel confirms.",
@@ -306,10 +312,10 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
       {/* Mobile Sticky Booking Dock */}
       <div className="fixed bottom-[calc(4rem+max(0px,env(safe-area-inset-bottom)))] left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border p-3.5 px-4 flex items-center justify-between md:hidden shadow-float">
         <div>
-          <p className="text-[11px] text-muted-foreground font-semibold">
+          <p className="text-xs text-muted-foreground font-semibold">
             {nights > 0 ? `${nights} ${nights === 1 ? "night" : "nights"}` : "Per night"}
           </p>
-          <p className="text-base font-extrabold text-foreground leading-tight tabular-nums">
+          <p className="text-base font-bold text-foreground leading-tight tabular-nums">
             NPR {(nights > 0 ? totalNpr : hotel.pricePerNight).toLocaleString()}
           </p>
         </div>
@@ -330,9 +336,7 @@ function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; va
   return (
     <div className="rounded-xl bg-card border border-border p-3">
       <div className="grid place-items-center text-terracotta mb-1">{icon}</div>
-      <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-bold">
-        {label}
-      </p>
+      <p className="text-xs uppercase tracking-wider text-muted-foreground font-bold">{label}</p>
       <p className="text-xs font-bold text-foreground break-words" title={value}>
         {value}
       </p>

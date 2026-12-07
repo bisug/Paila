@@ -38,6 +38,8 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import Image from "next/image";
+import weatherBackdrop from "@/assets/hotels/phewa-shore.jpg";
 import { type Experience, type ImageSource, experiences, milestones } from "@/lib/data";
 import { useVisitTracker } from "@/hooks/use-visit-tracker";
 import { buildRecommendations, visitChipLabel } from "@/lib/recommendations";
@@ -45,10 +47,16 @@ import { buildRecommendations, visitChipLabel } from "@/lib/recommendations";
 import { GuidesSection } from "./GuidesSection";
 import gaiJatraImg from "@/assets/events/gai-jatra.jpg";
 import tiharDeusiImg from "@/assets/events/tihar-deusi.jpg";
+import gurungCookingImg from "@/assets/experiences/gurung-cooking.jpg";
 
 import { calculateDistance, getUserLocation } from "@/lib/location";
 import { emergencyContacts, sanitizePhoneNumber } from "@/lib/sos";
-import { PermitQrModal } from "@/components/modals/PermitQrModal";
+import dynamic from "next/dynamic";
+
+const PermitQrModal = dynamic(
+  () => import("@/components/modals/PermitQrModal").then((m) => m.PermitQrModal),
+  { ssr: false },
+);
 import { SEED_PERMITS, type TrekkingPermit } from "@/lib/permits";
 import {
   LOCAL_ALERTS,
@@ -84,11 +92,11 @@ const MILESTONE_TIE_EPSILON_KM = 0.05;
 
 // Badge chip colour mapping
 const BADGE_COLORS: Record<string, string> = {
-  "Women-Led": "bg-pink-50   text-pink-700  border-pink-200",
-  "Indigenous Youth": "bg-amber-50  text-amber-700 border-amber-200",
-  "Village Verified": "bg-green-50  text-green-700 border-green-200",
-  "Eco Certified": "bg-teal-50   text-teal-700  border-teal-200",
-  "Heritage Craft": "bg-violet-50 text-violet-700 border-violet-200",
+  "Women-Led": "bg-terracotta-tint text-terracotta border-terracotta/20",
+  "Indigenous Youth": "bg-sand text-stone-700 border-stone-200",
+  "Village Verified": "bg-pine-tint text-pine border-pine/20",
+  "Eco Certified": "bg-pine-tint text-pine border-pine/20",
+  "Heritage Craft": "bg-terracotta-tint text-terracotta border-terracotta/20",
 };
 
 const ALERT_ICONS: Record<AlertType, LucideIcon> = {
@@ -112,7 +120,7 @@ function AlertChip({ alert, onOpen }: { alert: LocalAlert; onOpen: (a: LocalAler
       type="button"
       onClick={() => onOpen(alert)}
       aria-label={`${s.label} alert in ${alert.location}: ${alert.message}`}
-      className={`inline-flex items-center gap-1.5 pl-2 pr-2.5 min-h-[44px] rounded-md border border-stone-200 border-l-2 ${s.stripe} bg-stone-50 text-[11px] font-semibold text-stone-700 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/40 transition-colors`}
+      className={`inline-flex items-center gap-1.5 pl-2 pr-2.5 min-h-[44px] rounded-md border border-stone-200 border-l-2 ${s.stripe} bg-stone-50 text-xs font-semibold text-stone-700 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/40 transition-colors`}
     >
       <Icon size={12} className={`shrink-0 ${s.icon}`} aria-hidden="true" />
       <span className="truncate max-w-[60vw]">{alert.message}</span>
@@ -149,7 +157,7 @@ export type LocalEvent = {
 };
 
 function imageSrc(image: ImageSource) {
-  return typeof image === "string" ? image : image.src;
+  return image;
 }
 
 export const LOCAL_EVENTS: LocalEvent[] = [
@@ -166,8 +174,7 @@ export const LOCAL_EVENTS: LocalEvent[] = [
       "Witness the Tamang New Year with traditional Selo dances, Damphu drum performances, and authentic Tamang cuisine prepared by local women's cooperatives.",
     price: "Free",
     organizer: "Tamang Cultural Society",
-    image:
-      "https://images.unsplash.com/photo-1543158266-0066955047b4?auto=format&fit=crop&w=800&q=80",
+    image: gurungCookingImg,
   },
   {
     id: 2,
@@ -274,8 +281,7 @@ export const LOCAL_EVENTS: LocalEvent[] = [
       "Bhaktapur's wild Nepali New Year festival: rival neighborhoods pull massive wooden chariots of Bhairava and Bhadrakali through narrow brick lanes.",
     price: "Free",
     organizer: "Bhaktapur Municipality",
-    image:
-      "https://images.unsplash.com/photo-1605649487213-66be0c0f7e58?auto=format&fit=crop&w=800&q=80",
+    image: gaiJatraImg,
   },
   {
     id: 9,
@@ -290,8 +296,7 @@ export const LOCAL_EVENTS: LocalEvent[] = [
       "Hill Holi: streets explode with abir powder, water balloons, and dhime drums. Join the open-air dance parties around Basantapur and Thamel.",
     price: "Free",
     organizer: "Thamel Tourism Board",
-    image:
-      "https://images.unsplash.com/photo-1583308148460-72d4f10de52d?auto=format&fit=crop&w=800&q=80",
+    image: tiharDeusiImg,
   },
   {
     id: 10,
@@ -432,17 +437,17 @@ export const LOCAL_EVENTS: LocalEvent[] = [
 ];
 
 const EVENT_CATEGORY_COLOR: Record<EventCategory, string> = {
-  Festival: "bg-rose-50 text-rose-700 border-rose-200",
-  Cultural: "bg-violet-50 text-violet-700 border-violet-200",
-  Religious: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  Market: "bg-amber-50 text-amber-700 border-amber-200",
-  Adventure: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  Music: "bg-blue-50 text-blue-700 border-blue-200",
-  Community: "bg-pink-50 text-pink-700 border-pink-200",
-  Workshop: "bg-teal-50 text-teal-700 border-teal-200",
-  Food: "bg-orange-50 text-orange-700 border-orange-200",
-  Sports: "bg-sky-50 text-sky-700 border-sky-200",
-  Art: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200",
+  Festival: "bg-terracotta-tint text-terracotta border-terracotta/20",
+  Cultural: "bg-pine-tint text-pine border-pine/20",
+  Religious: "bg-sand text-stone-700 border-stone-200",
+  Market: "bg-terracotta-tint text-terracotta border-terracotta/20",
+  Adventure: "bg-pine-tint text-pine border-pine/20",
+  Music: "bg-sand text-stone-700 border-stone-200",
+  Community: "bg-terracotta-tint text-terracotta border-terracotta/20",
+  Workshop: "bg-pine-tint text-pine border-pine/20",
+  Food: "bg-sand text-stone-700 border-stone-200",
+  Sports: "bg-terracotta-tint text-terracotta border-terracotta/20",
+  Art: "bg-pine-tint text-pine border-pine/20",
 };
 
 // ── Shared primitives ───────────────────────────────────────────────────────
@@ -459,9 +464,7 @@ function Rating({ rating, reviews }: { rating: number; reviews: number }) {
 function BadgeChip({ label }: { label: string }) {
   const cls = BADGE_COLORS[label] ?? "bg-stone-50 text-stone-600 border-stone-200";
   return (
-    <span
-      className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${cls}`}
-    >
+    <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${cls}`}>
       {label}
     </span>
   );
@@ -534,22 +537,25 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
   return (
     <div className="relative overflow-hidden rounded-2xl shadow-card border border-stone-200/90 bg-white min-h-[140px]">
       <div className="absolute inset-0">
-        <img
-          src="https://images.unsplash.com/photo-1544634076-a90160ddf44e?auto=format&fit=crop&w=800&q=80"
+        <Image
+          src={weatherBackdrop}
           alt=""
-          className="h-full w-full object-cover opacity-15"
+          fill
+          sizes="(max-width: 768px) 100vw, 600px"
+          loading="lazy"
+          className="object-cover opacity-15"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-stone-50/95 via-stone-50/90 to-amber-50/70" />
+        <div className="absolute inset-0 bg-linear-to-r from-stone-50/95 via-stone-50/90 to-stone-50/70" />
       </div>
 
       <div className="relative p-4 flex justify-between items-center">
         <div>
           <div className="flex items-center gap-1.5 text-terracotta mb-1">
             <MapPin size={12} aria-hidden="true" />
-            <span className="text-[11px] font-bold uppercase tracking-wider">{location.name}</span>
+            <span className="text-xs font-bold uppercase tracking-wider">{location.name}</span>
           </div>
           <div className="flex items-baseline gap-2.5">
-            <h3 className="text-4xl font-extrabold text-stone-900 tracking-tight tabular-nums">
+            <h3 className="text-3xl font-bold text-stone-900 tracking-tight tabular-nums">
               {weather ? `${weather.temp}°` : error ? "—" : "..."}
             </h3>
             <span className="text-sm font-bold text-stone-700">
@@ -557,7 +563,7 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
             </span>
           </div>
           {weather && (
-            <div className="text-[11px] font-medium text-stone-500 mt-0.5 tabular-nums">
+            <div className="text-xs font-medium text-stone-500 mt-0.5 tabular-nums">
               Feels like {weather.feelsLike}° · Humidity {weather.humidity}%
             </div>
           )}
@@ -578,19 +584,19 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
       <div className="relative grid grid-cols-4 divide-x divide-stone-200/70 border-t border-stone-200/70 bg-white/60 p-2 backdrop-blur-xs">
         <div className="flex flex-col items-center justify-center p-1 text-center">
           <Mountain size={13} className="text-stone-500 mb-0.5" />
-          <span className="text-[10px] text-stone-500 font-bold uppercase">Elev</span>
+          <span className="text-xs text-stone-500 font-bold uppercase">Elev</span>
           <span className="text-xs font-bold text-stone-900 tabular-nums">{elevation}</span>
         </div>
         <div className="flex flex-col items-center justify-center p-1 text-center">
           <Wind size={13} className="text-stone-500 mb-0.5" />
-          <span className="text-[10px] text-stone-500 font-bold uppercase">Wind</span>
+          <span className="text-xs text-stone-500 font-bold uppercase">Wind</span>
           <span className="text-xs font-bold text-stone-900 tabular-nums">
             {weather ? `${weather.wind} km/h` : "..."}
           </span>
         </div>
         <div className="flex flex-col items-center justify-center p-1 text-center">
           <Sun size={13} className="text-stone-500 mb-0.5" />
-          <span className="text-[10px] text-stone-500 font-bold uppercase">UV</span>
+          <span className="text-xs text-stone-500 font-bold uppercase">UV</span>
           <span
             className={`text-xs font-bold tabular-nums ${weather && weather.uv > 7 ? "text-red-600" : "text-stone-900"}`}
           >
@@ -599,7 +605,7 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
         </div>
         <div className="flex flex-col items-center justify-center p-1 text-center">
           <Sunset size={13} className="text-stone-500 mb-0.5" />
-          <span className="text-[10px] text-stone-500 font-bold uppercase">Sunset</span>
+          <span className="text-xs text-stone-500 font-bold uppercase">Sunset</span>
           <span className="text-xs font-bold text-stone-900 tabular-nums">
             {weather ? weather.sunset : "..."}
           </span>
@@ -632,7 +638,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-bold text-stone-900">Currency Exchange</p>
-            <p className="text-[11px] font-semibold text-stone-500">
+            <p className="text-xs font-semibold text-stone-500">
               {liveRate ? `1 USD = ${liveRate.toFixed(2)} NPR` : "Loading live rates..."}
             </p>
           </div>
@@ -655,7 +661,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-bold text-stone-900">Emergency Contacts</p>
-            <p className="text-[11px] font-semibold text-red-600">Police, Tourist Aid & Medical</p>
+            <p className="text-xs font-semibold text-red-600">Police, Tourist Aid & Medical</p>
           </div>
           <ChevronDown
             size={16}
@@ -672,7 +678,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
               >
                 <div>
                   <p className="text-xs font-bold text-stone-900">{item.label}</p>
-                  <p className="text-[11px] text-stone-600">{item.description}</p>
+                  <p className="text-xs text-stone-600">{item.description}</p>
                 </div>
                 <span className="bg-red-600 text-white px-3 py-1 rounded-full font-bold text-xs tracking-wide shadow-xs">
                   {item.number}
@@ -694,7 +700,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-bold text-stone-900">Digital Permits</p>
-            <p className="text-[11px] font-semibold text-pine">TIMS & ACAP — Verified Active</p>
+            <p className="text-xs font-semibold text-pine">TIMS & ACAP — Verified Active</p>
           </div>
           <ChevronDown
             size={16}
@@ -707,7 +713,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
             <button
               type="button"
               onClick={() => setSelectedPermit(SEED_PERMITS[1])}
-              className="w-full text-left rounded-xl bg-linear-to-br from-stone-900 to-stone-800 text-white p-4 shadow-sm relative overflow-hidden border border-stone-700 cursor-pointer hover:border-stone-500 active:scale-[0.99] transition-all"
+              className="w-full text-left rounded-xl bg-stone-900 text-white p-4 shadow-sm relative overflow-hidden border border-stone-700 cursor-pointer hover:border-stone-500 active:scale-[0.99] transition-all"
             >
               <div className="absolute top-0 right-0 p-4 opacity-10">
                 <MapPin size={70} aria-hidden="true" />
@@ -717,32 +723,30 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
                   <div>
                     <h4 className="font-bold text-sm tracking-tight flex items-center gap-1.5">
                       <span>TIMS Card</span>
-                      <span className="text-[10px] text-stone-400 font-normal">
-                        · Tap to show QR
-                      </span>
+                      <span className="text-xs text-stone-400 font-normal">· Tap to show QR</span>
                     </h4>
-                    <p className="text-[10px] uppercase font-bold tracking-wider text-stone-300">
+                    <p className="text-xs uppercase font-bold tracking-wider text-stone-300">
                       Trekkers' Information Management
                     </p>
                   </div>
-                  <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-bold px-2 py-0.5 rounded-full">
                     VALID
                   </span>
                 </div>
                 <div className="space-y-0.5 mb-2.5">
-                  <p className="text-[10px] text-stone-400 uppercase font-semibold">Trekker</p>
+                  <p className="text-xs text-stone-400 uppercase font-semibold">Trekker</p>
                   <p className="font-semibold text-sm">Aarav Sharma</p>
                 </div>
                 <div className="flex justify-between items-end pt-1 border-t border-stone-700/60">
                   <div>
-                    <p className="text-[10px] text-stone-400 uppercase font-semibold">Permit ID</p>
+                    <p className="text-xs text-stone-400 uppercase font-semibold">Permit ID</p>
                     <p className="font-mono font-bold tracking-wider text-xs text-stone-200">
                       {SEED_PERMITS[1].permitNumber}
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-lg border border-white/15">
                     <QrCode size={16} className="text-white" />
-                    <span className="text-[10px] font-mono font-bold">VIEW PASS</span>
+                    <span className="text-xs font-mono font-bold">VIEW PASS</span>
                   </div>
                 </div>
               </div>
@@ -752,7 +756,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
             <button
               type="button"
               onClick={() => setSelectedPermit(SEED_PERMITS[0])}
-              className="w-full text-left rounded-xl bg-linear-to-br from-pine to-emerald-950 text-white p-4 shadow-sm relative overflow-hidden border border-emerald-800/60 cursor-pointer hover:border-emerald-500 active:scale-[0.99] transition-all"
+              className="w-full text-left rounded-xl bg-pine text-white p-4 shadow-sm relative overflow-hidden border border-white/20 cursor-pointer hover:border-white/40 active:scale-[0.99] transition-all"
             >
               <div className="absolute top-0 right-0 p-4 opacity-10">
                 <Mountain size={70} />
@@ -762,21 +766,19 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
                   <div>
                     <h4 className="font-bold text-sm tracking-tight flex items-center gap-1.5">
                       <span>ACAP Entry Permit</span>
-                      <span className="text-[10px] text-emerald-200 font-normal">
-                        · Tap to show QR
-                      </span>
+                      <span className="text-xs text-emerald-200 font-normal">· Tap to show QR</span>
                     </h4>
-                    <p className="text-[10px] uppercase font-bold tracking-wider text-emerald-200">
+                    <p className="text-xs uppercase font-bold tracking-wider text-emerald-200">
                       Annapurna Conservation Area
                     </p>
                   </div>
-                  <span className="bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 text-xs font-bold px-2 py-0.5 rounded-full">
                     VALID
                   </span>
                 </div>
                 <div className="flex justify-between items-end pt-3">
                   <div>
-                    <p className="text-[10px] text-emerald-200/80 uppercase font-semibold">
+                    <p className="text-xs text-emerald-200/80 uppercase font-semibold">
                       Expiry Date
                     </p>
                     <p className="font-mono font-bold tracking-wider text-xs">
@@ -785,7 +787,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
                   </div>
                   <div className="flex items-center gap-1.5 bg-emerald-900/60 px-2.5 py-1 rounded-lg border border-emerald-600/40">
                     <QrCode size={16} className="text-emerald-300" />
-                    <span className="text-[10px] font-bold text-emerald-100">VIEW PASS</span>
+                    <span className="text-xs font-bold text-emerald-100">VIEW PASS</span>
                   </div>
                 </div>
               </div>
@@ -808,7 +810,7 @@ function CurrencyConverter({ rates }: { rates: Record<string, number> | null }) 
     <div className="px-3.5 pb-3.5 space-y-3">
       <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-100 flex items-center justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
             Live Rate (Nepal Rastra Bank)
           </p>
           <p className="text-lg font-bold text-emerald-950 mt-0.5 tabular-nums">
@@ -819,7 +821,7 @@ function CurrencyConverter({ rates }: { rates: Record<string, number> | null }) 
       <div className="space-y-2.5">
         <div>
           <div className="flex justify-between items-center mb-1">
-            <label className="text-[11px] font-bold uppercase tracking-wide text-stone-500">
+            <label className="text-xs font-bold uppercase tracking-wide text-stone-500">
               You Pay
             </label>
             {rates && (
@@ -845,7 +847,7 @@ function CurrencyConverter({ rates }: { rates: Record<string, number> | null }) 
           />
         </div>
         <div>
-          <label className="text-[11px] font-bold uppercase tracking-wide text-stone-500 mb-1 block">
+          <label className="text-xs font-bold uppercase tracking-wide text-stone-500 mb-1 block">
             You Receive in Nepal
           </label>
           <div className="w-full text-lg font-bold bg-stone-100/80 text-stone-900 border border-stone-200 rounded-xl px-3 py-2 tabular-nums">
@@ -1000,23 +1002,21 @@ function LocalEventsSection({
       <div className="flex items-center justify-between mb-1">
         <div className="flex items-center gap-2">
           <CalendarDays size={14} className="text-terracotta" />
-          <h2 className="text-[11px] font-bold uppercase tracking-widest text-stone-500">
-            Local Festivals & Events Near You
-          </h2>
+          <h2 className="text-sm font-bold text-stone-900">Local Festivals & Events Near You</h2>
         </div>
-        <span className="text-[11px] font-semibold text-stone-500">{enriched.length} upcoming</span>
+        <span className="text-xs font-semibold text-stone-500">{enriched.length} upcoming</span>
       </div>
-      <p className="text-[11px] text-stone-500 mb-3">
+      <p className="text-xs text-stone-500 mb-3">
         Jatras, pujas, markets, workshops and community nights happening around you.
       </p>
 
       {showRecommended && (
         <div className="mb-3 rounded-2xl border border-terracotta/20 bg-terracotta/5 p-3">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-terracotta">
-              ✨ Recommended for you
+            <p className="text-xs font-bold uppercase tracking-widest text-terracotta">
+              Recommended for you
             </p>
-            <p className="text-[11px] text-stone-500">
+            <p className="text-xs text-stone-500">
               {hasBehaviorSignal ? "Based on what you've tapped" : "Based on your interests"}
             </p>
           </div>
@@ -1034,7 +1034,12 @@ function LocalEventsSection({
                 trackInteraction(ev.category, 1);
                 requestAnimationFrame(() => {
                   const el = document.getElementById(`event-${ev.id}`);
-                  el?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  el?.scrollIntoView({
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                      ? "auto"
+                      : "smooth",
+                    block: "center",
+                  });
                 });
               };
               return (
@@ -1060,26 +1065,31 @@ function LocalEventsSection({
                     className="block w-full text-left active:scale-[0.98] transition-transform cursor-pointer"
                   >
                     <div className="relative h-16">
-                      <img src={imageSrc(ev.image)} alt="" className="w-full h-full object-cover" />
+                      <Image
+                        src={imageSrc(ev.image)}
+                        alt=""
+                        fill
+                        sizes="160px"
+                        loading="lazy"
+                        className="object-cover"
+                      />
                       <span
-                        className={`absolute top-1 left-1 inline-block rounded-full border px-1.5 py-0 text-[11px] font-bold ${EVENT_CATEGORY_COLOR[ev.category]}`}
+                        className={`absolute top-1 left-1 inline-block rounded-full border px-1.5 py-0 text-xs font-bold ${EVENT_CATEGORY_COLOR[ev.category]}`}
                       >
                         {ev.category}
                       </span>
                     </div>
                     <div className="p-2 pb-1">
-                      <p className="text-[11px] font-bold text-stone-900 leading-tight line-clamp-2">
+                      <p className="text-xs font-bold text-stone-900 leading-tight line-clamp-2">
                         {ev.title}
                       </p>
-                      <p className="mt-1 text-[11px] text-stone-500">
+                      <p className="mt-1 text-xs text-stone-500">
                         {f.date} ·{" "}
                         {ev.distanceKm < 1
                           ? `${Math.round(ev.distanceKm * 1000)} m`
                           : `${ev.distanceKm.toFixed(1)} km`}
                       </p>
-                      {why && (
-                        <p className="mt-1 text-[11px] font-semibold text-terracotta">{why}</p>
-                      )}
+                      {why && <p className="mt-1 text-xs font-semibold text-terracotta">{why}</p>}
                     </div>
                   </button>
                   <div className="px-2 pb-2">
@@ -1088,7 +1098,7 @@ function LocalEventsSection({
                       onClick={() => {
                         handleDismiss({ id: ev.id, category: ev.category, title: ev.title });
                       }}
-                      className="inline-flex min-h-11 items-center text-[11px] font-semibold text-stone-500 hover:text-terracotta hover:underline"
+                      className="inline-flex min-h-11 items-center text-xs font-semibold text-stone-500 hover:text-terracotta hover:underline"
                     >
                       Not interested
                     </button>
@@ -1102,13 +1112,13 @@ function LocalEventsSection({
               role="status"
               className="mt-2 flex items-center justify-between rounded-lg border border-stone-200 bg-white px-2.5 py-1.5"
             >
-              <p className="text-[11px] text-stone-600 truncate pr-2">
+              <p className="text-xs text-stone-600 truncate pr-2">
                 Hidden “{lastDismissed.title}”. We’ll show fewer {lastDismissed.category} events.
               </p>
               <button
                 type="button"
                 onClick={handleUndoDismiss}
-                className="shrink-0 inline-flex min-h-9 items-center gap-1 text-[11px] font-bold text-terracotta hover:underline"
+                className="shrink-0 inline-flex min-h-9 items-center gap-1 text-xs font-bold text-terracotta hover:underline"
               >
                 <Undo2 size={11} strokeWidth={2.5} /> Undo
               </button>
@@ -1123,7 +1133,7 @@ function LocalEventsSection({
                   clearEventPrefs();
                   setPrefs({ counts: {}, lastUpdated: Date.now() });
                 }}
-                className="text-[11px] font-semibold text-stone-500 hover:text-stone-600 hover:underline"
+                className="text-xs font-semibold text-stone-500 hover:text-stone-600 hover:underline"
               >
                 Reset preferences
               </button>
@@ -1153,7 +1163,7 @@ function LocalEventsSection({
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat as EventCategory | "All")}
-              className={`shrink-0 rounded-full border px-3 py-2 min-h-[44px] text-[11px] font-bold transition-colors ${
+              className={`shrink-0 rounded-full border px-3 py-2 min-h-[44px] text-xs font-bold transition-colors ${
                 active
                   ? "bg-stone-900 text-white border-stone-900"
                   : isTopPick
@@ -1192,26 +1202,29 @@ function LocalEventsSection({
               className="snap-start min-w-[280px] md:min-w-0 w-[280px] md:w-full bg-white rounded-2xl border border-stone-100 shadow-card overflow-hidden shrink-0"
             >
               <div className="relative h-32">
-                <img
+                <Image
                   src={imageSrc(ev.image)}
                   alt={ev.title}
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="280px"
+                  loading="lazy"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-stone-900/70 via-transparent to-transparent" />
                 <span
-                  className={`absolute top-2 left-2 inline-block rounded-full border px-2 py-0.5 text-[11px] font-bold ${EVENT_CATEGORY_COLOR[ev.category]}`}
+                  className={`absolute top-2 left-2 inline-block rounded-full border px-2 py-0.5 text-xs font-bold ${EVENT_CATEGORY_COLOR[ev.category]}`}
                 >
                   {ev.category}
                 </span>
                 <div className="absolute top-2 right-2 bg-white/95 backdrop-blur rounded-lg px-2 py-1 text-center shadow-sm">
-                  <p className="text-[9px] font-bold uppercase text-terracotta leading-none">
+                  <p className="text-xs font-bold uppercase text-terracotta leading-none">
                     {f.full.toLocaleString(undefined, { month: "short" })}
                   </p>
                   <p className="text-sm font-bold text-stone-900 leading-tight">
                     {f.full.getDate()}
                   </p>
                 </div>
-                <div className="absolute bottom-2 right-2 bg-stone-900/70 text-white text-[11px] font-bold px-2 py-0.5 rounded-full backdrop-blur">
+                <div className="absolute bottom-2 right-2 bg-stone-900/70 text-white text-xs font-bold px-2 py-0.5 rounded-full backdrop-blur">
                   {ev.distanceKm < 1
                     ? `${Math.round(ev.distanceKm * 1000)} m`
                     : `${ev.distanceKm.toFixed(1)} km`}
@@ -1222,7 +1235,7 @@ function LocalEventsSection({
                 <h3 className="text-sm font-bold text-stone-900 leading-snug line-clamp-2">
                   {ev.title}
                 </h3>
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-stone-500">
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-500">
                   <span className="inline-flex items-center gap-1">
                     <Clock size={10} />
                     {f.date} · {f.time}
@@ -1232,12 +1245,12 @@ function LocalEventsSection({
                     {ev.place}
                   </span>
                 </div>
-                {why && <p className="mt-1 text-[11px] font-semibold text-terracotta">{why}</p>}
+                {why && <p className="mt-1 text-xs font-semibold text-terracotta">{why}</p>}
 
                 {open && (
                   <div className="mt-3 space-y-2 border-t border-stone-100 pt-3">
                     <p className="text-xs text-stone-600 leading-relaxed">{ev.description}</p>
-                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="flex items-center gap-1.5 text-stone-600">
                         <Ticket size={12} className="text-terracotta" />
                         <span className="font-semibold">{ev.price}</span>
@@ -1266,7 +1279,7 @@ function LocalEventsSection({
                     setExpandedId(nextOpen ? ev.id : null);
                     if (nextOpen) trackInteraction(ev.category, 1);
                   }}
-                  className="mt-2 w-full py-2.5 min-h-[44px] text-[11px] font-bold text-terracotta hover:underline text-center"
+                  className="mt-2 w-full py-2.5 min-h-[44px] text-xs font-bold text-terracotta hover:underline text-center"
                 >
                   {open ? "Show less" : "View details"}
                 </button>
@@ -1291,10 +1304,13 @@ function FeaturedCard({
   return (
     <article className="overflow-hidden rounded-2xl bg-white shadow-card border border-stone-100 md:flex md:flex-row transition-shadow hover:shadow-card-md">
       <div className="relative h-44 xs:h-48 sm:h-52 md:h-auto md:w-5/12 w-full md:min-h-[220px]">
-        <img
+        <Image
           src={imageSrc(experience.image)}
           alt={experience.title}
-          className="h-full w-full object-cover"
+          fill
+          sizes="(max-width: 768px) 100vw, 33vw"
+          loading="lazy"
+          className="object-cover"
         />
         <div className="absolute top-3 left-3">
           <BadgeChip label={experience.badge} />
@@ -1362,14 +1378,17 @@ function ExperienceCard({
       className="overflow-hidden rounded-2xl bg-white shadow-card border border-stone-100 text-left w-full transition-all hover:-translate-y-0.5 hover:shadow-card-md active:scale-[0.97]"
     >
       <div className="relative aspect-4/3 w-full">
-        <img
+        <Image
           src={imageSrc(experience.image)}
           alt={experience.title}
-          className="h-full w-full object-cover"
+          fill
+          sizes="(max-width: 768px) 100vw, 33vw"
+          loading="lazy"
+          className="object-cover"
         />
         {visitCount !== undefined && (
           <span
-            className={`absolute top-2 left-2 rounded-full border px-2 py-0.5 text-[11px] font-bold ${
+            className={`absolute top-2 left-2 rounded-full border px-2 py-0.5 text-xs font-bold ${
               visited
                 ? "bg-pine/95 text-white border-pine"
                 : "bg-white/95 text-stone-700 border-stone-200"
@@ -1381,18 +1400,18 @@ function ExperienceCard({
       </div>
       <div className="p-3.5">
         <div className="flex items-start gap-1">
-          <p className="flex-1 text-[13px] font-semibold text-stone-900 leading-snug line-clamp-2">
+          <p className="flex-1 text-sm font-semibold text-stone-900 leading-snug line-clamp-2">
             {experience.title}
           </p>
           {experience.verified && <BadgeCheck size={13} className="shrink-0 mt-0.5 text-pine" />}
         </div>
-        <p className="mt-1 flex items-center gap-1 text-[11px] text-stone-500">
+        <p className="mt-1 flex items-center gap-1 text-xs text-stone-500">
           <MapPin size={10} aria-hidden="true" />
           {experience.place.split(",")[0]}
         </p>
         <div className="mt-2 flex items-center justify-between">
           <Rating rating={experience.rating} reviews={experience.reviews} />
-          <span className="text-[12px] font-bold text-terracotta tabular-nums">
+          <span className="text-xs font-bold text-terracotta tabular-nums">
             {experience.price} <span className="font-normal text-stone-500">NPR</span>
           </span>
         </div>
@@ -1578,17 +1597,14 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
   const [featured, ...rest] = prioritized;
 
   return (
-    <div className="min-h-screen bg-stone-50">
+    <div className="min-h-dvh bg-stone-50">
       <section className="border-b border-stone-100 bg-white">
         <div className="px-4 md:px-8 py-5 md:py-7">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-terracotta">
-              Local travel network
-            </p>
-            <h1 className="mt-2 text-2xl md:text-4xl font-bold tracking-tight text-stone-950">
+            <h1 className="text-h1 font-bold tracking-tight text-stone-950">
               Plan the next step around {currentLocation.name}
             </h1>
-            <p className="mt-2 max-w-2xl text-sm md:text-base leading-6 text-stone-600">
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-stone-600">
               Find verified guides, nearby stays, local events, route help, and community-run
               experiences in one place.
             </p>
@@ -1597,7 +1613,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
       </section>
 
       {/* ── Sticky search + filter bar ─────────────────────────────────── */}
-      <div className="sticky top-14 md:top-16 z-20 bg-white/95 backdrop-blur-sm border-b border-stone-100 px-4 md:px-8 py-3 shadow-sm">
+      <div className="sticky top-14 md:top-16 z-20 bg-white border-b border-stone-100 px-4 md:px-8 py-3 shadow-sm">
         <div className="relative flex items-center gap-2">
           <div className="relative flex-1">
             <Search
@@ -1606,11 +1622,11 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
             />
             <input
               type="search"
-              aria-label="Search hotels and places"
-              placeholder="Search hotels, places near you…"
+              aria-label="Search experiences and places"
+              placeholder="Search experiences and places…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="h-11 w-full rounded-xl border border-stone-200 bg-white pl-9 pr-4 text-sm text-stone-800 placeholder-stone-500 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/15 transition-colors"
+              className="h-11 w-full rounded-xl border border-stone-200 bg-white pl-9 pr-4 text-base text-stone-800 placeholder-stone-500 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/30 transition-colors"
             />
           </div>
           <button
@@ -1633,7 +1649,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
       <div className="bg-white border-b border-stone-100 py-2.5 px-4 md:px-8 overflow-hidden relative">
         <div className="flex items-center gap-2">
           <MapPin size={12} className="text-terracotta shrink-0" aria-hidden="true" />
-          <span className="text-[11px] font-bold uppercase tracking-widest text-stone-500 shrink-0 border-r border-stone-200 pr-2">
+          <span className="text-xs font-bold uppercase tracking-widest text-stone-500 shrink-0 border-r border-stone-200 pr-2">
             Local Alerts
           </span>
 
@@ -1677,12 +1693,12 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                   </SheetHeader>
                   <p className="mt-4 text-sm text-stone-700 leading-relaxed">{openAlert.message}</p>
                   <div className="mt-4 flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-600 bg-stone-100 px-2 py-0.5 rounded-full">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-stone-600 bg-stone-100 px-2 py-0.5 rounded-full">
                       <MapPin size={11} aria-hidden="true" />
                       {openAlert.location}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full border bg-stone-50 border-l-2 ${s.stripe} ${s.icon}`}
+                      className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full border bg-stone-50 border-l-2 ${s.stripe} ${s.icon}`}
                     >
                       {s.label}
                     </span>
@@ -1729,7 +1745,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
       )}
 
       {/* ── Feed content ───────────────────────────────────────────────── */}
-      <div className="px-4 md:px-8 py-7 md:py-9 space-y-8">
+      <div className="px-4 pt-7 pb-28 md:px-8 md:pt-9 md:pb-9 space-y-8">
         {!search && recommendations.length > 0 && (
           <section>
             <div className="flex items-end justify-between gap-4 mb-4">
@@ -1739,7 +1755,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                   Suggestions adapt as you mark places visited.
                 </p>
               </div>
-              <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              <span className="hidden sm:inline text-xs font-semibold uppercase tracking-wider text-stone-500">
                 Based on where you've been
               </span>
             </div>
@@ -1755,28 +1771,31 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                     className="flex flex-1 text-left active:scale-[0.98] transition-transform"
                   >
                     <div className="w-24 h-24 shrink-0 relative">
-                      <img
+                      <Image
                         src={imageSrc(rec.experience.image)}
                         alt={rec.experience.title}
-                        className="object-cover w-full h-full"
+                        fill
+                        sizes="96px"
+                        loading="lazy"
+                        className="object-cover"
                       />
                     </div>
                     <div className="p-2.5 flex-1 min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-pine">
+                      <p className="text-xs font-bold uppercase tracking-wider text-pine">
                         {rec.reason}
                       </p>
-                      <p className="mt-0.5 text-[13px] font-semibold text-stone-900 leading-snug line-clamp-2">
+                      <p className="mt-0.5 text-sm font-semibold text-stone-900 leading-snug line-clamp-2">
                         {rec.experience.title}
                       </p>
                       <div className="mt-1 flex items-center justify-between">
-                        <span className="text-[11px] text-stone-500">
+                        <span className="text-xs text-stone-500">
                           {rec.depth === "signature"
                             ? "Signature"
                             : rec.depth === "deeper"
                               ? "Deeper cut"
                               : "Insider"}
                         </span>
-                        <span className="text-[11px] font-bold text-terracotta tabular-nums">
+                        <span className="text-xs font-bold text-terracotta tabular-nums">
                           {rec.experience.price}
                           <span className="font-normal text-stone-500"> NPR</span>
                         </span>
@@ -1786,7 +1805,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                   <button
                     type="button"
                     onClick={() => markVisited(rec.spotId)}
-                    className="shrink-0 border-l border-stone-100 px-3 min-w-[44px] text-[11px] font-bold uppercase tracking-wider text-stone-500 hover:bg-stone-50"
+                    className="shrink-0 border-l border-stone-100 px-3 min-w-[44px] text-xs font-bold uppercase tracking-wider text-stone-500 hover:bg-stone-50"
                     aria-label={`Mark ${rec.spotLabel} as visited`}
                     title={`Mark ${rec.spotLabel} as visited`}
                   >
@@ -1821,7 +1840,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                   {interests.length > 0 && (
                     <Link
                       href="/onboarding/interests"
-                      className="text-[11px] font-bold uppercase tracking-wider text-terracotta hover:underline"
+                      className="text-xs font-bold uppercase tracking-wider text-terracotta hover:underline"
                     >
                       Edit interests
                     </Link>
@@ -1833,7 +1852,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                   {interests.slice(0, 5).map((id) => (
                     <span
                       key={id}
-                      className="rounded-full bg-terracotta/10 text-terracotta px-2 py-0.5 text-[11px] font-bold"
+                      className="rounded-full bg-terracotta/10 text-terracotta px-2 py-0.5 text-xs font-bold"
                     >
                       {INTEREST_LABELS[id] ?? id}
                     </span>

@@ -76,14 +76,14 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
                     )}
                   </div>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="text-[11px] text-stone-500 truncate">{g.place}</span>
-                    <span className="text-[11px] font-bold text-terracotta bg-terracotta/10 px-1.5 py-0.5 rounded-full shrink-0 tabular-nums">
+                    <span className="text-xs text-stone-500 truncate">{g.place}</span>
+                    <span className="text-xs font-semibold text-stone-500 shrink-0 tabular-nums">
                       {distanceLabel}
                     </span>
                   </div>
                   <div className="mt-1">
                     <span
-                      className={`inline-flex items-center gap-1 text-[11px] font-bold px-1.5 py-0.5 rounded-full border ${
+                      className={`inline-flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded-full border ${
                         g.available
                           ? "bg-pine-tint text-pine border-pine/20"
                           : "bg-stone-100 text-stone-500 border-stone-200"
@@ -100,20 +100,22 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
                 </div>
               </div>
 
-              <p className="mt-3 text-xs text-stone-600 line-clamp-2">{g.specialty}</p>
+              <p className="mt-3 text-sm leading-relaxed text-stone-600 line-clamp-2">
+                {g.specialty}
+              </p>
 
               <div className="mt-2 flex flex-wrap gap-1">
                 {g.languages.map((lang) => (
                   <span
                     key={lang}
-                    className="text-[11px] font-semibold text-pine bg-pine/10 px-1.5 py-0.5 rounded-md"
+                    className="text-xs font-semibold text-pine bg-pine/10 px-1.5 py-0.5 rounded-md"
                   >
                     {lang}
                   </span>
                 ))}
               </div>
 
-              <div className="mt-2 flex items-center justify-between text-[11px] text-stone-500 tabular-nums">
+              <div className="mt-2 flex items-center justify-between text-xs text-stone-500 tabular-nums">
                 <span className="inline-flex items-center gap-1">
                   <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                   <span className="font-semibold text-stone-700">{g.rating}</span>
@@ -139,15 +141,13 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
                 <a
                   href={telHref}
                   aria-label={`Call ${g.name}`}
-                  className="inline-flex items-center justify-center gap-1 rounded-lg bg-terracotta text-white text-xs font-semibold h-11 hover:bg-terracotta/90 transition-colors"
+                  className="inline-flex items-center justify-center gap-1 rounded-lg border border-stone-300 bg-white text-stone-700 text-xs font-semibold h-11 hover:bg-stone-50 transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   Call
                 </a>
               </div>
-              <p className="mt-1.5 text-[11px] text-stone-500 text-center tracking-wide">
-                {g.phone}
-              </p>
+              <p className="mt-1.5 text-xs text-stone-500 text-center tracking-wide">{g.phone}</p>
             </article>
           );
         })}

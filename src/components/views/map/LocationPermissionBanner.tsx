@@ -55,7 +55,7 @@ export function LocationPermissionBanner({ onRetry, onDismiss }: Props) {
   };
 
   return (
-    <div className="absolute left-3 right-3 top-16 z-40 max-h-[60vh] overflow-y-auto rounded-xl border border-destructive/30 bg-destructive/10 backdrop-blur-sm shadow-float custom-scrollbar">
+    <div className="absolute left-3 right-3 top-16 z-40 max-h-[60dvh] overflow-y-auto rounded-xl border border-destructive/30 bg-destructive/10 backdrop-blur-sm shadow-float custom-scrollbar">
       <div className="flex items-start gap-3 p-3">
         <div className="mt-0.5 rounded-full bg-destructive/15 p-1.5">
           <MapPinOff className="h-4 w-4 text-destructive" />
@@ -91,7 +91,7 @@ export function LocationPermissionBanner({ onRetry, onDismiss }: Props) {
             <div className="mt-3 space-y-3 rounded-lg bg-white/70 p-3">
               {STEPS.map((b) => (
                 <div key={b.browser}>
-                  <p className="text-[11px] font-bold uppercase tracking-wide text-stone-600">
+                  <p className="text-xs font-bold uppercase tracking-wide text-stone-600">
                     {b.browser}
                   </p>
                   <ol className="mt-1 ml-4 list-decimal text-xs text-stone-700 space-y-0.5">

@@ -82,7 +82,7 @@ export function MapSearchOverlay({ location, onPlaceSelected }: MapSearchOverlay
           e.preventDefault();
           runSearch(searchQuery);
         }}
-        className="flex items-center gap-2 rounded-full bg-white px-3 py-2 shadow-card-md pointer-events-auto"
+        className="flex items-center gap-2 rounded-full bg-white px-3 py-0.5 shadow-card-md pointer-events-auto focus-within:ring-2 focus-within:ring-terracotta/60"
       >
         <Search size={16} className="text-stone-500 shrink-0" />
         <input
@@ -102,7 +102,7 @@ export function MapSearchOverlay({ location, onPlaceSelected }: MapSearchOverlay
             if (searchResults.length > 0) setShowResults(true);
           }}
           placeholder="Search places, temples, hotels..."
-          className="flex-1 bg-transparent text-sm text-stone-800 placeholder:text-stone-500 outline-none"
+          className="min-h-11 flex-1 bg-transparent text-base text-stone-800 placeholder:text-stone-500 outline-none"
         />
         {searchLoading && <Loader2 size={14} className="animate-spin text-stone-500" />}
         {searchQuery && !searchLoading && (

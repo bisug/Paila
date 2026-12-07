@@ -96,13 +96,13 @@ function PlacePill({
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <p className="text-sm font-semibold text-stone-900 line-clamp-1">{p.name}</p>
-          <span className="text-[11px] font-bold text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-full shrink-0">
+          <span className="text-xs font-bold text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-full shrink-0">
             {d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1)} km`}
           </span>
         </div>
-        {p.address && <p className="text-[11px] text-stone-500 line-clamp-1">{p.address}</p>}
+        {p.address && <p className="text-xs text-stone-500 line-clamp-1">{p.address}</p>}
         {p.rating != null && (
-          <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-stone-600">
+          <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-stone-600">
             <Star size={10} className="fill-amber-400 stroke-amber-400" />
             <span className="font-semibold">{p.rating.toFixed(1)}</span>
             {p.userRatingCount != null && (
@@ -228,7 +228,7 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
       <div className="rounded-2xl bg-linear-to-br from-pine to-pine/80 text-white p-5 shadow-card">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-white/70 mb-1">
+            <p className="text-xs font-bold uppercase tracking-widest text-white/70 mb-1">
               Exploring
             </p>
             <h2 className="text-2xl font-bold leading-tight">{place.name}</h2>
@@ -300,13 +300,13 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
       {ctx && (
         <Card>
           <SectionHeader icon={LanguagesIcon} label="Culture & Languages" />
-          <p className="text-sm text-stone-700 mb-3">{ctx.culture}</p>
+          <p className="text-base leading-relaxed text-stone-700 mb-3">{ctx.culture}</p>
           {ctx.languages.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {ctx.languages.map((l) => (
                 <span
                   key={l}
-                  className="text-[11px] font-semibold bg-violet-50 text-violet-700 border border-violet-100 px-2 py-0.5 rounded-full"
+                  className="text-xs font-semibold bg-pine-tint text-pine border border-pine/20 px-2 py-0.5 rounded-full"
                 >
                   {l}
                 </span>
@@ -324,14 +324,14 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
             {ctx.food.map((f) => (
               <span
                 key={f}
-                className="text-[11px] font-semibold bg-orange-50 text-orange-700 border border-orange-100 px-2.5 py-1 rounded-full"
+                className="text-xs font-semibold bg-terracotta-tint text-terracotta border border-terracotta/20 px-2.5 py-1 rounded-full"
               >
                 {f}
               </span>
             ))}
           </div>
           {ctx.funFact && (
-            <p className="mt-3 text-[12px] text-stone-500 italic flex items-start gap-1.5">
+            <p className="mt-3 text-xs text-stone-500 italic flex items-start gap-1.5">
               <Sparkles size={12} className="text-amber-500 mt-0.5 shrink-0" />
               {ctx.funFact}
             </p>
@@ -392,7 +392,7 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
                 className="flex items-start gap-3 rounded-xl bg-stone-50 border border-stone-100 p-2.5"
               >
                 <div className="shrink-0 w-12 text-center rounded-lg bg-terracotta/10 text-terracotta py-1">
-                  <p className="text-[9px] font-bold uppercase">
+                  <p className="text-xs font-bold uppercase">
                     {fmtEventDate(e.date).split(" ")[0]}
                   </p>
                   <p className="text-sm font-bold leading-none">
@@ -401,7 +401,7 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-stone-900 line-clamp-1">{e.title}</p>
-                  <p className="text-[11px] text-stone-500 line-clamp-1">
+                  <p className="text-xs text-stone-500 line-clamp-1">
                     {e.place} ·{" "}
                     {e.distance < 1
                       ? `${Math.round(e.distance * 1000)} m`
@@ -428,11 +428,16 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
               key={tip.id}
               className="snap-start relative min-w-[200px] w-[200px] h-[120px] rounded-xl overflow-hidden shrink-0 border border-stone-100"
             >
-              <img src={tip.image} alt={tip.title} className="object-cover w-full h-full" />
+              <img
+                src={tip.image}
+                alt={tip.title}
+                loading="lazy"
+                className="object-cover w-full h-full"
+              />
               <div className="absolute inset-0 bg-linear-to-t from-stone-900/90 via-stone-900/40 to-transparent" />
               <div className="absolute bottom-0 left-0 p-2.5">
                 <h4 className="text-xs font-bold text-white">{tip.title}</h4>
-                <p className="text-[11px] text-white/80 leading-tight mt-0.5">{tip.desc}</p>
+                <p className="text-xs text-white/80 leading-tight mt-0.5">{tip.desc}</p>
               </div>
             </div>
           ))}

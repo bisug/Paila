@@ -453,27 +453,27 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
   }, [location, compassTarget]);
 
   return (
-    <div className="min-h-screen bg-parchment pt-4 pb-8 md:py-8">
+    <div className="min-h-dvh bg-parchment pt-4 pb-28 md:py-8">
       <div className="md:flex md:gap-6 md:px-8">
         <div className="md:w-2/3">
           <div className="mx-4 md:mx-0 overflow-hidden rounded-card bg-white shadow-card-md">
             <div className="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-stone-100">
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-pine mb-0.5 break-words">
+                <p className="text-xs font-bold uppercase tracking-widest text-pine mb-0.5 break-words">
                   {viewMode === "journey" ? "Mock Journey" : "My Checkpoints"}
                 </p>
-                <h2 className="text-lg font-bold text-stone-900 break-words">
+                <h1 className="text-lg font-bold text-stone-900 break-words">
                   {viewMode === "journey" ? journeyTitle : "Saved Places"}
-                </h2>
+                </h1>
                 {viewMode === "journey" && (
-                  <p className="text-[11px] text-stone-500 mt-0.5 break-words">{journeySubtitle}</p>
+                  <p className="text-xs text-stone-500 mt-0.5 break-words">{journeySubtitle}</p>
                 )}
               </div>
               <div className="flex items-center gap-1 shrink-0 rounded-full bg-stone-100 p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode("journey")}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-2 min-h-[44px] text-[11px] font-bold transition-colors ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-2 min-h-[44px] text-xs font-bold transition-colors ${
                     viewMode === "journey"
                       ? "bg-white text-terracotta shadow-sm"
                       : "text-stone-500 hover:text-stone-800"
@@ -486,7 +486,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                 <button
                   type="button"
                   onClick={() => setViewMode("pins")}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-2 min-h-[44px] text-[11px] font-bold transition-colors ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-2 min-h-[44px] text-xs font-bold transition-colors ${
                     viewMode === "pins"
                       ? "bg-white text-terracotta shadow-sm"
                       : "text-stone-500 hover:text-stone-800"
@@ -581,11 +581,21 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                             anchor="center"
                             onClick={() => pickStage(s)}
                           >
-                            <NumberedPin
-                              n={s.order}
-                              color={active ? terracotta : visited ? terracotta : pine}
-                              scale={active ? 7.5 : 6}
-                            />
+                            <button
+                              type="button"
+                              aria-label={`Checkpoint ${s.order}: ${s.name}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                pickStage(s);
+                              }}
+                              className="grid h-11 w-11 cursor-pointer place-items-center rounded-full"
+                            >
+                              <NumberedPin
+                                n={s.order}
+                                color={active ? terracotta : visited ? terracotta : pine}
+                                scale={active ? 7.5 : 6}
+                              />
+                            </button>
                           </Marker>
                         );
                       })}
@@ -599,10 +609,20 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                           anchor="center"
                           onClick={() => pickCheckpoint(c)}
                         >
-                          <CirclePin
-                            color={activeCheckpointId === c.id ? terracotta : pine}
-                            scale={activeCheckpointId === c.id ? 6.5 : 5}
-                          />
+                          <button
+                            type="button"
+                            aria-label={`Saved place: ${c.name}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              pickCheckpoint(c);
+                            }}
+                            className="grid h-11 w-11 cursor-pointer place-items-center rounded-full"
+                          >
+                            <CirclePin
+                              color={activeCheckpointId === c.id ? terracotta : pine}
+                              scale={activeCheckpointId === c.id ? 6.5 : 5}
+                            />
+                          </button>
                         </Marker>
                       ))}
 
@@ -641,60 +661,62 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
 
                   {tapMode && !pendingTap && (
                     <div className="absolute top-20 left-3 z-20 pointer-events-none">
-                      <p className="rounded-full bg-terracotta/95 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 inline-flex items-center gap-1.5 shadow-card-md pointer-events-auto">
+                      <p className="rounded-full bg-terracotta/95 text-white text-xs font-bold uppercase tracking-wider px-3 py-1.5 inline-flex items-center gap-1.5 shadow-card-md pointer-events-auto">
                         <Crosshair size={12} /> Tap map to drop pin
                       </p>
                     </div>
                   )}
 
-                  {/* Demo Control Overlay */}
-                  <div className="absolute bottom-4 left-3 z-20">
-                    <button
-                      type="button"
-                      onClick={() => setShowDemoMenu(!showDemoMenu)}
-                      className="flex items-center gap-1.5 rounded-full bg-stone-900 text-white text-[11px] font-bold px-3 min-h-[44px] shadow-card-md hover:bg-stone-800 transition-colors"
-                    >
-                      Demo Navigation
-                    </button>
-                    {showDemoMenu && (
-                      <div className="mt-2 w-56 rounded-2xl bg-white shadow-card-md border border-stone-100 overflow-hidden flex flex-col">
-                        <div className="bg-stone-100 px-3 py-2 border-b border-stone-200 flex justify-between items-center">
-                          <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider">
-                            Teleport & Visit
-                          </span>
-                          <button
-                            onClick={() => {
-                              resetVisits();
-                              toast.success("Visits reset");
-                            }}
-                            className="text-[11px] text-terracotta hover:underline font-bold"
-                          >
-                            Reset
-                          </button>
-                        </div>
-                        <div className="max-h-56 overflow-y-auto p-1.5 space-y-1">
-                          {journeyStages.map((stage) => (
+                  {/* Demo Control Overlay — dev only: simulated visits must not ship to production */}
+                  {process.env.NODE_ENV === "development" && (
+                    <div className="absolute bottom-4 left-3 z-20">
+                      <button
+                        type="button"
+                        onClick={() => setShowDemoMenu(!showDemoMenu)}
+                        className="flex items-center gap-1.5 rounded-full bg-stone-900 text-white text-xs font-bold px-3 min-h-[44px] shadow-card-md hover:bg-stone-800 transition-colors"
+                      >
+                        Demo Navigation
+                      </button>
+                      {showDemoMenu && (
+                        <div className="mt-2 w-56 rounded-2xl bg-white shadow-card-md border border-stone-100 overflow-hidden flex flex-col">
+                          <div className="bg-stone-100 px-3 py-2 border-b border-stone-200 flex justify-between items-center">
+                            <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">
+                              Teleport & Visit
+                            </span>
                             <button
-                              key={stage.id}
-                              type="button"
                               onClick={() => {
-                                simulateLocation(stage.lat, stage.lng);
-                                if (stage.spotId) {
-                                  markVisited(stage.spotId);
-                                  toast.success(`Visited ${stage.name}`);
-                                }
-                                mapRef.current?.flyTo({ center: [stage.lng, stage.lat] });
-                                setShowDemoMenu(false);
+                                resetVisits();
+                                toast.success("Visits reset");
                               }}
-                              className="w-full text-left px-2.5 py-2 rounded-md hover:bg-stone-50 text-xs font-semibold text-stone-700 truncate"
+                              className="text-xs text-terracotta hover:underline font-bold"
                             >
-                              {stage.name}
+                              Reset
                             </button>
-                          ))}
+                          </div>
+                          <div className="max-h-56 overflow-y-auto p-1.5 space-y-1">
+                            {journeyStages.map((stage) => (
+                              <button
+                                key={stage.id}
+                                type="button"
+                                onClick={() => {
+                                  simulateLocation(stage.lat, stage.lng);
+                                  if (stage.spotId) {
+                                    markVisited(stage.spotId);
+                                    toast.success(`Visited ${stage.name}`);
+                                  }
+                                  mapRef.current?.flyTo({ center: [stage.lng, stage.lat] });
+                                  setShowDemoMenu(false);
+                                }}
+                                className="w-full min-h-11 text-left px-2.5 py-2 rounded-md hover:bg-stone-50 text-xs font-semibold text-stone-700 truncate"
+                              >
+                                {stage.name}
+                              </button>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* Compass badge */}
                   {compass && (
@@ -704,7 +726,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                         className="text-pine"
                         style={{ transform: `rotate(${compass.deg}deg)` }}
                       />
-                      <span className="text-[11px] font-bold text-stone-800">{compass.dir}</span>
+                      <span className="text-xs font-bold text-stone-800">{compass.dir}</span>
                     </div>
                   )}
 
@@ -832,7 +854,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                       className="flex items-center gap-3 flex-1 min-w-0 text-left"
                     >
                       <span
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                           activeCheckpointId === c.id
                             ? "bg-terracotta text-white"
                             : "bg-stone-100 text-stone-500"
