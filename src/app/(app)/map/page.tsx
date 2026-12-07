@@ -1,8 +1,7 @@
 "use client";
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 function MapPageFallback() {
   return (
@@ -21,12 +20,7 @@ const FootprintMap = dynamic(
 function MapPageContent() {
   const searchParams = useSearchParams();
   const view = searchParams.get("view");
-  const [queryClient] = useState(() => new QueryClient());
-  return (
-    <QueryClientProvider client={queryClient}>
-      <FootprintMap defaultView={view === "journey" ? "journey" : "pins"} />
-    </QueryClientProvider>
-  );
+  return <FootprintMap defaultView={view === "journey" ? "journey" : "pins"} />;
 }
 
 export default function MapPage() {

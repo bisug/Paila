@@ -17,7 +17,7 @@ import { pine, terracotta } from "@/lib/data/colors";
 import { useGeolocationTracker } from "@/hooks/use-geolocation";
 import { listCheckpoints, addCheckpoint, removeCheckpoint } from "@/lib/checkpoints";
 import { reverseGeocode } from "@/lib/actions/geocode";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { queryClient, useMutation, useQuery } from "@/hooks/use-query";
 import { PlaceDetailPanel, type FocusedPlace } from "@/components/views/map/PlaceDetailPanel";
 import { LocationPermissionBanner } from "@/components/views/map/LocationPermissionBanner";
 import { MapSearchOverlay, type PlaceResult } from "@/components/views/map/MapSearchOverlay";
@@ -139,7 +139,6 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
   const addCheckpointFn = addCheckpoint;
   const removeCheckpointFn = removeCheckpoint;
   const reverseGeocodeFn = reverseGeocode;
-  const queryClient = useQueryClient();
 
   const mapLoadError: string | null = null;
 

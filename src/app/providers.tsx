@@ -39,8 +39,6 @@ function LangSync() {
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  // React Query is only used by the map subtree; its QueryClientProvider
-  // lives in (app)/map/page.tsx so other routes don't ship the library.
   return (
     <>
       <AuthSync />

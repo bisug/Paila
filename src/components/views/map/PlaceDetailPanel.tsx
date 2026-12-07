@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { queryClient, useMutation, useQuery } from "@/hooks/use-query";
 import {
   Mountain,
   Languages as LanguagesIcon,
@@ -120,7 +120,6 @@ export function PlaceDetailPanel({ place }: { place: FocusedPlace }) {
   const getNearbyPlacesFn = getNearbyPlaces;
   const addCheckpointFn = addCheckpoint;
   const removeCheckpointFn = removeCheckpoint;
-  const queryClient = useQueryClient();
 
   // Quantize coords to ~1km to keep cache stable on minor pans
   const keyLat = place.lat.toFixed(2);
