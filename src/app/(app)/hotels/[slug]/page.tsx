@@ -1,15 +1,17 @@
-"use client";
-
-import { useParams } from "next/navigation";
 import Link from "next/link";
 import { HotelDetail } from "@/components/views/HotelDetail";
-import { getHotel } from "@/lib/hotels";
+import { getHotel, hotels } from "@/lib/hotels";
 
-export default function HotelDetailPage() {
-  const params = useParams();
-  const slug = params.slug as string;
+export function generateStaticParams() {
+  return hotels.map((hotel) => ({ slug: hotel.slug }));
+}
 
-  if (!slug) return null;
+export default async function HotelDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const hotel = getHotel(slug);
 
   if (!hotel) {
