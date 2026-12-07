@@ -13,7 +13,7 @@ export default function SuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen grid place-items-center">
+        <div className="min-h-dvh grid place-items-center">
           <Loader2 className="animate-spin text-stone-500" />
         </div>
       }
@@ -66,7 +66,7 @@ function SuccessContent() {
 
   if (error) {
     return (
-      <div className="min-h-screen grid place-items-center px-4 text-center">
+      <div className="min-h-dvh grid place-items-center px-4 text-center">
         <div>
           <p className="text-stone-600">{error}</p>
           <Link
@@ -83,7 +83,7 @@ function SuccessContent() {
   if (!booking) {
     if (loaded) {
       return (
-        <div className="min-h-screen grid place-items-center px-4 text-center">
+        <div className="min-h-dvh grid place-items-center px-4 text-center">
           <div>
             <p className="text-stone-600">We couldn't find that booking.</p>
             <Link
@@ -97,7 +97,7 @@ function SuccessContent() {
       );
     }
     return (
-      <div className="min-h-screen grid place-items-center">
+      <div className="min-h-dvh grid place-items-center">
         <Loader2 className="animate-spin text-stone-500" />
       </div>
     );
@@ -106,12 +106,12 @@ function SuccessContent() {
   const confirmed = booking.status === "confirmed";
 
   return (
-    <div className="min-h-screen bg-stone-50 px-4 pt-8 pb-20">
+    <div className="min-h-dvh bg-stone-50 px-4 pt-8 pb-20">
       <div className="mx-auto max-w-md text-center">
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-pine/10 text-pine">
           <CheckCircle2 size={36} />
         </div>
-        <h1 className="mt-5 text-2xl font-bold text-stone-900">
+        <h1 className="mt-5 text-h1 font-bold text-stone-900">
           {confirmed ? "Booking confirmed" : "Booking requested"}
         </h1>
         <p className="mt-2 text-sm text-stone-500">
@@ -125,11 +125,12 @@ function SuccessContent() {
             <img
               src={booking.hotel_image}
               alt={booking.hotel_name}
+              loading="lazy"
               className="h-32 w-full object-cover"
             />
           )}
           <div className="p-4 space-y-2">
-            <h2 className="font-bold text-stone-900">{booking.hotel_name}</h2>
+            <h2 className="text-lg font-bold text-stone-900">{booking.hotel_name}</h2>
             <p className="flex items-center gap-1 text-xs text-stone-500">
               <MapPin size={12} /> {booking.hotel_location}
             </p>

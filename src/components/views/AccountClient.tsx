@@ -81,7 +81,7 @@ export function AccountClient({ user }: { user: User }) {
   }
 
   return (
-    <div className="min-h-screen bg-background px-4 md:px-8 pt-5 pb-28 md:py-8">
+    <div className="min-h-dvh bg-background px-4 md:px-8 pt-5 pb-28 md:py-8">
       {/* Back button */}
       <Link
         href="/profile"
@@ -97,7 +97,7 @@ export function AccountClient({ user }: { user: User }) {
           {meta.avatar_url ? (
             <img
               src={meta.avatar_url}
-              alt="Profile"
+              alt=""
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : (
@@ -244,7 +244,7 @@ export function AccountClient({ user }: { user: User }) {
                     role="radio"
                     aria-checked={gender === "male"}
                     onClick={() => setGender("male")}
-                    className={`rounded-md py-2 text-xs font-bold transition ${gender === "male" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"}`}
+                    className={`min-h-11 rounded-md py-2 text-xs font-bold transition ${gender === "male" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"}`}
                   >
                     Male
                   </button>
@@ -253,7 +253,7 @@ export function AccountClient({ user }: { user: User }) {
                     role="radio"
                     aria-checked={gender === "female"}
                     onClick={() => setGender("female")}
-                    className={`rounded-md py-2 text-xs font-bold transition ${gender === "female" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"}`}
+                    className={`min-h-11 rounded-md py-2 text-xs font-bold transition ${gender === "female" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"}`}
                   >
                     Female
                   </button>
@@ -264,14 +264,14 @@ export function AccountClient({ user }: { user: User }) {
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}
-                  className="flex-1 py-2.5 rounded-lg border border-border text-sm font-semibold text-muted-foreground flex items-center justify-center gap-2"
+                  className="flex min-h-11 flex-1 items-center justify-center gap-2 py-2.5 rounded-lg border border-border text-sm font-semibold text-muted-foreground"
                 >
                   <X size={16} /> Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 py-2.5 rounded-lg bg-terracotta text-white text-sm font-semibold flex items-center justify-center gap-2 hover:bg-terracotta/90 disabled:opacity-70"
+                  className="flex min-h-11 flex-1 items-center justify-center gap-2 py-2.5 rounded-lg bg-terracotta text-white text-sm font-semibold hover:bg-terracotta/90 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Check size={16} /> {saving ? "Saving..." : "Save"}
                 </button>
@@ -287,7 +287,7 @@ export function AccountClient({ user }: { user: User }) {
                   <Mail size={16} className="text-muted-foreground" />
                 </div>
                 <div>
-                  <p className="text-[11px] text-muted-foreground font-medium">Contact info</p>
+                  <p className="text-xs text-muted-foreground font-medium">Contact info</p>
                   <p className="text-sm font-semibold text-foreground">
                     {user.email || user.phone}
                   </p>
@@ -300,7 +300,7 @@ export function AccountClient({ user }: { user: User }) {
                   <Mountain size={16} className="text-muted-foreground" />
                 </div>
                 <div>
-                  <p className="text-[11px] text-muted-foreground font-medium">Traveller since</p>
+                  <p className="text-xs text-muted-foreground font-medium">Traveller since</p>
                   <p className="text-sm font-semibold text-foreground">
                     {new Date(user.created_at).toLocaleDateString("en-US", {
                       year: "numeric",
@@ -343,7 +343,7 @@ export function AccountClient({ user }: { user: User }) {
                 <Trophy size={24} className="text-white" />
               </div>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-white/60 mb-0.5">
+                <p className="text-xs font-bold uppercase tracking-widest text-white/60 mb-0.5">
                   Highest Achievement
                 </p>
                 <p className="text-base font-bold text-white">Annapurna Guardian</p>

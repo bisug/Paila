@@ -159,7 +159,7 @@ export default function GuidesIndex() {
           <BookmarkCheck size={12} />
           Saved
           <span
-            className={`px-1.5 py-0.5 rounded-md text-[11px] ${
+            className={`px-1.5 py-0.5 rounded-md text-xs ${
               showSavedOnly ? "bg-white/20" : "bg-stone-100 text-stone-500"
             }`}
           >
@@ -204,7 +204,12 @@ export default function GuidesIndex() {
                   className="flex items-center gap-3 min-w-0 flex-1 group"
                   aria-label={`View ${g.name}'s profile`}
                 >
-                  <img src={g.image} alt={g.name} className="h-11 w-11 rounded-full object-cover" />
+                  <img
+                    src={g.image}
+                    alt={g.name}
+                    loading="lazy"
+                    className="h-11 w-11 rounded-full object-cover"
+                  />
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-stone-900 truncate group-hover:text-terracotta transition-colors">
                       {g.name}
@@ -213,18 +218,18 @@ export default function GuidesIndex() {
                       <MapPin size={11} aria-hidden="true" />
                       {g.place}
                     </p>
-                    <p className="text-[11px] text-stone-500 truncate mt-0.5">{g.specialty}</p>
+                    <p className="text-xs text-stone-500 truncate mt-0.5">{g.specialty}</p>
                   </div>
                 </Link>
                 <div className="flex flex-col items-end gap-1 shrink-0">
                   {g.verified && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-pine-tint text-pine border border-pine/20">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-pine-tint text-pine border border-pine/20">
                       <BadgeCheck size={10} />
                       Verified
                     </span>
                   )}
                   <span
-                    className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border ${
+                    className={`inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full border ${
                       g.available
                         ? "bg-pine-tint text-pine border-pine/20"
                         : "bg-stone-100 text-stone-500 border-stone-200"
@@ -277,7 +282,7 @@ export default function GuidesIndex() {
                     </p>
                   </div>
                 </Link>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-pine-tint text-pine border border-pine/20">
+                <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-pine-tint text-pine border border-pine/20">
                   <BadgeCheck size={10} />
                   Verified
                 </span>

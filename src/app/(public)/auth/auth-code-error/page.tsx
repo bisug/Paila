@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function AuthCodeError() {
   return (
-    <div className="flex min-h-screen items-center justify-center p-4 bg-stone-100">
+    <div className="flex min-h-dvh items-center justify-center p-4 bg-stone-100">
       <div className="w-full max-w-md rounded-modal bg-white p-8 shadow-tactile border border-stone-100 text-center">
         <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-red-50">
           <span className="text-3xl" role="img" aria-label="Warning">

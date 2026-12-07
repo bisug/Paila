@@ -23,7 +23,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { useUserRoles } from "@/hooks/use-user-roles";
 import { RoleBadge } from "@/components/layout/RoleBadge";
 import { RoleSwitcher } from "@/components/layout/RoleSwitcher";
-import { PermitQrModal } from "@/components/modals/PermitQrModal";
+import dynamic from "next/dynamic";
+
+const PermitQrModal = dynamic(
+  () => import("@/components/modals/PermitQrModal").then((m) => m.PermitQrModal),
+  { ssr: false },
+);
 import { SEED_PERMITS, type TrekkingPermit } from "@/lib/permits";
 
 export default function ProfileMenu() {
@@ -78,19 +83,36 @@ export default function ProfileMenu() {
 
   if (rolesLoading) {
     return (
-      <div className="min-h-screen grid place-items-center">
-        <Loader2 className="animate-spin text-muted-foreground" />
+      <div className="min-h-dvh grid place-items-center">
+        <span role="status" aria-label="Loading profile" className="grid place-items-center">
+          <Loader2 className="animate-spin text-muted-foreground" aria-hidden="true" />
+        </span>
       </div>
     );
   }
-  if (!user) return null;
+  if (!user) {
+    return (
+      <div className="min-h-dvh bg-background px-4 pt-16 pb-28 md:mx-auto md:max-w-2xl">
+        <h1 className="text-h1 font-bold text-foreground">Profile</h1>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          Sign in to see your profile, permits, and bookings.
+        </p>
+        <Link
+          href="/login?next=/profile"
+          className="mt-6 inline-flex min-h-11 items-center rounded-xl bg-primary px-5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          Sign in
+        </Link>
+      </div>
+    );
+  }
 
   const identifier = user.email || user.phone || "Traveller";
   const meta = user.user_metadata || {};
   const isProfileIncomplete = !meta.first_name;
 
   return (
-    <div className="min-h-screen bg-background px-4 pt-5 pb-28 md:max-w-2xl md:mx-auto">
+    <div className="min-h-dvh bg-background px-4 pt-5 pb-28 md:max-w-2xl md:mx-auto">
       {selectedPermit && (
         <PermitQrModal permit={selectedPermit} open onClose={() => setSelectedPermit(null)} />
       )}
@@ -129,10 +151,10 @@ export default function ProfileMenu() {
         {/* ── Host Portal Section ────────────────────────────── */}
         {isHost && (
           <div>
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3 ml-2 flex items-center justify-between">
+            <h2 className="text-sm font-bold text-foreground mb-3 ml-2 flex items-center justify-between">
               <span>Host Management</span>
               {pendingHostBookingsCount > 0 && (
-                <span className="text-terracotta text-[10px] font-bold">
+                <span className="text-terracotta text-xs font-bold">
                   {pendingHostBookingsCount} action required
                 </span>
               )}
@@ -149,7 +171,7 @@ export default function ProfileMenu() {
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-bold text-foreground">Host Reservations</p>
                     {pendingHostBookingsCount > 0 && (
-                      <span className="rounded-full bg-terracotta text-white text-[10px] font-extrabold px-1.5 py-0.2">
+                      <span className="rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.2">
                         {pendingHostBookingsCount} pending
                       </span>
                     )}
@@ -167,9 +189,7 @@ export default function ProfileMenu() {
         {/* ── Guide Center Section ────────────────────────────── */}
         {isGuide && (
           <div>
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3 ml-2">
-              Guide Center
-            </h2>
+            <h2 className="text-sm font-bold text-foreground mb-3 ml-2">Guide Center</h2>
             <div className="rounded-card bg-card border border-border shadow-card overflow-hidden">
               <Link
                 href="/guide/verify"
@@ -183,7 +203,7 @@ export default function ProfileMenu() {
                     <p className="text-sm font-bold text-foreground">Verification & License</p>
                     {verificationStatus && (
                       <span
-                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${
+                        className={`text-xs font-bold uppercase px-2 py-0.5 rounded-full border ${
                           verificationStatus === "approved"
                             ? "bg-pine/10 text-pine border-pine/30"
                             : verificationStatus === "pending"
@@ -208,9 +228,7 @@ export default function ProfileMenu() {
         {/* ── Verifier Tools Section ────────────────────────────── */}
         {isVerifier && (
           <div>
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3 ml-2">
-              Checkpoint Tools
-            </h2>
+            <h2 className="text-sm font-bold text-foreground mb-3 ml-2">Checkpoint Tools</h2>
             <div className="rounded-card bg-card border border-border shadow-card overflow-hidden">
               <Link
                 href="/scan"
@@ -234,9 +252,7 @@ export default function ProfileMenu() {
         {/* ── Admin Oversight Section ─────────────────────────── */}
         {isAdmin && (
           <div>
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3 ml-2">
-              Platform Administration
-            </h2>
+            <h2 className="text-sm font-bold text-foreground mb-3 ml-2">Platform Administration</h2>
             <div className="rounded-card bg-card border border-border shadow-card overflow-hidden">
               <Link
                 href="/admin/guides"
@@ -251,7 +267,7 @@ export default function ProfileMenu() {
                       Guide Reviews & Verification
                     </p>
                     {pendingGuideReviewsCount > 0 && (
-                      <span className="rounded-full bg-terracotta text-white text-[10px] font-extrabold px-1.5 py-0.2">
+                      <span className="rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.2">
                         {pendingGuideReviewsCount} pending
                       </span>
                     )}
@@ -268,9 +284,7 @@ export default function ProfileMenu() {
 
         {/* ── General Account Section ─────────────────────────── */}
         <div>
-          <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3 ml-2">
-            Account & Trips
-          </h2>
+          <h2 className="text-sm font-bold text-foreground mb-3 ml-2">Account & Trips</h2>
           <div className="rounded-card bg-card border border-border shadow-card overflow-hidden">
             <Link
               href="/profile/account"
@@ -298,7 +312,7 @@ export default function ProfileMenu() {
               <div className="flex-1">
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-bold text-foreground">Digital Permits (TIMS / ACAP)</p>
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-pine/10 text-pine border border-pine/30">
+                  <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-full bg-pine/10 text-pine border border-pine/30">
                     Offline Valid
                   </span>
                 </div>
@@ -335,7 +349,7 @@ export default function ProfileMenu() {
                 </p>
               </div>
               {unread > 0 && (
-                <span className="rounded-full bg-terracotta text-white text-[11px] font-bold px-2 py-0.5">
+                <span className="rounded-full bg-terracotta text-white text-xs font-bold px-2 py-0.5">
                   {unread}
                 </span>
               )}
@@ -359,9 +373,7 @@ export default function ProfileMenu() {
 
         {/* ── Resources Section ──────────────────────────────── */}
         <div>
-          <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3 ml-2">
-            Safety & Offline
-          </h2>
+          <h2 className="text-sm font-bold text-foreground mb-3 ml-2">Safety & Offline</h2>
           <div className="rounded-card bg-card border border-border shadow-card overflow-hidden">
             <div className="flex items-start gap-3 p-4 border-b border-border">
               <div className="h-10 w-10 rounded-xl bg-muted text-muted-foreground grid place-items-center shrink-0">

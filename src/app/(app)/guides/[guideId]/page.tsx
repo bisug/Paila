@@ -26,6 +26,7 @@ type VerifiedRow = {
   id: string;
   full_name: string;
   place: string;
+  phone: string;
 };
 
 export default function GuideProfile() {
@@ -45,7 +46,7 @@ export default function GuideProfile() {
     (async () => {
       const { data } = await supabase
         .from("guide_verifications")
-        .select("id,full_name,place")
+        .select("id,full_name,place,phone")
         .eq("id", guideId)
         .eq("status", "approved")
         .maybeSingle();
@@ -82,6 +83,12 @@ export default function GuideProfile() {
   const place = mock?.place ?? verified!.place;
   const image = mock?.image;
   const initial = name?.[0]?.toUpperCase() ?? "G";
+  const phone = mock?.phone ?? verified?.phone;
+  const phoneDigits = phone?.replace(/\D/g, "") ?? "";
+  const waText = encodeURIComponent(
+    `Namaste ${name}, I found you on Paila and would like to ask about a guided tour around ${place}.`,
+  );
+  const waHref = `https://wa.me/${phoneDigits}?text=${waText}`;
 
   return (
     <div className="px-4 md:px-6 py-5">
@@ -107,7 +114,7 @@ export default function GuideProfile() {
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <h1 className="text-xl font-bold text-stone-900 truncate">{name}</h1>
+                <h1 className="text-h1 font-bold text-stone-900 truncate">{name}</h1>
                 <p className="text-xs text-stone-500 flex items-center gap-1 mt-0.5">
                   <MapPin size={11} aria-hidden="true" />
                   {place}
@@ -128,7 +135,7 @@ export default function GuideProfile() {
               </button>
             </div>
             <div className="flex flex-wrap items-center gap-2 mt-2">
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-pine-tint text-pine border border-pine/20">
+              <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-pine-tint text-pine border border-pine/20">
                 <BadgeCheck size={10} />
                 Verified
               </span>
@@ -144,7 +151,9 @@ export default function GuideProfile() {
         </div>
 
         {mock?.specialty && (
-          <p className="text-sm text-stone-700 mt-4 leading-relaxed">{mock.specialty}</p>
+          <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-stone-700">
+            {mock.specialty}
+          </p>
         )}
 
         {mock && (
@@ -193,7 +202,7 @@ export default function GuideProfile() {
         {mock && (
           <div className="grid grid-cols-2 gap-3 mt-5">
             <div className="rounded-2xl border border-stone-200 p-3">
-              <p className="text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
+              <p className="text-xs uppercase tracking-wider text-stone-500 font-semibold">
                 Experience
               </p>
               <p className="text-sm font-bold text-stone-900 mt-0.5">
@@ -201,7 +210,7 @@ export default function GuideProfile() {
               </p>
             </div>
             <div className="rounded-2xl border border-stone-200 p-3">
-              <p className="text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
+              <p className="text-xs uppercase tracking-wider text-stone-500 font-semibold">
                 Day rate
               </p>
               <p className="text-sm font-bold text-stone-900 mt-0.5 flex items-center gap-1">
@@ -210,7 +219,7 @@ export default function GuideProfile() {
               </p>
             </div>
             <div className="rounded-2xl border border-stone-200 p-3 col-span-2">
-              <p className="text-[11px] uppercase tracking-wider text-stone-500 font-semibold flex items-center gap-1">
+              <p className="text-xs uppercase tracking-wider text-stone-500 font-semibold flex items-center gap-1">
                 <Languages size={11} />
                 Languages
               </p>
@@ -221,27 +230,28 @@ export default function GuideProfile() {
           </div>
         )}
 
-        <div className="flex gap-2 mt-5">
-          {mock?.phone && (
+        {phone && (
+          <div className="flex gap-2 mt-5">
             <a
-              href={`tel:${mock.phone}`}
+              href={`tel:${phone}`}
+              aria-label={`Call ${name}`}
               className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta/90 focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
             >
               <Phone size={14} />
               Call
             </a>
-          )}
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            title="Messaging isn't available yet"
-            className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-xl bg-pine text-white text-sm font-semibold opacity-50 cursor-not-allowed focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2"
-          >
-            <MessageCircle size={14} />
-            Message
-          </button>
-        </div>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Message ${name} on WhatsApp`}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-xl bg-pine text-white text-sm font-semibold hover:bg-pine/90 focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2"
+            >
+              <MessageCircle size={14} />
+              WhatsApp
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -289,12 +299,12 @@ function BookingSlotPicker({
   return (
     <div className="mt-4 rounded-2xl border border-stone-200 p-4">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-[11px] uppercase tracking-wider text-stone-500 font-semibold flex items-center gap-1">
+        <p className="text-xs uppercase tracking-wider text-stone-500 font-semibold flex items-center gap-1">
           <CalendarClock size={11} />
           Book a slot
         </p>
         {!available && (
-          <span className="text-[11px] font-semibold text-stone-500">From {nextAvailable}</span>
+          <span className="text-xs font-semibold text-stone-500">From {nextAvailable}</span>
         )}
       </div>
 

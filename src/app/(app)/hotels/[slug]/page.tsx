@@ -14,7 +14,7 @@ export default function HotelDetailPage() {
 
   if (!hotel) {
     return (
-      <div className="min-h-screen grid place-items-center px-4 text-center">
+      <div className="min-h-dvh grid place-items-center px-4 text-center">
         <div>
           <h1 className="text-xl font-bold text-foreground">Stay not found</h1>
           <Link

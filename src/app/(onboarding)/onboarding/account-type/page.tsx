@@ -83,7 +83,7 @@ export default function AccountTypePage() {
       if (selected === "guide") {
         router.push("/guide/verify");
       } else {
-        router.push("/");
+        router.push("/onboarding/interests");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save your account type.");
@@ -97,7 +97,7 @@ export default function AccountTypePage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 flex flex-col justify-center px-4 xs:px-6 py-10">
+    <main className="min-h-dvh bg-stone-50 flex flex-col justify-center px-4 xs:px-6 py-10">
       <div className="mb-8 text-center">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-card bg-terracotta shadow-float">
           <Footprints size={28} className="text-white" />
@@ -173,8 +173,11 @@ export default function AccountTypePage() {
 
         {choice === "business" && (
           <div className="rounded-card bg-white p-4 shadow-card border border-stone-100 space-y-3">
-            <label className="block text-xs font-semibold text-stone-600">Business type</label>
+            <label htmlFor="business-type" className="block text-xs font-semibold text-stone-600">
+              Business type
+            </label>
             <select
+              id="business-type"
               value={businessType}
               onChange={(e) => setBusinessType(e.target.value as BusinessType)}
               className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-sm outline-none transition-colors focus:border-terracotta focus:ring-2 focus:ring-terracotta/30"
@@ -208,6 +211,6 @@ export default function AccountTypePage() {
           </p>
         )}
       </div>
-    </div>
+    </main>
   );
 }

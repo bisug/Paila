@@ -20,7 +20,7 @@ export default function OnboardingError({
         <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-600">
           <AlertTriangle size={22} />
         </div>
-        <h2 className="text-lg font-bold text-stone-900">Something went wrong</h2>
+        <h1 className="text-lg font-bold text-stone-900">Something went wrong</h1>
         <p className="mt-2 text-sm leading-6 text-stone-500">
           We could not load this onboarding step. Try again, and if it repeats, check the network or
           service configuration.

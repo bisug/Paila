@@ -164,7 +164,7 @@ export default function GuideVerifyPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh] text-stone-500">
+      <div className="flex items-center justify-center min-h-[60dvh] text-stone-500">
         <Loader2 className="w-5 h-5 animate-spin" />
       </div>
     );
@@ -174,12 +174,12 @@ export default function GuideVerifyPage() {
     <div className="max-w-lg mx-auto px-4 py-6 pb-24">
       <Link
         href="/"
-        className="inline-flex items-center gap-1 text-sm text-stone-500 mb-4 hover:text-stone-700"
+        className="inline-flex min-h-11 items-center gap-1 text-sm text-stone-500 mb-4 hover:text-stone-700"
       >
         <ArrowLeft className="w-4 h-4" /> Back
       </Link>
 
-      <h1 className="text-2xl font-bold text-stone-900">Get verified as a guide</h1>
+      <h1 className="text-h1 font-bold text-stone-900">Get verified as a guide</h1>
       <p className="text-sm text-stone-500 mt-1">
         Upload a photo of your official Guide ID card. Verified guides show a verified tick next to
         their name.
@@ -293,7 +293,7 @@ export default function GuideVerifyPage() {
             />
           </label>
           {existing?.id_card_path && !file && (
-            <p className="mt-1 text-[11px] text-stone-500">
+            <p className="mt-1 text-xs text-stone-500">
               Current file: {existing.id_card_path.split("/").pop()}
             </p>
           )}
@@ -323,7 +323,7 @@ export default function GuideVerifyPage() {
               : "Submit for verification"}
         </button>
 
-        <p className="text-[11px] text-stone-500 text-center">
+        <p className="text-xs text-stone-500 text-center">
           Your ID image is stored privately. Only you and our reviewers can access it.
         </p>
       </form>

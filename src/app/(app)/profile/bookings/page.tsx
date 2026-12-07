@@ -147,7 +147,7 @@ export default function BookingsPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-background grid place-items-center px-4 text-center">
+      <div className="min-h-dvh bg-background grid place-items-center px-4 text-center">
         <div className="rounded-card bg-card border border-border shadow-card p-6 max-w-sm">
           <p className="text-sm font-bold text-foreground">Couldn’t load bookings</p>
           <p className="text-xs text-muted-foreground mt-1">{error}</p>
@@ -173,7 +173,7 @@ export default function BookingsPage() {
 
   if (loading && !myBookings && !hostBookings) {
     return (
-      <div className="min-h-screen bg-background grid place-items-center">
+      <div className="min-h-dvh bg-background grid place-items-center">
         <Loader2 className="animate-spin text-muted-foreground" />
       </div>
     );
@@ -189,7 +189,7 @@ export default function BookingsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-background px-4 pt-5 pb-28 md:pb-8 md:max-w-2xl md:mx-auto">
+    <div className="min-h-dvh bg-background px-4 pt-5 pb-28 md:pb-8 md:max-w-2xl md:mx-auto">
       <Link
         href="/profile"
         className="inline-flex items-center gap-1 text-sm font-medium text-stone-500 hover:text-stone-900"
@@ -198,7 +198,7 @@ export default function BookingsPage() {
       </Link>
 
       <div className="mt-3 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-stone-900 flex items-center gap-2">
+        <h1 className="text-h1 font-bold text-stone-900 flex items-center gap-2">
           {activeTab === "my" ? (
             <BookOpen className="text-terracotta" size={24} />
           ) : (
@@ -226,7 +226,7 @@ export default function BookingsPage() {
             <BookOpen size={14} />
             <span>My Trips</span>
             {(myBookings?.length ?? 0) > 0 && (
-              <span className="rounded-full bg-muted-foreground/15 text-foreground text-[10px] px-1.5 py-0.2">
+              <span className="rounded-full bg-muted-foreground/15 text-foreground text-xs px-1.5 py-0.2">
                 {myBookings?.length}
               </span>
             )}
@@ -247,7 +247,7 @@ export default function BookingsPage() {
             <Building2 size={14} className="text-pine" />
             <span>Host Reservations</span>
             {pendingHostCount > 0 && (
-              <span className="rounded-full bg-terracotta text-white text-[10px] font-extrabold px-1.5 py-0.2">
+              <span className="rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.2">
                 {pendingHostCount} pending
               </span>
             )}
@@ -320,7 +320,8 @@ export default function BookingsPage() {
                   <img
                     src={b.hotel_image}
                     alt={b.hotel_name}
-                    className="h-32 xs:h-auto xs:w-32 shrink-0 object-cover"
+                    loading="lazy"
+                    className="aspect-[4/3] h-32 w-full shrink-0 object-cover xs:h-auto xs:w-32"
                   />
                 )}
                 <div className="flex-1 p-4 flex flex-col justify-between">
@@ -333,7 +334,7 @@ export default function BookingsPage() {
                         {b.hotel_name}
                       </Link>
                       <span
-                        className={`text-[10px] font-extrabold uppercase tracking-wider rounded-full border px-2 py-0.5 shrink-0 ${statusTone(
+                        className={`text-xs font-bold uppercase tracking-wider rounded-full border px-2 py-0.5 shrink-0 ${statusTone(
                           b.status,
                         )}`}
                       >
@@ -341,14 +342,14 @@ export default function BookingsPage() {
                       </span>
                     </div>
 
-                    <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
+                    <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                       <MapPin size={12} className="shrink-0" /> {b.hotel_location}
                     </p>
-                    <p className="mt-1 flex items-center gap-1 text-[11px] text-stone-600 dark:text-stone-300">
+                    <p className="mt-1 flex items-center gap-1 text-xs text-stone-600">
                       <Calendar size={12} className="shrink-0" /> {b.check_in} → {b.check_out} ·{" "}
                       {b.nights} night{b.nights === 1 ? "" : "s"}
                     </p>
-                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-stone-600 dark:text-stone-300">
+                    <p className="mt-0.5 flex items-center gap-1 text-xs text-stone-600">
                       <Users size={12} className="shrink-0" /> {b.guests} guest
                       {b.guests === 1 ? "" : "s"}
                     </p>
@@ -356,7 +357,7 @@ export default function BookingsPage() {
 
                   <div className="mt-3 pt-2 border-t border-border/60 flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-muted-foreground block">
+                      <span className="text-xs uppercase font-bold text-muted-foreground block">
                         Total Amount
                       </span>
                       <p className="text-sm font-bold text-foreground tabular-nums">

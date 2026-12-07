@@ -6,7 +6,7 @@ import { FootprintMap } from "@/components/views/FootprintMap";
 function MapPageFallback() {
   return (
     <div className="px-4 py-6 md:px-8" aria-busy="true" aria-label="Loading map">
-      <div className="h-[min(70vh,560px)] rounded-card border border-stone-100 bg-stone-200 animate-pulse" />
+      <div className="h-[min(70dvh,560px)] rounded-card border border-stone-100 bg-stone-200 animate-pulse" />
     </div>
   );
 }

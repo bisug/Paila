@@ -91,14 +91,14 @@ export default function AdminGuidesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-dvh flex items-center justify-center">
         <Loader2 className="animate-spin" />
       </div>
     );
   }
   if (!isAdmin) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="min-h-dvh flex items-center justify-center px-4">
         <div className="text-center">
           <ShieldCheck size={40} className="mx-auto text-stone-300" />
           <h1 className="mt-3 text-lg font-bold text-stone-900">Admins only</h1>
@@ -115,16 +115,16 @@ export default function AdminGuidesPage() {
   const reviewed = subs.filter((s) => s.status !== "pending");
 
   return (
-    <div className="min-h-screen bg-stone-50 pb-12">
+    <main className="min-h-dvh bg-stone-50 pb-12">
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-white px-4 py-3 flex items-center gap-3">
         <Link
           href="/"
           aria-label="Back to home"
-          className="grid h-9 w-9 place-items-center rounded-lg text-stone-500 hover:bg-stone-100"
+          className="grid h-11 w-11 place-items-center rounded-lg text-stone-500 hover:bg-stone-100"
         >
           <ArrowLeft size={20} />
         </Link>
-        <h1 className="text-base font-bold text-stone-900">Guide verifications</h1>
+        <h1 className="text-h1 font-bold text-stone-900">Guide verifications</h1>
       </header>
 
       <div className="px-4 pt-4 space-y-4">
@@ -136,20 +136,24 @@ export default function AdminGuidesPage() {
         )}
 
         <section className="rounded-2xl bg-white p-4 border border-stone-100 shadow-card">
-          <label className="block text-xs font-semibold text-stone-600 mb-1.5">
+          <label
+            htmlFor="admin-email"
+            className="block text-xs font-semibold text-stone-600 mb-1.5"
+          >
             Admin notification email
           </label>
           <div className="flex gap-2">
             <input
+              id="admin-email"
               type="email"
               value={adminEmail}
               onChange={(e) => setAdminEmail(e.target.value)}
               placeholder="admin@example.com"
-              className="flex-1 rounded-xl border border-stone-200 px-3 py-2 text-sm"
+              className="min-w-0 flex-1 rounded-xl border border-stone-200 px-3 py-2 text-base"
             />
             <button
               onClick={saveAdminEmail}
-              className="rounded-xl bg-stone-900 px-4 py-2 text-xs font-bold text-white"
+              className="min-h-11 rounded-xl bg-stone-900 px-4 py-2 text-xs font-bold text-white"
             >
               Save
             </button>
@@ -205,7 +209,7 @@ export default function AdminGuidesPage() {
           </section>
         )}
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -250,7 +254,7 @@ function SubCard({
             <p className="text-xs text-stone-500 mt-0.5">ID: {maskTail(sub.guide_id_number)}</p>
           </div>
           <span
-            className={`text-[11px] font-bold uppercase tracking-wider rounded-full border px-2 py-0.5 ${statusColor}`}
+            className={`text-xs font-bold uppercase tracking-wider rounded-full border px-2 py-0.5 ${statusColor}`}
           >
             {sub.status}
           </span>
@@ -260,7 +264,7 @@ function SubCard({
             href={url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-6 items-center gap-1 text-xs font-semibold text-terracotta hover:underline"
+            className="inline-flex min-h-11 items-center gap-1 px-2 text-xs font-semibold text-terracotta hover:underline"
           >
             <span>View ID card</span>
             <ExternalLink size={12} />
@@ -274,24 +278,25 @@ function SubCard({
         {sub.status === "pending" && (
           <>
             <textarea
+              aria-label="Review note for this guide"
               value={note}
               onChange={(e) => onNote(e.target.value)}
               placeholder="Optional note (shown to guide on rejection)"
               rows={2}
-              className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-stone-200 px-3 py-2 text-base"
             />
             <div className="flex gap-2">
               <button
                 disabled={busy}
                 onClick={() => onDecide(sub, "approved")}
-                className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-pine px-3 py-2 text-xs font-bold text-white disabled:opacity-60"
+                className="flex-1 flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-pine px-3 py-2 text-xs font-bold text-white disabled:opacity-60"
               >
                 <Check size={14} /> Approve
               </button>
               <button
                 disabled={busy}
                 onClick={() => onDecide(sub, "rejected")}
-                className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-60"
+                className="flex-1 flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-60"
               >
                 <X size={14} /> Reject
               </button>

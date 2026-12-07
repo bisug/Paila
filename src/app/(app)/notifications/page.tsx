@@ -63,7 +63,7 @@ export default function NotificationsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 pb-12">
+    <div className="min-h-dvh bg-stone-50 pb-28 md:pb-12">
       <header className="sticky top-14 md:top-16 z-10 border-b border-stone-200 bg-white px-4 py-3 flex items-center gap-3 min-h-14">
         <Link
           href="/"
@@ -72,7 +72,7 @@ export default function NotificationsPage() {
         >
           <ArrowLeft size={20} />
         </Link>
-        <h1 className="text-base font-bold text-stone-900 flex items-center gap-2">
+        <h1 className="text-h1 font-bold text-stone-900 flex items-center gap-2">
           <Bell size={16} /> Notifications
         </h1>
       </header>
@@ -99,12 +99,19 @@ export default function NotificationsPage() {
                   className={`rounded-card p-4 border shadow-card ${n.read ? "bg-white border-stone-100" : "bg-pine-tint/40 border-pine/20"}`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-bold text-stone-900">{n.title}</h3>
-                    <span className="text-[11px] text-stone-500 whitespace-nowrap">
+                    <h2 className="text-sm font-bold text-stone-900">
+                      {!n.read && <span className="sr-only">Unread: </span>}
+                      {n.title}
+                    </h2>
+                    <span className="text-xs text-stone-500 whitespace-nowrap">
                       {new Date(n.created_at).toLocaleDateString()}
                     </span>
                   </div>
-                  {n.body && <p className="mt-1 line-clamp-3 text-xs text-stone-600">{n.body}</p>}
+                  {n.body && (
+                    <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-stone-600">
+                      {n.body}
+                    </p>
+                  )}
                 </div>
               );
               return (

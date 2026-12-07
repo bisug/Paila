@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, MapPin, Tag, Trash2, RotateCcw, CalendarDays, Search, X } from "lucide-react";
@@ -15,7 +16,7 @@ import { LOCAL_EVENTS, type LocalEvent } from "@/components/views/HomeFeed";
 type FilterMode = "all" | "category" | "location";
 
 function imageSrc(image: LocalEvent["image"]) {
-  return typeof image === "string" ? image : image.src;
+  return image;
 }
 
 export default function PreferencesPage() {
@@ -124,7 +125,7 @@ export default function PreferencesPage() {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-background pb-16">
+      <div className="min-h-dvh bg-background pb-16">
         <header className="sticky top-14 md:top-16 z-10 bg-card/95 backdrop-blur border-b border-border">
           <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
             <Link
@@ -135,22 +136,22 @@ export default function PreferencesPage() {
               <ArrowLeft size={18} />
             </Link>
             <div className="flex-1 min-w-0">
-              <h1 className="text-sm font-bold text-foreground truncate">Event preferences</h1>
-              <p className="text-[11px] text-muted-foreground truncate">
+              <h1 className="text-h1 font-bold text-foreground truncate">Event preferences</h1>
+              <p className="text-xs text-muted-foreground truncate">
                 Manage what you’ve marked as “Not interested”.
               </p>
             </div>
           </div>
         </header>
-        <main className="max-w-2xl mx-auto px-4 pt-12 flex justify-center text-muted-foreground">
+        <div className="max-w-2xl mx-auto px-4 pt-12 flex justify-center text-muted-foreground">
           <div className="animate-pulse text-xs">Loading preferences…</div>
-        </main>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background pb-16">
+    <div className="min-h-dvh bg-background pb-16">
       <header className="sticky top-14 md:top-16 z-10 bg-card/95 backdrop-blur border-b border-border">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
           <Link
@@ -161,8 +162,8 @@ export default function PreferencesPage() {
             <ArrowLeft size={18} />
           </Link>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-bold text-foreground truncate">Event preferences</h1>
-            <p className="text-[11px] text-muted-foreground truncate">
+            <h1 className="text-h1 font-bold text-foreground truncate">Event preferences</h1>
+            <p className="text-xs text-muted-foreground truncate">
               Manage what you’ve marked as “Not interested”.
             </p>
           </div>
@@ -170,7 +171,7 @@ export default function PreferencesPage() {
             <button
               type="button"
               onClick={restoreAll}
-              className="shrink-0 inline-flex items-center gap-1 rounded-full bg-terracotta text-white text-[11px] font-bold px-3 py-1.5 hover:bg-terracotta/90"
+              className="shrink-0 inline-flex min-h-11 items-center gap-1 rounded-full bg-terracotta text-white text-xs font-bold px-3 py-1.5 hover:bg-terracotta/90"
             >
               <RotateCcw size={12} strokeWidth={2.5} /> Reset all
             </button>
@@ -178,7 +179,7 @@ export default function PreferencesPage() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+      <div className="max-w-2xl mx-auto px-4 pt-4 pb-28 md:pb-4 space-y-5">
         {totalHidden > 0 && (
           <div className="space-y-2">
             <div className="relative">
@@ -192,13 +193,13 @@ export default function PreferencesPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search hidden events…"
                 aria-label="Search hidden events"
-                className="input pl-8 pr-8 text-xs"
+                className="input pl-8 pr-8"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center text-muted-foreground hover:text-foreground"
                   aria-label="Clear search"
                 >
                   <X size={14} />
@@ -218,7 +219,7 @@ export default function PreferencesPage() {
                   key={f.key}
                   type="button"
                   onClick={() => setFilterMode(f.key)}
-                  className={`text-[11px] font-bold px-2.5 py-1 rounded-full border transition-colors ${
+                  className={`min-h-11 text-xs font-bold px-2.5 py-1 rounded-full border transition-colors ${
                     filterMode === f.key
                       ? "bg-primary text-primary-foreground border-primary"
                       : "bg-card text-muted-foreground border-border"
@@ -230,7 +231,7 @@ export default function PreferencesPage() {
             </div>
 
             {q && (
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {filteredByCategory.length + filteredByLocation.length + filteredPenalties.length}{" "}
                 result
                 {filteredByCategory.length +
@@ -269,9 +270,7 @@ export default function PreferencesPage() {
                 <div className="text-center py-10">
                   <Search size={20} className="mx-auto text-muted-foreground mb-2" />
                   <p className="text-xs font-bold text-muted-foreground">No matches found</p>
-                  <p className="text-[11px] text-muted-foreground mt-1">
-                    Try a different search term.
-                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">Try a different search term.</p>
                 </div>
               )}
 
@@ -279,7 +278,7 @@ export default function PreferencesPage() {
               <section>
                 <div className="flex items-center gap-2 mb-2">
                   <Tag size={13} className="text-terracotta" />
-                  <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                  <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
                     By category
                   </h2>
                 </div>
@@ -308,14 +307,12 @@ export default function PreferencesPage() {
                       >
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-foreground">{cat}</p>
-                          <p className="text-[11px] text-muted-foreground">
-                            Showing fewer of these.
-                          </p>
+                          <p className="text-xs text-muted-foreground">Showing fewer of these.</p>
                         </div>
                         <button
                           type="button"
                           onClick={() => restoreCategory(cat)}
-                          className="text-[11px] font-bold text-terracotta hover:underline"
+                          className="inline-flex min-h-11 items-center px-2 text-xs font-bold text-terracotta hover:underline"
                         >
                           Reset
                         </button>
@@ -330,7 +327,7 @@ export default function PreferencesPage() {
               <section>
                 <div className="flex items-center gap-2 mb-2">
                   <MapPin size={13} className="text-terracotta" />
-                  <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                  <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
                     By location
                   </h2>
                 </div>
@@ -353,7 +350,7 @@ export default function PreferencesPage() {
             )}
           </>
         )}
-      </main>
+      </div>
     </div>
   );
 }
@@ -379,7 +376,7 @@ function PrefGroup({
           className="flex-1 min-w-0 text-left"
         >
           <p className="text-xs font-bold text-foreground truncate">{label}</p>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {events.length} hidden {events.length === 1 ? "event" : "events"} · tap to{" "}
             {open ? "hide" : "view"}
           </p>
@@ -387,7 +384,7 @@ function PrefGroup({
         <button
           type="button"
           onClick={onClear}
-          className="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold text-terracotta hover:underline"
+          className="shrink-0 inline-flex min-h-11 items-center gap-1 px-2 text-xs font-bold text-terracotta hover:underline"
         >
           <Trash2 size={11} strokeWidth={2.5} /> Clear
         </button>
@@ -396,21 +393,25 @@ function PrefGroup({
         <ul className="border-t border-border divide-y divide-border">
           {events.map((ev) => (
             <li key={`${label}-${ev.id}`} className="flex items-center gap-2 px-3 py-2">
-              <img
+              <Image
                 src={imageSrc(ev.image)}
                 alt=""
-                className="w-9 h-9 rounded-md object-cover shrink-0"
+                width={36}
+                height={36}
+                sizes="36px"
+                loading="lazy"
+                className="h-9 w-9 shrink-0 rounded-md object-cover"
               />
               <div className="flex-1 min-w-0">
-                <p className="text-[12px] font-semibold text-foreground truncate">{ev.title}</p>
-                <p className="text-[11px] text-muted-foreground truncate">
+                <p className="text-xs font-semibold text-foreground truncate">{ev.title}</p>
+                <p className="text-xs text-muted-foreground truncate">
                   {ev.category} · {ev.place}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onRestoreOne(ev.id)}
-                className="shrink-0 text-[11px] font-bold text-muted-foreground hover:text-terracotta hover:underline"
+                className="shrink-0 inline-flex min-h-11 items-center px-2 text-xs font-bold text-muted-foreground hover:text-terracotta hover:underline"
               >
                 Restore
               </button>

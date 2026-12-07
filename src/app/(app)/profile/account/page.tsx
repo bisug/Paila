@@ -20,7 +20,7 @@ export default function AccountPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen grid place-items-center bg-background">
+      <div className="min-h-dvh grid place-items-center bg-background">
         <Loader2 className="animate-spin text-muted-foreground" />
       </div>
     );

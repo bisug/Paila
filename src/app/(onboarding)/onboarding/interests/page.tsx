@@ -70,7 +70,7 @@ export default function InterestsOnboarding() {
   const canContinue = count >= MIN_SELECT;
 
   return (
-    <div className="min-h-screen bg-stone-50 px-4 py-8 md:py-12">
+    <main className="min-h-dvh bg-stone-50 px-4 py-8 md:py-12">
       <div className="mx-auto w-full max-w-lg">
         <div className="flex justify-end mb-3">
           <LanguageSwitcher compact />
@@ -149,12 +149,12 @@ export default function InterestsOnboarding() {
             {t("actions.skip")}
           </button>
           {!canContinue && count > 0 && (
-            <p className="text-center text-[11px] text-stone-500">
+            <p className="text-center text-xs text-stone-500">
               {t("onboarding.needMore", { count: MIN_SELECT - count })}
             </p>
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 }

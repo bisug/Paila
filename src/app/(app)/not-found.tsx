@@ -8,7 +8,7 @@ export default function AppNotFound() {
         <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-terracotta/10 text-terracotta">
           <MapPin size={22} />
         </div>
-        <h2 className="text-lg font-bold text-stone-900">Page not found</h2>
+        <h1 className="text-lg font-bold text-stone-900">Page not found</h1>
         <p className="mt-2 text-sm leading-6 text-stone-500">
           This destination is not available in the app yet.
         </p>

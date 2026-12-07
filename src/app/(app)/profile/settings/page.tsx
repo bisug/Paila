@@ -12,17 +12,17 @@ export default function SettingsPage() {
   const [, setTick] = useState(0);
 
   return (
-    <div className="min-h-screen bg-background px-4 pt-5 pb-28">
+    <div className="min-h-dvh bg-background px-4 pt-5 pb-28">
       <Link
         href="/profile"
-        className="inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground mb-6 transition-colors"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground mb-6 transition-colors"
       >
         <ArrowLeft size={16} />
         Back to Menu
       </Link>
 
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-foreground">Settings</h1>
+        <h1 className="text-h1 font-bold text-foreground">Settings</h1>
         <p className="text-sm text-muted-foreground mt-1">Manage your app preferences</p>
       </div>
 
@@ -33,7 +33,7 @@ export default function SettingsPage() {
             {current.flag} {current.label}
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-2 max-h-[60vh] overflow-y-auto">
+        <div className="grid grid-cols-2 gap-2 max-h-[60dvh] overflow-y-auto">
           {LANGUAGES.map((lang) => {
             const active = lang.code === i18n.language;
             return (
