@@ -53,6 +53,7 @@ export default function LoginPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [resetSending, setResetSending] = useState(false);
   const [oauthLoading, setOauthLoading] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -192,6 +193,29 @@ export default function LoginPage() {
     }
   }
 
+  async function handleForgotPassword() {
+    resetFeedback();
+    if (identifierMode !== "email" || !email.trim()) {
+      setError("Enter your email above, then tap Forgot password.");
+      return;
+    }
+    setResetSending(true);
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/auth/callback?next=/update-password`,
+      });
+      if (resetError) {
+        setError(resetError.message);
+      } else {
+        setNotice("Password reset email sent. Check your inbox to choose a new password.");
+      }
+    } catch {
+      setError("Could not send reset email. Try again.");
+    } finally {
+      setResetSending(false);
+    }
+  }
+
   async function continueWithGoogle() {
     resetFeedback();
     setOauthLoading(true);
@@ -272,12 +296,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 px-4 py-8 xs:px-6">
+    <div className="min-h-dvh bg-stone-50 px-4 py-8 xs:px-6">
       <div className="absolute right-4 top-4">
         <LanguageSwitcher />
       </div>
 
-      <div className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-md flex-col justify-center">
+      <div className="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-md flex-col justify-center">
         <div className="mb-7 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-card bg-terracotta shadow-float">
             <Footprints size={28} className="text-white" />
@@ -299,7 +323,7 @@ export default function LoginPage() {
                   setAuthMode(mode);
                   resetFeedback();
                 }}
-                className={`rounded-lg px-3 py-2 text-sm font-bold transition ${
+                className={`min-h-11 rounded-lg px-3 py-2 text-sm font-bold transition ${
                   authMode === mode
                     ? "bg-white text-stone-900 shadow-sm"
                     : "text-stone-500 hover:text-stone-800"
@@ -333,7 +357,7 @@ export default function LoginPage() {
                 setPendingPhone("");
                 resetFeedback();
               }}
-              className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
+              className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
                 identifierMode === "email"
                   ? "border-terracotta bg-terracotta/10 text-terracotta"
                   : "border-stone-200 text-stone-500 hover:text-stone-800"
@@ -349,7 +373,7 @@ export default function LoginPage() {
                 setIdentifierMode("phone");
                 resetFeedback();
               }}
-              className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
+              className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
                 identifierMode === "phone"
                   ? "border-terracotta bg-terracotta/10 text-terracotta"
                   : "border-stone-200 text-stone-500 hover:text-stone-800"
@@ -372,7 +396,7 @@ export default function LoginPage() {
                   onChange={(event) => setFullName(event.target.value)}
                   placeholder="Your name"
                   autoComplete="name"
-                  className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-sm font-medium text-stone-900 outline-none transition placeholder:text-stone-500 focus:border-terracotta focus:ring-2 focus:ring-terracotta/30"
+                  className="w-full min-h-11 rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-base font-medium text-stone-900 outline-none transition placeholder:text-stone-500 focus:border-terracotta focus:ring-2 focus:ring-terracotta/30"
                 />
               </label>
             )}
@@ -398,7 +422,7 @@ export default function LoginPage() {
                   placeholder={identifierMode === "email" ? "you@example.com" : "+9779800000000"}
                   autoComplete={identifierMode === "email" ? "email" : "tel"}
                   inputMode={identifierMode === "email" ? "email" : "tel"}
-                  className="min-w-0 flex-1 bg-transparent text-sm font-medium text-stone-900 outline-none placeholder:text-stone-500"
+                  className="min-w-0 flex-1 bg-transparent text-base font-medium text-stone-900 outline-none placeholder:text-stone-500"
                 />
               </div>
             </label>
@@ -415,18 +439,31 @@ export default function LoginPage() {
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Minimum 8 characters"
                   autoComplete={isSignup ? "new-password" : "current-password"}
-                  className="min-w-0 flex-1 bg-transparent text-sm font-medium text-stone-900 outline-none placeholder:text-stone-500"
+                  className="min-w-0 flex-1 bg-transparent text-base font-medium text-stone-900 outline-none placeholder:text-stone-500"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
-                  className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-stone-500 hover:bg-stone-100 hover:text-stone-700"
+                  className="grid h-11 w-11 -my-2.5 -mr-2 shrink-0 place-items-center rounded-md text-stone-500 hover:bg-stone-100 hover:text-stone-700"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
             </label>
+
+            {authMode === "login" && identifierMode === "email" && (
+              <div className="text-right">
+                <button
+                  type="button"
+                  onClick={handleForgotPassword}
+                  disabled={resetSending}
+                  className="inline-flex min-h-11 items-center px-2 text-xs font-bold text-terracotta hover:underline disabled:opacity-50"
+                >
+                  {resetSending ? "Sending reset email…" : "Forgot password?"}
+                </button>
+              </div>
+            )}
 
             {isSignup && (
               <label className="block">
@@ -439,7 +476,7 @@ export default function LoginPage() {
                   onChange={(event) => setConfirmPassword(event.target.value)}
                   placeholder="Repeat password"
                   autoComplete="new-password"
-                  className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-sm font-medium text-stone-900 outline-none transition placeholder:text-stone-500 focus:border-terracotta focus:ring-2 focus:ring-terracotta/30"
+                  className="w-full min-h-11 rounded-xl border border-stone-200 bg-white px-3 py-2.5 text-base font-medium text-stone-900 outline-none transition placeholder:text-stone-500 focus:border-terracotta focus:ring-2 focus:ring-terracotta/30"
                 />
               </label>
             )}
@@ -516,7 +553,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={resendPhoneOtp}
                   disabled={resendingPhone || verifyingPhone || resendCooldown > 0}
-                  className="rounded-xl border border-pine/20 bg-white px-3 py-2.5 text-xs font-bold text-pine disabled:opacity-60"
+                  className="min-h-11 rounded-xl border border-pine/20 bg-white px-3 py-2.5 text-xs font-bold text-pine disabled:opacity-60"
                 >
                   {resendingPhone
                     ? "Sending..."
@@ -527,7 +564,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={verifyingPhone || resendingPhone}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-pine px-3 py-2.5 text-xs font-bold text-white disabled:opacity-60"
+                  className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-pine px-3 py-2.5 text-xs font-bold text-white disabled:opacity-60"
                 >
                   {verifyingPhone && <Loader2 size={13} className="animate-spin" />}
                   Verify
@@ -540,7 +577,7 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={() => router.push("/")}
-          className="mt-3 w-full rounded-xl px-4 py-2.5 text-xs font-bold text-stone-500 hover:bg-stone-100 hover:text-stone-800"
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold text-stone-500 hover:bg-stone-100 hover:text-stone-800"
         >
           Browse without account
         </button>

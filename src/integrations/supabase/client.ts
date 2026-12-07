@@ -549,6 +549,9 @@ const auth = {
     demoUser.updated_at = nowIso();
     return { data: { user: demoUser }, error: null };
   },
+  async resetPasswordForEmail() {
+    return { data: {}, error: null };
+  },
   async exchangeCodeForSession() {
     return { data: { session: demoSession }, error: null };
   },

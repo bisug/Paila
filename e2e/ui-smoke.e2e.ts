@@ -18,6 +18,7 @@ const routes = [
   "/scan",
   "/talk",
   "/transport",
+  "/update-password",
 ];
 
 test.describe("route smoke coverage", () => {
