@@ -576,21 +576,24 @@ export function MobileHeader({
   );
 }
 
-export function MobileBottomNav({ pathname, t }: ShellNavProps) {
+export function MobileBottomNav({
+  pathname,
+  t,
+  onOpenMenu,
+}: ShellNavProps & { onOpenMenu: () => void }) {
   const items = [
-    ...navItems,
+    { href: "/", label: "Home", icon: navItems[0].icon },
+    { href: "/map", label: "Map", icon: navItems[1].icon },
     { href: "/hotels", label: "Hotels", icon: HotelIcon },
     { href: "/profile", label: "Profile", icon: User },
   ];
+
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-30 bg-card border-t border-border md:hidden landscape-hide"
+      className="fixed bottom-0 left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border md:hidden landscape-hide"
       style={{ paddingBottom: "max(0px, env(safe-area-inset-bottom))" }}
     >
-      <div
-        className="grid items-center h-16"
-        style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
-      >
+      <div className="grid h-16 grid-cols-5 items-center">
         {items.map((item) => {
           const Icon = item.icon;
           const active = routeActive(pathname, item.href);
@@ -604,14 +607,14 @@ export function MobileBottomNav({ pathname, t }: ShellNavProps) {
               aria-current={active ? "page" : undefined}
             >
               <div
-                className={`flex items-center justify-center w-10 h-6 rounded-full transition-all ${
+                className={`flex h-7 w-11 items-center justify-center rounded-full transition-all ${
                   active ? "bg-terracotta/12 text-terracotta" : "text-muted-foreground"
                 }`}
               >
-                <Icon size={19} strokeWidth={active ? 2.4 : 1.8} />
+                <Icon size={20} strokeWidth={active ? 2.4 : 1.8} />
               </div>
               <span
-                className={`max-w-full text-center text-xs leading-[1.15] font-semibold tracking-tight hyphens-auto ${
+                className={`max-w-full text-center text-xs leading-[1.15] font-semibold tracking-tight ${
                   active ? "text-terracotta font-bold" : "text-muted-foreground"
                 }`}
               >
@@ -620,6 +623,19 @@ export function MobileBottomNav({ pathname, t }: ShellNavProps) {
             </Link>
           );
         })}
+        <button
+          type="button"
+          onClick={onOpenMenu}
+          className="flex flex-col items-center justify-center gap-0.5 py-1 px-1 text-muted-foreground hover:text-foreground transition-all"
+          aria-label={t("actions.menu", "Menu")}
+        >
+          <div className="flex h-7 w-11 items-center justify-center rounded-full">
+            <Menu size={20} strokeWidth={1.8} />
+          </div>
+          <span className="max-w-full text-center text-xs leading-[1.15] font-semibold tracking-tight">
+            {t("actions.menu", "Menu")}
+          </span>
+        </button>
       </div>
     </nav>
   );
@@ -641,17 +657,17 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
         <Dialog.Content
           aria-describedby={undefined}
           onInteractOutside={(e) => e.preventDefault()}
-          className="fixed right-0 top-0 z-50 h-dvh w-68 max-w-[85vw] bg-card shadow-tactile flex flex-col"
+          className="fixed right-0 top-0 z-50 flex h-dvh w-[min(20rem,86vw)] flex-col bg-card shadow-tactile"
         >
           <div className="flex items-center gap-3 px-5 h-16 border-b border-border">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-terracotta shadow-xs">
-              <Footprints size={16} className="text-white" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-terracotta shadow-xs">
+              <Footprints size={17} className="text-white" />
             </div>
             <Dialog.Title asChild>
-              <div className="flex flex-col">
+              <div className="flex flex-col min-w-0">
                 <span className="font-bold text-foreground tracking-tight leading-none">Paila</span>
                 <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground mt-0.5">
-                  Nepal
+                  Menu
                 </span>
               </div>
             </Dialog.Title>
@@ -664,65 +680,104 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
               </button>
             </Dialog.Close>
           </div>
-          <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const active = routeActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={onClose}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
-                    active
-                      ? "bg-terracotta/10 text-terracotta font-bold"
-                      : "text-stone-600 hover:bg-stone-100"
-                  }`}
-                >
-                  <Icon
-                    size={19}
-                    strokeWidth={active ? 2.5 : 1.8}
-                    className={active ? "text-terracotta" : "text-stone-600"}
-                  />
-                  {navLabel(t, item.href, item.label)}
-                </Link>
-              );
-            })}
-            <Link
-              href="/hotels"
-              onClick={onClose}
-              aria-current={hotelActive(pathname) ? "page" : undefined}
-              className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
-                hotelActive(pathname)
-                  ? "bg-terracotta/10 text-terracotta font-bold"
-                  : "text-stone-600 hover:bg-stone-100"
-              }`}
-            >
-              <HotelIcon
-                size={19}
-                strokeWidth={hotelActive(pathname) ? 2.5 : 1.8}
-                className={hotelActive(pathname) ? "text-terracotta" : "text-stone-600"}
-              />
-              {t("nav.hotels", "Hotels")}
-            </Link>
-            <Link
-              href="/impact"
-              onClick={onClose}
-              aria-current={impactActive(pathname) ? "page" : undefined}
-              className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
-                impactActive(pathname)
-                  ? "bg-terracotta/10 text-terracotta font-bold"
-                  : "text-stone-600 hover:bg-stone-100"
-              }`}
-            >
-              <HeartHandshake
-                size={19}
-                strokeWidth={impactActive(pathname) ? 2.5 : 1.8}
-                className={impactActive(pathname) ? "text-terracotta" : "text-stone-600"}
-              />
-              {t("nav.impact", "Impact")}
-            </Link>
+          <nav className="flex-1 px-3 py-4 overflow-y-auto">
+            <p className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Explore
+            </p>
+            <div className="space-y-1">
+              {navItems
+                .filter((item) => ["/", "/map"].includes(item.href))
+                .map((item) => {
+                  const Icon = item.icon;
+                  const active = routeActive(pathname, item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={onClose}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
+                        active
+                          ? "bg-terracotta/10 text-terracotta font-bold"
+                          : "text-stone-600 hover:bg-stone-100"
+                      }`}
+                    >
+                      <Icon
+                        size={19}
+                        strokeWidth={active ? 2.5 : 1.8}
+                        className={active ? "text-terracotta" : "text-stone-600"}
+                      />
+                      {navLabel(t, item.href, item.label)}
+                    </Link>
+                  );
+                })}
+              <Link
+                href="/hotels"
+                onClick={onClose}
+                aria-current={hotelActive(pathname) ? "page" : undefined}
+                className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
+                  hotelActive(pathname)
+                    ? "bg-terracotta/10 text-terracotta font-bold"
+                    : "text-stone-600 hover:bg-stone-100"
+                }`}
+              >
+                <HotelIcon
+                  size={19}
+                  strokeWidth={hotelActive(pathname) ? 2.5 : 1.8}
+                  className={hotelActive(pathname) ? "text-terracotta" : "text-stone-600"}
+                />
+                {t("nav.hotels", "Hotels")}
+              </Link>
+              <Link
+                href="/impact"
+                onClick={onClose}
+                aria-current={impactActive(pathname) ? "page" : undefined}
+                className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
+                  impactActive(pathname)
+                    ? "bg-terracotta/10 text-terracotta font-bold"
+                    : "text-stone-600 hover:bg-stone-100"
+                }`}
+              >
+                <HeartHandshake
+                  size={19}
+                  strokeWidth={impactActive(pathname) ? 2.5 : 1.8}
+                  className={impactActive(pathname) ? "text-terracotta" : "text-stone-600"}
+                />
+                {t("nav.impact", "Impact")}
+              </Link>
+            </div>
+
+            <p className="px-3 pb-2 pt-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Tools
+            </p>
+            <div className="space-y-1">
+              {navItems
+                .filter((item) => ["/scan", "/talk", "/transport"].includes(item.href))
+                .map((item) => {
+                  const Icon = item.icon;
+                  const active = routeActive(pathname, item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={onClose}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
+                        active
+                          ? "bg-terracotta/10 text-terracotta font-bold"
+                          : "text-stone-600 hover:bg-stone-100"
+                      }`}
+                    >
+                      <Icon
+                        size={19}
+                        strokeWidth={active ? 2.5 : 1.8}
+                        className={active ? "text-terracotta" : "text-stone-600"}
+                      />
+                      {navLabel(t, item.href, item.label)}
+                    </Link>
+                  );
+                })}
+            </div>
             {isHost && (
               <Link
                 href="/profile/bookings?tab=host"

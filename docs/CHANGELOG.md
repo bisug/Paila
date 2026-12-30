@@ -74,6 +74,7 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Mobile navigation: bottom nav reduced to 5 primary tabs plus a Menu action; drawer menu grouped into Explore/Tools sections for clearer navigation.
 - Map page: compact location-permission banner, hide redundant "Start exploring" when checkpoints exist, and taller mobile map viewport.
 - Hotels: filters collapse by default on mobile with an active-filter indicator.
 - Home: alert chip max width clamped to avoid oversized chips.

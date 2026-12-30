@@ -131,7 +131,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      <MobileBottomNav pathname={pathname} t={t} />
+      <MobileBottomNav pathname={pathname} t={t} onOpenMenu={() => setSidebarOpen(true)} />
 
       {sidebarOpen && (
         <MobileDrawer
