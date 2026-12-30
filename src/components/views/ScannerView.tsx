@@ -194,7 +194,9 @@ export function ScannerView() {
         setPermitResult(res);
         return;
       }
-    } catch {}
+    } catch {
+      // Not a permit QR.
+    }
     setPermitResult(null);
   }
 
@@ -314,7 +316,7 @@ export function ScannerView() {
 
   useEffect(() => {
     return () => stopCamera();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   function toggleCamera() {
     const newMode = facingMode === "environment" ? "user" : "environment";

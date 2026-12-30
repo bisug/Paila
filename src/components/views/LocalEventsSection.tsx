@@ -112,7 +112,7 @@ export function LocalEventsSection({
     }
 
     return list;
-  }, [currentLocation.lat, currentLocation.lng, prefs, mounted]);
+  }, [currentLocation, prefs]);
 
   const availableCategories = useMemo(() => {
     const set = new Set<EventCategory>();

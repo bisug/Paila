@@ -15,11 +15,11 @@
 A change is done when all five pass:
 
 ```bash
-bun run format:check   # oxfmt
-bun run lint             # oxlint
-bun check                # typecheck
-bun test                 # unit tests
-bun run test:e2e         # playwright: desktop-chrome + mobile-chrome
+bun run format:check   # bun fmt --check
+bun run lint           # bun lint
+bun run typecheck      # bun check
+bun test               # unit tests
+bun run test:e2e       # playwright: desktop-chrome + mobile-chrome
 ```
 
 ## Unit tests (Bun)

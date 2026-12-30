@@ -72,14 +72,14 @@ jobs:
           CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
         run: |
           if [ "$CACHE_HIT" != "true" ]; then
-            bunx playwright install --with-deps chromium
+            bun x playwright install --with-deps chromium
           else
-            bunx playwright install-deps chromium
-            bunx playwright install chromium
+            bun x playwright install-deps chromium
+            bun x playwright install chromium
           fi
 
       - name: Run E2E tests
-        run: bunx playwright test --project=${{ matrix.project }}
+        run: bun x playwright test --project=${{ matrix.project }}
 
       - name: Upload test results
         if: failure()

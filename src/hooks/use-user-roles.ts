@@ -214,7 +214,9 @@ export function useUserRoles(): UserRolesState {
             } else {
               localStorage.setItem("paila_active_role", role);
             }
-          } catch {}
+          } catch {
+            // localStorage unavailable.
+          }
           window.dispatchEvent(new CustomEvent(ROLE_CHANGED_EVENT, { detail: { role } }));
         },
         refresh: async () => {

@@ -17,8 +17,7 @@ outrank docs — fix stale docs you relied on, in the same change.
 - Smallest correct change, in order: existing code > framework/platform feature >
   standard library > installed dependency > minimal new code. Abstract only at the
   second real use; deletion beats addition. No new dependency without saying why the
-  options above fail. Bun only — never npm/yarn/pnpm. `oxlint` stays pinned `~1.94.0`
-  (1.95 SIGILLs without BMI2, oxc#30164); run `bun audit` after any dependency change.
+  options above fail. Bun only — never npm/yarn/pnpm/npx. Use `bun`/`bun x` and Bun built-ins (`bun check`, `bun fmt`, `bun lint`, `bun test`) where they fit; run `bun audit` after any dependency change.
 
 ## Project traps
 
@@ -77,3 +76,21 @@ outrank docs — fix stale docs you relied on, in the same change.
   `bun scripts/check-perf-budgets.mjs`, `bun run test:e2e`.
 - Update `README.md`/`docs`/`.env.example` in the same change when setup, behaviour,
   or config changes. Conventional commits, small and focused.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

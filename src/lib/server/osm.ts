@@ -101,7 +101,7 @@ export async function getClimateSummary(lat: number, lng: number): Promise<strin
     const monthMinSum = Array.from({ length: 12 }, () => 0);
     const monthMinN = Array.from({ length: 12 }, () => 0);
     const monthRain = Array.from({ length: 12 }, () => 0);
-    let years = new Set<string>();
+    const years = new Set<string>();
 
     for (let i = 0; i < times.length; i++) {
       const month = Number(times[i].slice(5, 7)) - 1;

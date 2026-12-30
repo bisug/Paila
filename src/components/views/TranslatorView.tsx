@@ -179,6 +179,7 @@ export function TranslatorView() {
 
     lastSpokenRef.current = targetText;
     speakText(targetText, targetLang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- speakText/playback helpers are render-local but behavior-stable
   }, [autoSpeak, isTranslating, targetLang, targetText]);
 
   function handleTargetLangChange(nextLang: TranslatorLangKey) {

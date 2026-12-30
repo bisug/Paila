@@ -40,10 +40,11 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Changed
 
-- Formatting migrated from Bun Fmt to Oxc `oxfmt` (pinned 0.79.0); `bun run lint` adds a design-token guard (`scripts/check-design-tokens.mjs`).
+- Replaced Oxc (`oxfmt`/`oxlint`) with Bun built-ins: `bun fmt` for formatting, `bun lint` for linting, `bun check` for typecheck; removed `oxfmt`/`oxlint` deps and Oxc config files, updated scripts/CI/docs.
+- Updated dependencies to latest and bumped `packageManager` to `bun@1.5.0`.
 - Brand terracotta darkened to `#ac3f2e` and small `text-stone-500` moved to `text-stone-600` so text passes WCAG AA on tinted surfaces.
 - Images migrated to `next/image` with responsive sizes; modals dynamic-imported; events section server-rendered (home CLS 0.18 -> 0.04).
-- Updated all dependencies to latest: `next` 16.4.6 (clears the build-time security advisory), `i18next` 27.2.10, `react-i18next` 18.0.3, `maplibre-gl` 6.20.0, `tailwindcss` 4.3.5, `@tanstack/react-query` 5.108.4, plus remaining direct and transitive bumps. `oxlint` stays on 1.94.0 because 1.95.0 SIGILLs on CPUs without BMI2 (oxc#30164). `bun audit` reports no vulnerabilities.
+- Updated all dependencies to latest: `next` 16.4.6 (clears the build-time security advisory), `i18next` 27.2.10, `react-i18next` 18.0.3, `maplibre-gl` 6.20.0, `tailwindcss` 4.3.5, `@tanstack/react-query` 5.108.4, plus remaining direct and transitive bumps. `bun audit` reports no vulnerabilities.
 - Pinned Bun to `1.4.5` in `package.json` and CI.
 - Connected Lake Louise AMS diagnostic sheet in `SosPanel.tsx` with global high-altitude advisory dispatchers and `AppShell`.
 - Integrated interactive digital permit QR passes into `HomeFeed.tsx` and `ProfileMenu` (`src/app/(app)/profile/page.tsx`).
@@ -68,7 +69,6 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 - Agent guide consolidated into root `AGENTS.md` as the single tracked guide (`.agent/` copy removed; root no longer gitignored).
 - CI split into parallel checks/build/e2e jobs (e2e matrixed per browser project) with a shared Bun setup composite action, Bun package caching, conditional Playwright browser installs, per-job timeouts, and PR-only run cancellation.
 - Dependency audit: replaced `sonner` with an in-house toast (`src/lib/toast.ts` + `components/ui/sonner.tsx` Toaster, same `toast.success/error` API at all call sites); no other dead dependencies found.
-- Dependencies updated to latest (Next 16.5.1, maplibre-gl 6.21, lucide-react 1.88, supabase-js 2.120, i18next 27.2.11, Radix patches, Playwright 1.65.2); `oxlint`/`oxfmt` stay pinned because newer Oxc binaries SIGILL on pre-BMI2 CPUs (verified locally).
 - Replaced `@tanstack/react-query` with an in-house query cache + hooks (`src/lib/query-cache.ts`, `src/hooks/use-query.ts`) powering the map subtree's queries and checkpoint mutations; `QueryClientProvider` removed.
 - Hotel catalog moved into the `src/lib/data` barrel (`@/lib/hotels` → `@/lib/data`); thin routes (hotels, talk, transport, scan, impact) converted to server pages carrying their own metadata, removing title-only `layout.tsx` files; hotel detail pages set per-hotel titles.
 

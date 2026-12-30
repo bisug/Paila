@@ -56,9 +56,9 @@ Open http://localhost:3000. With no `.env.local`, the app runs in **demo mode**:
 | --------------------------------- | ------------------------------------ |
 | `bun run dev`                     | Dev server                           |
 | `bun run build` / `bun start`     | Production build / serve             |
-| `bun run lint`                    | Oxlint                               |
-| `bun check`                       | Typecheck TypeScript project         |
-| `bun run format` / `format:check` | Oxfmt (Oxc formatter)                |
+| `bun run lint`                    | `bun lint`                           |
+| `bun run typecheck`               | `bun check`                          |
+| `bun run format` / `format:check` | `bun fmt`                            |
 | `bun test`                        | Unit tests                           |
 | `bun run test:e2e`                | Playwright (desktop + mobile Chrome) |
 

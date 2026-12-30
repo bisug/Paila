@@ -15,12 +15,12 @@ Paila is a Next.js 16 (App Router, Turbopack) + React 19 + TypeScript travel pla
 | --------------------------------- | ----------------------------------------- |
 | `bun run dev`                     | Dev server (Turbopack)                    |
 | `bun run build`                   | Production build                          |
-| `bun run lint`                    | Oxlint (`oxlint`)                         |
-| `bun run typecheck`               | TypeScript type checking (`bun check`)    |
-| `bun run format` / `format:check` | Oxfmt (Oxc formatter)                     |
+| `bun run lint`                    | `bun lint`                                |
+| `bun run typecheck`               | `bun check`                               |
+| `bun run format` / `format:check` | `bun fmt`                                 |
 | `bun run test:e2e`                | Playwright smoke suite (desktop + mobile) |
 
-Run `bun run typecheck`, `bun run lint` (`oxlint`), and `bun run test:e2e` before pushing; CI runs the same.
+Run `bun run typecheck`, `bun run lint`, and `bun run test:e2e` before pushing; CI runs the same.
 
 ## Conventions
 
