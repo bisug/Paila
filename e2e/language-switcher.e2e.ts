@@ -43,8 +43,16 @@ test.describe("language switcher menu", () => {
   test("selecting an option applies the language and closes the menu", async ({ page }) => {
     await page.goto("/login", { waitUntil: "domcontentloaded" });
 
-    await page.getByRole("button", { name: "Change language" }).click();
+    const trigger = page.getByRole("button", { name: "Change language" });
     const menu = page.getByRole("menu", { name: "Change language" });
+    await expect
+      .poll(async () => {
+        if ((await trigger.getAttribute("aria-expanded")) !== "true") {
+          await trigger.click();
+        }
+        return trigger.getAttribute("aria-expanded");
+      })
+      .toBe("true");
     await menu.getByRole("menuitemradio").filter({ hasText: "नेपाली" }).click();
 
     await expect(menu).toBeHidden();
