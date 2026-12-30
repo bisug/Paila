@@ -104,6 +104,11 @@ export function SidebarGuidesGroup({
 
   return (
     <>
+      {!minimized && (
+        <p className="px-3 pb-1 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Guides
+        </p>
+      )}
       {items.map((item) => {
         const Icon = item.icon;
         const active = pathname === item.href;

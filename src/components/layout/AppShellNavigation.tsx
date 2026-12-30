@@ -154,108 +154,95 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
   const { isHost, pendingHostBookingsCount } = useUserRoles();
   const isHostBookingsActive = pathname.startsWith("/profile/bookings");
 
+  const NavLink = ({
+    href,
+    label,
+    icon: Icon,
+    active,
+  }: {
+    href: string;
+    label: string;
+    icon: typeof HotelIcon;
+    active: boolean;
+  }) => (
+    <Link
+      href={href}
+      title={minimized ? label : undefined}
+      aria-label={minimized ? label : undefined}
+      aria-current={active ? "page" : undefined}
+      className={`relative flex items-center ${
+        minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
+      } py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
+        active
+          ? "bg-terracotta/10 text-terracotta font-bold"
+          : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
+      }`}
+    >
+      {active && !minimized && (
+        <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-terracotta" />
+      )}
+      <Icon
+        size={20}
+        strokeWidth={active ? 2.5 : 1.8}
+        className={active ? "text-terracotta" : "text-stone-600 group-hover:text-stone-700"}
+      />
+      {!minimized && (
+        <>
+          <span className="truncate">{label}</span>
+          {active && <ChevronRight size={14} className="ml-auto text-terracotta/60" />}
+        </>
+      )}
+    </Link>
+  );
+
   return (
     <>
-      {navItems.map((item) => {
-        const Icon = item.icon;
-        const active = routeActive(pathname, item.href);
-        const label = navLabel(t, item.href, item.label);
-        return (
-          <Link
+      {!minimized && (
+        <p className="px-3 pb-1 pt-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Explore
+        </p>
+      )}
+      {navItems
+        .filter((item) => ["/", "/map"].includes(item.href))
+        .map((item) => (
+          <NavLink
             key={item.href}
             href={item.href}
-            title={minimized ? label : undefined}
-            aria-label={minimized ? label : undefined}
-            aria-current={active ? "page" : undefined}
-            className={`relative flex items-center ${
-              minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
-            } py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
-              active
-                ? "bg-terracotta/10 text-terracotta font-bold"
-                : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
-            }`}
-          >
-            {active && !minimized && (
-              <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-terracotta" />
-            )}
-            <Icon
-              size={20}
-              strokeWidth={active ? 2.5 : 1.8}
-              className={active ? "text-terracotta" : "text-stone-600 group-hover:text-stone-700"}
-            />
-            {!minimized && (
-              <>
-                <span className="truncate">{label}</span>
-                {active && <ChevronRight size={14} className="ml-auto text-terracotta/60" />}
-              </>
-            )}
-          </Link>
-        );
-      })}
-      <Link
+            label={navLabel(t, item.href, item.label)}
+            icon={item.icon}
+            active={routeActive(pathname, item.href)}
+          />
+        ))}
+      <NavLink
         href="/hotels"
-        title={minimized ? t("nav.hotels", "Hotels") : undefined}
-        aria-label={minimized ? t("nav.hotels", "Hotels") : undefined}
-        aria-current={hotelActive(pathname) ? "page" : undefined}
-        className={`relative flex items-center ${
-          minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
-        } py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
-          hotelActive(pathname)
-            ? "bg-terracotta/10 text-terracotta font-bold"
-            : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
-        }`}
-      >
-        {hotelActive(pathname) && !minimized && (
-          <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-terracotta" />
-        )}
-        <HotelIcon
-          size={20}
-          strokeWidth={hotelActive(pathname) ? 2.5 : 1.8}
-          className={
-            hotelActive(pathname) ? "text-terracotta" : "text-stone-600 group-hover:text-stone-700"
-          }
-        />
-        {!minimized && (
-          <>
-            <span className="truncate">{t("nav.hotels", "Hotels")}</span>
-            {hotelActive(pathname) && (
-              <ChevronRight size={14} className="ml-auto text-terracotta/60" />
-            )}
-          </>
-        )}
-      </Link>
-      <Link
+        label={t("nav.hotels", "Hotels")}
+        icon={HotelIcon}
+        active={hotelActive(pathname)}
+      />
+      <NavLink
         href="/impact"
-        title={minimized ? t("nav.impact", "Impact") : undefined}
-        aria-label={minimized ? t("nav.impact", "Impact") : undefined}
-        aria-current={impactActive(pathname) ? "page" : undefined}
-        className={`relative flex items-center ${
-          minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
-        } py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
-          impactActive(pathname)
-            ? "bg-terracotta/10 text-terracotta font-bold"
-            : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
-        }`}
-      >
-        {impactActive(pathname) && !minimized && (
-          <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-terracotta" />
-        )}
-        <HeartHandshake
-          size={20}
-          strokeWidth={impactActive(pathname) ? 2.5 : 1.8}
-          className={
-            impactActive(pathname) ? "text-terracotta" : "text-stone-600 group-hover:text-stone-700"
-          }
-        />
-        {!minimized && (
-          <>
-            <span className="truncate">{t("nav.impact", "Impact")}</span>
-            {impactActive(pathname) && (
-              <ChevronRight size={14} className="ml-auto text-terracotta/60" />
-            )}
-          </>
-        )}
-      </Link>
+        label={t("nav.impact", "Impact")}
+        icon={HeartHandshake}
+        active={impactActive(pathname)}
+      />
+
+      {!minimized && (
+        <p className="px-3 pb-1 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Tools
+        </p>
+      )}
+      {navItems
+        .filter((item) => ["/scan", "/talk", "/transport"].includes(item.href))
+        .map((item) => (
+          <NavLink
+            key={item.href}
+            href={item.href}
+            label={navLabel(t, item.href, item.label)}
+            icon={item.icon}
+            active={routeActive(pathname, item.href)}
+          />
+        ))}
+
       {isHost && (
         <Link
           href="/profile/bookings?tab=host"
@@ -324,19 +311,19 @@ export function DesktopSidebar({
       `}
     >
       <div
-        className={`flex items-center ${minimized ? "justify-center px-0 flex-col gap-2 pt-3" : "gap-3 px-5"} h-16 border-b border-border shrink-0`}
+        className={`flex items-center ${minimized ? "justify-center px-0 flex-col gap-2 py-3" : "gap-3 px-5"} min-h-16 border-b border-border shrink-0`}
       >
-        <button
-          onClick={onToggleMinimized}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-terracotta hover:bg-terracotta/90 transition-all shadow-xs active:scale-95"
-          aria-label={minimized ? "Expand navigation" : "Collapse navigation"}
-          title={minimized ? "Expand sidebar" : "Paila"}
+        <Link
+          href="/"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs"
+          aria-label="Paila home"
+          title="Paila"
         >
           <Footprints size={18} className="text-white" />
-        </button>
+        </Link>
         {!minimized ? (
           <>
-            <div className="flex flex-col">
+            <div className="flex min-w-0 flex-col">
               <span className="text-lg font-bold text-foreground tracking-tight leading-none">
                 Paila
               </span>
@@ -344,30 +331,23 @@ export function DesktopSidebar({
                 Nepal
               </span>
             </div>
-            <div className="ml-auto flex items-center gap-1.5">
-              <SyncStatusBadge
-                isOffline={isOffline}
-                label={isOffline ? t("status.offline") : t("status.online")}
-                onOpenSync={onOpenSync}
-              />
-              <button
-                onClick={onToggleMinimized}
-                className="grid h-11 w-11 place-items-center rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
-                aria-label="Collapse sidebar"
-                title="Collapse sidebar"
-              >
-                <PanelLeftClose size={16} />
-              </button>
-            </div>
+            <button
+              onClick={onToggleMinimized}
+              className="ml-auto grid h-10 w-10 place-items-center rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors"
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar"
+            >
+              <PanelLeftClose size={18} />
+            </button>
           </>
         ) : (
           <button
             onClick={onToggleMinimized}
-            className="grid h-11 w-11 place-items-center rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+            className="grid h-10 w-10 place-items-center rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors"
             aria-label="Expand sidebar"
             title="Expand sidebar"
           >
-            <PanelLeftOpen size={15} />
+            <PanelLeftOpen size={18} />
           </button>
         )}
       </div>
@@ -406,6 +386,35 @@ export function DesktopSidebar({
           <User size={19} strokeWidth={1.8} />
           {!minimized && <span>Profile</span>}
         </Link>
+        {!minimized ? (
+          <button
+            type="button"
+            onClick={onOpenSync}
+            className={`flex min-h-[40px] w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+              isOffline
+                ? "bg-amber-50 text-amber-800 hover:bg-amber-100"
+                : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+            }`}
+            aria-label={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
+            />
+            <span>{isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={onOpenSync}
+            className="grid h-10 w-10 place-items-center rounded-xl text-stone-600 hover:bg-stone-100"
+            aria-label={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
+            title={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
+          >
+            <span
+              className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
+            />
+          </button>
+        )}
         {!minimized && (
           <div className="px-3 py-1 flex items-center justify-between border-t border-border/50 pt-2">
             <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
