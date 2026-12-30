@@ -55,9 +55,9 @@ export function LocationPermissionBanner({ onRetry, onDismiss }: Props) {
   };
 
   return (
-    <div className="absolute left-3 right-3 top-16 z-40 max-h-[60dvh] overflow-y-auto rounded-xl border border-destructive/30 bg-destructive/10 backdrop-blur-sm shadow-float custom-scrollbar">
-      <div className="flex items-start gap-3 p-3">
-        <div className="mt-0.5 rounded-full bg-destructive/15 p-1.5">
+    <div className="absolute left-3 right-3 top-14 z-40 max-h-[min(60dvh,calc(100%-4.5rem))] overflow-y-auto rounded-xl border border-destructive/30 bg-white/95 backdrop-blur-sm shadow-float custom-scrollbar">
+      <div className="flex items-start gap-2.5 p-3">
+        <div className="mt-0.5 rounded-full bg-destructive/10 p-1.5">
           <MapPinOff className="h-4 w-4 text-destructive" />
         </div>
         <div className="flex-1 min-w-0">
@@ -65,11 +65,11 @@ export function LocationPermissionBanner({ onRetry, onDismiss }: Props) {
           <p className="mt-0.5 text-xs text-stone-700 leading-snug">
             Enable location access to see where you are and pin your current spot.
           </p>
-          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          <div className="mt-2 flex flex-wrap items-center gap-2">
             <Button
               size="sm"
               onClick={onRetry}
-              className="min-h-[44px] gap-1.5 bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="min-h-[40px] gap-1.5 bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Try again
@@ -78,7 +78,7 @@ export function LocationPermissionBanner({ onRetry, onDismiss }: Props) {
               size="sm"
               variant="ghost"
               onClick={() => setExpanded((v) => !v)}
-              className="min-h-[44px] gap-1 text-xs text-stone-700 hover:bg-destructive/10"
+              className="min-h-[40px] gap-1 text-xs text-stone-700 hover:bg-stone-100"
             >
               How to enable
               <ChevronDown

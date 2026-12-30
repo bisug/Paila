@@ -503,7 +503,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
             <div
               role="region"
               aria-label="Footprint map"
-              className="relative h-[300px] xs:h-[350px] sm:h-[400px] md:h-[500px] bg-stone-100 overflow-hidden"
+              className="relative h-[min(52dvh,360px)] xs:h-[min(52dvh,400px)] sm:h-[420px] md:h-[500px] bg-stone-100 overflow-hidden"
             >
               {permissionDenied && !permBannerDismissed && (
                 <LocationPermissionBanner
@@ -893,23 +893,23 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
         </div>
       </div>
 
-      {/* Place explorer panel — driven by selected search result or active checkpoint */}
+      {/* Place explorer panel: driven by selected search result or active checkpoint */}
       {focused ? (
         <div className="md:px-8">
           <PlaceDetailPanel place={focused} />
         </div>
-      ) : (
+      ) : checkpoints.length === 0 && !checkpointsQuery.isLoading ? (
         <div className="md:px-8">
           <div className="mt-6 mx-4 md:mx-0 rounded-2xl bg-white border border-stone-100 p-6 text-center">
             <Plus size={20} className="mx-auto text-stone-300 mb-2" />
             <p className="text-sm font-semibold text-stone-700">Start exploring</p>
             <p className="text-xs text-stone-600 mt-1 max-w-xs mx-auto">
-              Search for a place, tap anywhere on the map, or pin your current location — then
+              Search for a place, tap anywhere on the map, or pin your current location, then
               explore topography, culture, food, and nearby spots.
             </p>
           </div>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

@@ -74,6 +74,9 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Map page: compact location-permission banner, hide redundant "Start exploring" when checkpoints exist, and taller mobile map viewport.
+- Hotels: filters collapse by default on mobile with an active-filter indicator.
+- Home: alert chip max width clamped to avoid oversized chips.
 - `nav.hotels` added to all 24 non-en-US locales (previously missing everywhere, falling back to English).
 - Docs: stale Mapbox/Zod references replaced with MapLibre/keyless services and the actual server-boundary validation approach (README, docs/02, 04, 05, 07, 09); CONTRIBUTING env/typecheck references corrected.
 
