@@ -116,7 +116,7 @@ function AlertChip({ alert, onOpen }: { alert: LocalAlert; onOpen: (a: LocalAler
       className={`inline-flex items-center gap-1.5 pl-2 pr-2.5 min-h-[44px] rounded-md border border-stone-200 border-l-2 ${s.stripe} bg-stone-50 text-xs font-semibold text-stone-700 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta/40 transition-colors`}
     >
       <Icon size={12} className={`shrink-0 ${s.icon}`} aria-hidden="true" />
-      <span className="truncate max-w-[60vw]">{alert.message}</span>
+      <span className="truncate max-w-[min(72vw,18rem)]">{alert.message}</span>
     </button>
   );
 }

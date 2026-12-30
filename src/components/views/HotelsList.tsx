@@ -9,6 +9,7 @@ import {
   Hotel as HotelIcon,
   AlertCircle,
   SlidersHorizontal,
+  ChevronDown,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -20,6 +21,7 @@ export function HotelsList() {
   const [minPrice, setMinPrice] = useState<number | "">("");
   const [maxPrice, setMaxPrice] = useState<number | "">("");
   const [minRating, setMinRating] = useState<number>(0);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const priceError = minPrice !== "" && maxPrice !== "" && minPrice > maxPrice;
   const hasActiveFilters =
@@ -90,13 +92,28 @@ export function HotelsList() {
 
       {/* Filters */}
       <div className="mb-5 rounded-card bg-card border border-border shadow-card p-3 md:p-3.5">
-        <div className="mb-3 flex items-center justify-between border-b border-border pb-2 md:hidden">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-3 md:hidden">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((v) => !v)}
+            className="inline-flex min-h-11 items-center gap-2 text-left"
+            aria-expanded={filtersOpen}
+            aria-controls="hotel-filters"
+          >
             <SlidersHorizontal size={15} className="text-terracotta" />
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Filters
             </span>
-          </div>
+            {hasActiveFilters && !filtersOpen && (
+              <span className="rounded-full bg-terracotta-tint px-2 py-0.5 text-xs font-bold text-terracotta">
+                Active
+              </span>
+            )}
+            <ChevronDown
+              size={14}
+              className={`text-stone-500 transition-transform ${filtersOpen ? "rotate-180" : ""}`}
+            />
+          </button>
           {hasActiveFilters && (
             <button
               type="button"
@@ -107,7 +124,10 @@ export function HotelsList() {
             </button>
           )}
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.8fr_0.8fr_0.8fr_auto] lg:items-end">
+        <div
+          id="hotel-filters"
+          className={`${filtersOpen ? "mt-3 grid" : "hidden"} gap-3 border-t border-border pt-3 md:mt-0 md:grid md:border-t-0 md:pt-0 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.8fr_0.8fr_0.8fr_auto] lg:items-end`}
+        >
           <div className="flex min-w-0 flex-col gap-1">
             <label
               htmlFor="district"
