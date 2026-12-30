@@ -460,7 +460,7 @@ export default function LoginPage() {
                   disabled={resetSending}
                   className="inline-flex min-h-11 items-center px-2 text-xs font-bold text-terracotta hover:underline disabled:opacity-50"
                 >
-                  {resetSending ? "Sending reset email…" : "Forgot password?"}
+                  {resetSending ? "Sending reset email..." : "Forgot password?"}
                 </button>
               </div>
             )}
@@ -577,7 +577,7 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={() => router.push("/")}
-          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold text-stone-600 hover:bg-stone-100 hover:text-stone-800"
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-50 hover:text-stone-900 transition-colors"
         >
           Browse without account
         </button>

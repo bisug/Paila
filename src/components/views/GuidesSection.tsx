@@ -47,7 +47,7 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
             ? g.distance < 1
               ? `${Math.round(g.distance * 1000)} m`
               : `${g.distance.toFixed(1)} km`
-            : "—";
+            : "N/A";
 
           return (
             <article

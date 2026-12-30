@@ -73,7 +73,7 @@ import {
 import { useUserInterests } from "@/hooks/use-interests";
 import { sortByInterests, INTEREST_LABELS } from "@/lib/interests";
 
-// ── Location labeling policy ───────────────────────────────────────────────
+// â”€â”€ Location labeling policy â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Max distance (km) a user can be from a milestone for its label to be used
 // as their "current location" name. Beyond this, we fall back to "Your Location".
 const NEAREST_MILESTONE_MAX_KM = 25;
@@ -81,7 +81,7 @@ const NEAREST_MILESTONE_MAX_KM = 25;
 // tie-breaker (alphabetical label, then original index) decides the winner.
 const MILESTONE_TIE_EPSILON_KM = 0.05;
 
-// ── Filters ────────────────────────────────────────────────────────────────
+// â”€â”€ Filters â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 // Badge chip colour mapping
 const BADGE_COLORS: Record<string, string> = {
@@ -121,7 +121,7 @@ function AlertChip({ alert, onOpen }: { alert: LocalAlert; onOpen: (a: LocalAler
   );
 }
 
-// ── Shared primitives ───────────────────────────────────────────────────────
+// â”€â”€ Shared primitives â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function Rating({ rating, reviews }: { rating: number; reviews: number }) {
   return (
     <span className="inline-flex items-center gap-1">
@@ -141,7 +141,7 @@ function BadgeChip({ label }: { label: string }) {
   );
 }
 
-// ── Dashboard Widgets ───────────────────────────────────────────────────────
+// â”€â”€ Dashboard Widgets â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const ELEVATION_BY_LOCATION: Record<string, string> = {
   "Pokhara Lakeside": "822 m",
@@ -202,7 +202,7 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
 
   const cleanLocationName = location.name.replace(/\s*\(Return\)$/i, "").trim();
   const elevation =
-    ELEVATION_BY_LOCATION[cleanLocationName] ?? ELEVATION_BY_LOCATION[location.name] ?? "—";
+    ELEVATION_BY_LOCATION[cleanLocationName] ?? ELEVATION_BY_LOCATION[location.name] ?? "â€”";
   const isWet = weather?.condition.includes("Rain") || weather?.condition.includes("Thunder");
 
   return (
@@ -228,7 +228,7 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
           </div>
           <div className="flex items-baseline gap-2.5">
             <h3 className="text-3xl font-bold text-stone-900 tracking-tight tabular-nums">
-              {weather ? `${weather.temp}°` : error ? "—" : "..."}
+              {weather ? `${weather.temp}Â°` : error ? "â€”" : "..."}
             </h3>
             <span className="text-sm font-bold text-stone-700">
               {weather ? weather.condition : error ? "Unavailable" : "Loading..."}
@@ -236,7 +236,7 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
           </div>
           {weather && (
             <div className="text-xs font-medium text-stone-600 mt-0.5 tabular-nums">
-              Feels like {weather.feelsLike}° · Humidity {weather.humidity}%
+              Feels like {weather.feelsLike}Â° Â· Humidity {weather.humidity}%
             </div>
           )}
         </div>
@@ -401,7 +401,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
                   <div>
                     <h4 className="font-bold text-sm tracking-tight flex items-center gap-1.5">
                       <span>TIMS Card</span>
-                      <span className="text-xs text-stone-400 font-normal">· Tap to show QR</span>
+                      <span className="text-xs text-stone-400 font-normal">Â· Tap to show QR</span>
                     </h4>
                     <p className="text-xs uppercase font-bold tracking-wider text-stone-300">
                       Trekkers' Information Management
@@ -413,7 +413,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
                 </div>
                 <div className="space-y-0.5 mb-2.5">
                   <p className="text-xs text-stone-400 uppercase font-semibold">Trekker</p>
-                  <p className="font-semibold text-sm">Aarav Sharma</p>
+                  <p className="font-semibold text-sm">Sample traveler</p>
                 </div>
                 <div className="flex justify-between items-end pt-1 border-t border-stone-700/60">
                   <div>
@@ -444,7 +444,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
                   <div>
                     <h4 className="font-bold text-sm tracking-tight flex items-center gap-1.5">
                       <span>ACAP Entry Permit</span>
-                      <span className="text-xs text-emerald-200 font-normal">· Tap to show QR</span>
+                      <span className="text-xs text-emerald-200 font-normal">Â· Tap to show QR</span>
                     </h4>
                     <p className="text-xs uppercase font-bold tracking-wider text-emerald-200">
                       Annapurna Conservation Area
@@ -489,7 +489,7 @@ function CurrencyConverter({ rates }: { rates: Record<string, number> | null }) 
       <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-100 flex items-center justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-            Live Rate (Nepal Rastra Bank)
+            Exchange rate (estimate)
           </p>
           <p className="text-lg font-bold text-emerald-950 mt-0.5 tabular-nums">
             1 {sourceCode} = {currentRate ? currentRate.toFixed(2) : "..."} NPR
@@ -558,7 +558,7 @@ function FeaturedCard({
           alt={experience.title}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
-          loading="lazy"
+          priority
           className="object-cover"
         />
         <div className="absolute top-3 left-3">
@@ -699,7 +699,7 @@ function EmptyState({ query, onClear }: { query: string; onClear?: () => void })
   );
 }
 
-// ── Main component ─────────────────────────────────────────────────────────
+// â”€â”€ Main component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void }) {
   const [search, setSearch] = useState("");
@@ -892,7 +892,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
         </div>
       </section>
 
-      {/* ── Sticky search + filter bar ─────────────────────────────────── */}
+      {/* â”€â”€ Sticky search + filter bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div className="sticky top-14 md:top-16 z-20 bg-white border-b border-stone-100 px-4 md:px-8 py-3 shadow-sm">
         <div className="relative flex items-center gap-2">
           <div className="relative flex-1">
@@ -903,7 +903,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
             <input
               type="search"
               aria-label="Search experiences and places"
-              placeholder="Search experiences and places…"
+              placeholder="Search experiences and places"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="h-11 w-full rounded-xl border border-stone-200 bg-white pl-9 pr-4 text-base text-stone-800 placeholder-stone-500 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/30 transition-colors"
@@ -923,9 +923,15 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
             )}
           </button>
         </div>
+        <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Quick tasks">
+          <Link href="/hotels" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors">Find a stay</Link>
+          <Link href="/guides" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors">Find a guide</Link>
+          <Link href="/map" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors">Open map</Link>
+          <Link href="/transport" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors">Plan transport</Link>
+        </div>
       </div>
 
-      {/* ── Local Location Alerts Marquee ─────────────────────────────── */}
+      {/* â”€â”€ Local Location Alerts Marquee â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div className="bg-white border-b border-stone-100 py-2.5 px-4 md:px-8 overflow-hidden relative">
         <div className="flex items-center gap-2">
           <MapPin size={12} className="text-terracotta shrink-0" aria-hidden="true" />
@@ -989,7 +995,7 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
         </SheetContent>
       </Sheet>
 
-      {/* ── Dashboard Widgets (Only show when not searching) ──────────── */}
+      {/* â”€â”€ Dashboard Widgets (Only show when not searching) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       {!search && (
         <div className="px-4 md:px-8 py-6 md:py-8 border-b border-stone-100 bg-stone-50">
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
@@ -1024,8 +1030,8 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
         </div>
       )}
 
-      {/* ── Feed content ───────────────────────────────────────────────── */}
-      <div className="px-4 pt-7 pb-32 md:px-8 md:pt-9 md:pb-9 space-y-8">
+      {/* â”€â”€ Feed content â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      <div className="px-4 pt-7 pb-8 md:px-8 md:pt-9 md:pb-9 space-y-8">
         {!search && recommendations.length > 0 && (
           <section>
             <div className="flex items-end justify-between gap-4 mb-4">
@@ -1170,3 +1176,4 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
     </div>
   );
 }
+

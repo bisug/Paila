@@ -115,7 +115,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         onOpenSos={() => setSosOpen(true)}
       />
 
-      <LandscapeRail pathname={pathname} t={t} onOpenSos={() => setSosOpen(true)} />
+      <LandscapeRail
+        pathname={pathname}
+        t={t}
+        onOpenSos={() => setSosOpen(true)}
+        onOpenMenu={() => setSidebarOpen(true)}
+      />
 
       <div className="flex-1 flex flex-col min-w-0 landscape-content-offset">
         <MobileHeader
@@ -126,7 +131,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           onToggleDrawer={() => setSidebarOpen(!sidebarOpen)}
         />
 
-        <main id="main-content" tabIndex={-1} className="flex-1 pb-0 md:pb-6 min-h-0">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 min-h-0 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-6"
+        >
           <div className="w-full h-full md:max-w-5xl xl:max-w-6xl md:mx-auto">{children}</div>
         </main>
       </div>

@@ -10,7 +10,6 @@ import {
   Footprints,
   HeartHandshake,
   Hotel as HotelIcon,
-  Menu,
   PanelLeftClose,
   PanelLeftOpen,
   Shield,
@@ -23,7 +22,7 @@ import { SidebarGuidesGroup } from "@/components/layout/SidebarGuidesGroup";
 import { RoleBadge } from "@/components/layout/RoleBadge";
 import { useUserRoles } from "@/hooks/use-user-roles";
 import { supabase } from "@/integrations/supabase/client";
-import { navItems, navKeyFor } from "@/lib/data/nav";
+import { navItems, navKeyFor, primaryNavItems, toolNavItems } from "@/lib/data/nav";
 import { NOTIFICATIONS_CHANGED_EVENT } from "@/lib/notifications";
 
 type SyncState = {
@@ -59,13 +58,7 @@ function routeActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function hotelActive(pathname: string) {
-  return pathname.startsWith("/hotels") || pathname.startsWith("/booking");
-}
 
-function impactActive(pathname: string) {
-  return pathname.startsWith("/impact");
-}
 
 function navLabel(t: TFunction, href: string, fallback: string) {
   return t(`nav.${navKeyFor(href)}`, fallback);
@@ -202,46 +195,30 @@ function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized
           Explore
         </p>
       )}
-      {navItems
-        .filter((item) => ["/", "/map"].includes(item.href))
-        .map((item) => (
-          <NavLink
-            key={item.href}
-            href={item.href}
-            label={navLabel(t, item.href, item.label)}
-            icon={item.icon}
-            active={routeActive(pathname, item.href)}
-          />
-        ))}
-      <NavLink
-        href="/hotels"
-        label={t("nav.hotels", "Hotels")}
-        icon={HotelIcon}
-        active={hotelActive(pathname)}
-      />
-      <NavLink
-        href="/impact"
-        label={t("nav.impact", "Impact")}
-        icon={HeartHandshake}
-        active={impactActive(pathname)}
-      />
+      {primaryNavItems.map((item) => (
+        <NavLink
+          key={item.href}
+          href={item.href}
+          label={navLabel(t, item.href, item.label)}
+          icon={item.icon}
+          active={routeActive(pathname, item.href)}
+        />
+      ))}
 
       {!minimized && (
         <p className="px-3 pb-1 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
           Tools
         </p>
       )}
-      {navItems
-        .filter((item) => ["/scan", "/talk", "/transport"].includes(item.href))
-        .map((item) => (
-          <NavLink
-            key={item.href}
-            href={item.href}
-            label={navLabel(t, item.href, item.label)}
-            icon={item.icon}
-            active={routeActive(pathname, item.href)}
-          />
-        ))}
+      {toolNavItems.map((item) => (
+        <NavLink
+          key={item.href}
+          href={item.href}
+          label={navLabel(t, item.href, item.label)}
+          icon={item.icon}
+          active={routeActive(pathname, item.href)}
+        />
+      ))}
 
       {isHost && (
         <Link
@@ -437,7 +414,8 @@ export function LandscapeRail({
   pathname,
   t,
   onOpenSos,
-}: ShellNavProps & { onOpenSos: () => void }) {
+  onOpenMenu,
+}: ShellNavProps & { onOpenSos: () => void; onOpenMenu: () => void }) {
   return (
     <aside className="landscape-rail hidden flex-col w-14 bg-white border-r border-stone-200 z-40 fixed top-0 left-0 h-full shrink-0">
       <div className="flex items-center justify-center h-11 border-b border-stone-100 shrink-0">
@@ -470,48 +448,18 @@ export function LandscapeRail({
             </Link>
           );
         })}
-        <Link
-          href="/hotels"
-          title={t("nav.hotels", "Hotels")}
-          aria-label={t("nav.hotels", "Hotels")}
-          aria-current={hotelActive(pathname) ? "page" : undefined}
-          className={`flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
-            hotelActive(pathname)
-              ? "bg-terracotta/10 text-terracotta"
-              : "text-stone-600 hover:bg-stone-100"
-          }`}
-        >
-          <HotelIcon size={18} strokeWidth={hotelActive(pathname) ? 2.5 : 1.8} />
-        </Link>
-        <Link
-          href="/impact"
-          title={t("nav.impact", "Impact")}
-          aria-label={t("nav.impact", "Impact")}
-          aria-current={impactActive(pathname) ? "page" : undefined}
-          className={`flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
-            impactActive(pathname)
-              ? "bg-terracotta/10 text-terracotta"
-              : "text-stone-600 hover:bg-stone-100"
-          }`}
-        >
-          <HeartHandshake size={18} strokeWidth={impactActive(pathname) ? 2.5 : 1.8} />
-        </Link>
         <SidebarGuidesGroup variant="rail" />
       </nav>
       <div className="flex flex-col items-center pb-2 gap-1 shrink-0 border-t border-stone-100 pt-1.5">
-        <Link
-          href="/profile"
-          title={t("nav.profile", "Profile")}
-          aria-label={t("nav.profile", "Profile")}
-          aria-current={routeActive(pathname, "/profile") ? "page" : undefined}
-          className={`flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
-            routeActive(pathname, "/profile")
-              ? "bg-terracotta/10 text-terracotta"
-              : "text-stone-600 hover:bg-stone-100"
-          }`}
+        <button
+          type="button"
+          onClick={onOpenMenu}
+          title={t("nav.profile", "Profile and menu")}
+          aria-label={t("nav.profile", "Profile and menu")}
+          className="flex items-center justify-center w-11 h-11 rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
         >
-          <User size={18} strokeWidth={routeActive(pathname, "/profile") ? 2.5 : 1.8} />
-        </Link>
+          <User size={18} strokeWidth={1.8} />
+        </button>
         <button
           onClick={onOpenSos}
           title={t("actions.sos", "Emergency SOS")}
@@ -576,9 +524,10 @@ export function MobileHeader({
         <button
           onClick={onToggleDrawer}
           className="md:hidden landscape-show-flex h-11 w-11 flex items-center justify-center rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
-          aria-label={t("actions.menu")}
+          aria-label={t("nav.profile", "Profile and menu")}
+          title={t("nav.profile", "Profile and menu")}
         >
-          <Menu size={20} />
+          <User size={20} />
         </button>
       </div>
     </header>
@@ -594,7 +543,7 @@ export function MobileBottomNav({
     { href: "/", label: "Home", icon: navItems[0].icon },
     { href: "/map", label: "Map", icon: navItems[1].icon },
     { href: "/hotels", label: "Hotels", icon: HotelIcon },
-    { href: "/profile", label: "Profile", icon: User },
+    { href: "/impact", label: "Impact", icon: primaryNavItems.find((i) => i.href === "/impact")?.icon ?? HeartHandshake },
   ];
 
   return (
@@ -636,13 +585,13 @@ export function MobileBottomNav({
           type="button"
           onClick={onOpenMenu}
           className="flex flex-col items-center justify-center gap-0.5 py-1 px-1 text-muted-foreground hover:text-foreground transition-all"
-          aria-label={t("actions.menu", "Menu")}
+          aria-label={t("nav.profile", "Profile & menu")}
         >
           <div className="flex h-7 w-11 items-center justify-center rounded-full">
-            <Menu size={20} strokeWidth={1.8} />
+            <User size={20} strokeWidth={1.8} />
           </div>
           <span className="max-w-full text-center text-xs leading-[1.15] font-semibold tracking-tight">
-            {t("actions.menu", "Menu")}
+            {t("nav.profile", "Profile")}
           </span>
         </button>
       </div>
@@ -694,98 +643,60 @@ export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerPr
               Explore
             </p>
             <div className="space-y-1">
-              {navItems
-                .filter((item) => ["/", "/map"].includes(item.href))
-                .map((item) => {
-                  const Icon = item.icon;
-                  const active = routeActive(pathname, item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={onClose}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
-                        active
-                          ? "bg-terracotta/10 text-terracotta font-bold"
-                          : "text-stone-600 hover:bg-stone-100"
-                      }`}
-                    >
-                      <Icon
-                        size={19}
-                        strokeWidth={active ? 2.5 : 1.8}
-                        className={active ? "text-terracotta" : "text-stone-600"}
-                      />
-                      {navLabel(t, item.href, item.label)}
-                    </Link>
-                  );
-                })}
-              <Link
-                href="/hotels"
-                onClick={onClose}
-                aria-current={hotelActive(pathname) ? "page" : undefined}
-                className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
-                  hotelActive(pathname)
-                    ? "bg-terracotta/10 text-terracotta font-bold"
-                    : "text-stone-600 hover:bg-stone-100"
-                }`}
-              >
-                <HotelIcon
-                  size={19}
-                  strokeWidth={hotelActive(pathname) ? 2.5 : 1.8}
-                  className={hotelActive(pathname) ? "text-terracotta" : "text-stone-600"}
-                />
-                {t("nav.hotels", "Hotels")}
-              </Link>
-              <Link
-                href="/impact"
-                onClick={onClose}
-                aria-current={impactActive(pathname) ? "page" : undefined}
-                className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
-                  impactActive(pathname)
-                    ? "bg-terracotta/10 text-terracotta font-bold"
-                    : "text-stone-600 hover:bg-stone-100"
-                }`}
-              >
-                <HeartHandshake
-                  size={19}
-                  strokeWidth={impactActive(pathname) ? 2.5 : 1.8}
-                  className={impactActive(pathname) ? "text-terracotta" : "text-stone-600"}
-                />
-                {t("nav.impact", "Impact")}
-              </Link>
+              {primaryNavItems.map((item) => {
+                const Icon = item.icon;
+                const active = routeActive(pathname, item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onClose}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
+                      active
+                        ? "bg-terracotta/10 text-terracotta font-bold"
+                        : "text-stone-600 hover:bg-stone-100"
+                    }`}
+                  >
+                    <Icon
+                      size={19}
+                      strokeWidth={active ? 2.5 : 1.8}
+                      className={active ? "text-terracotta" : "text-stone-600"}
+                    />
+                    {navLabel(t, item.href, item.label)}
+                  </Link>
+                );
+              })}
             </div>
 
             <p className="px-3 pb-2 pt-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Tools
             </p>
             <div className="space-y-1">
-              {navItems
-                .filter((item) => ["/scan", "/talk", "/transport"].includes(item.href))
-                .map((item) => {
-                  const Icon = item.icon;
-                  const active = routeActive(pathname, item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={onClose}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
-                        active
-                          ? "bg-terracotta/10 text-terracotta font-bold"
-                          : "text-stone-600 hover:bg-stone-100"
-                      }`}
-                    >
-                      <Icon
-                        size={19}
-                        strokeWidth={active ? 2.5 : 1.8}
-                        className={active ? "text-terracotta" : "text-stone-600"}
-                      />
-                      {navLabel(t, item.href, item.label)}
-                    </Link>
-                  );
-                })}
+              {toolNavItems.map((item) => {
+                const Icon = item.icon;
+                const active = routeActive(pathname, item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onClose}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
+                      active
+                        ? "bg-terracotta/10 text-terracotta font-bold"
+                        : "text-stone-600 hover:bg-stone-100"
+                    }`}
+                  >
+                    <Icon
+                      size={19}
+                      strokeWidth={active ? 2.5 : 1.8}
+                      className={active ? "text-terracotta" : "text-stone-600"}
+                    />
+                    {navLabel(t, item.href, item.label)}
+                  </Link>
+                );
+              })}
             </div>
             {isHost && (
               <Link
