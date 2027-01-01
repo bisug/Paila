@@ -74,8 +74,8 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Fixed
 
-- Mobile navigation: bottom nav reduced to 5 primary tabs plus a Menu action; drawer menu grouped into Explore/Tools sections for clearer navigation.
-- Desktop sidebar: simplified header (removed squeezed status pill/logo-toggle), grouped nav sections (Explore/Tools/Guides), moved sync status to footer.
+- Mobile navigation: bottom nav now uses a clear Menu action (not Profile) for the drawer, header profile icon links directly to profile, and the mobile drawer hides duplicate primary tabs while keeping tools/guides/actions.
+- Desktop sidebar: collapsed brand stacks cleanly, nav groups stay scanable (Explore/Tools/Guides), and footer clutter is reduced by grouping sync, language, and role context.
 - Map page: compact location-permission banner, hide redundant "Start exploring" when checkpoints exist, and taller mobile map viewport.
 - Hotels: filters collapse by default on mobile with an active-filter indicator.
 - Home: alert chip max width clamped to avoid oversized chips.
