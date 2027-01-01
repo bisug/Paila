@@ -6,6 +6,9 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 ### Added
 
+- Full account settings page (`/profile/settings`) with profile editing, photo upload/remove, email and password changes (current-password verification), preferences (notifications, time zone, language, app version), billing/booking receipts, data export, global sign-out, support contact, and permanent account deletion (password + confirmation).
+- Settings server action (`src/lib/actions/settings.ts`) for authenticated account deletion.
+- Reusable dialog UI primitive (`src/components/ui/dialog.tsx`).
 - Forgot-password reset flow: login reset link, `/update-password` page via existing auth callback.
 - E2E guard suite (`e2e/audit-guards.e2e.ts`): per-route overflow/h1/main/images/console asserts plus axe WCAG 2.2 AA on key routes.
 - Lazy locale chunks: only `en-US` ships initially; other locales load on first selection.

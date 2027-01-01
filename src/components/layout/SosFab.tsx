@@ -163,11 +163,11 @@ export function SosFab({ label, onOpen }: SosFabProps) {
         opacity: ready ? 1 : 0,
         touchAction: "none",
       }}
-      className={`z-30 inline-flex min-h-[44px] cursor-grab items-center gap-2 rounded-full border border-red-200 bg-white/95 py-2 pl-3 pr-4 text-sm font-semibold text-red-700 shadow-float backdrop-blur-md transition-colors hover:bg-red-50 hover:text-red-800 active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+      className={`z-30 inline-flex min-h-[44px] cursor-grab items-center gap-2 rounded-full border border-destructive/25 bg-card/95 py-2 pl-3 pr-4 text-sm font-semibold text-destructive shadow-float backdrop-blur-md transition-colors hover:bg-destructive/10 active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive ${
         !pos ? "bottom-[calc(5.75rem+env(safe-area-inset-bottom))] md:bottom-6" : ""
       }`}
     >
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-red-100 text-red-700">
+      <span className="grid h-7 w-7 place-items-center rounded-full bg-destructive/10 text-destructive">
         <Shield size={14} />
       </span>
       <span>{label}</span>

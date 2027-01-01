@@ -89,7 +89,7 @@ function NotificationsBell({ t, label }: { t: TFunction; label?: string }) {
       href="/notifications"
       aria-label={t("nav.notifications", "Notifications")}
       title={label ?? t("nav.notifications", "Notifications")}
-      className="relative grid h-11 w-11 place-items-center rounded-lg text-stone-600 hover:bg-stone-100 transition-colors"
+      className="relative grid h-11 w-11 place-items-center rounded-lg text-muted-foreground hover:bg-muted transition-colors"
     >
       <Bell size={20} strokeWidth={1.8} />
       {unread > 0 && (
@@ -113,7 +113,7 @@ function SyncStatusBadge({
         onClick={onOpenSync}
         aria-label={label}
         title={label}
-        className="grid h-11 w-11 place-items-center rounded-xl transition-colors hover:bg-stone-100 text-stone-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+        className="grid h-11 w-11 place-items-center rounded-xl transition-colors hover:bg-muted text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
       >
         <span
           className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
@@ -248,7 +248,7 @@ function SidebarBrand() {
         <button
           type="button"
           onClick={() => toggleSidebar()}
-          className={`${collapsed ? "" : "ml-auto"} grid h-10 w-10 place-items-center rounded-lg text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta`}
+          className={`${collapsed ? "" : "ml-auto"} grid h-10 w-10 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta`}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
@@ -363,14 +363,14 @@ function SidebarFooterActions({ t, isOffline, onOpenSync }: SyncState & { t: TFu
       <div
         className={
           collapsed
-            ? "mt-1 border-t border-stone-200/80 pt-2"
-            : "mt-1 border-t border-stone-200/80 px-1 pt-3"
+            ? "mt-1 border-t border-border/80 pt-2"
+            : "mt-1 border-t border-border/80 px-1 pt-3"
         }
       >
         <button
           type="button"
           onClick={onOpenSync}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-lg text-sm text-stone-500 transition-colors hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg text-sm text-muted-foreground transition-colors hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${
             collapsed ? "h-9 w-9 justify-center px-0" : "px-1.5"
           }`}
           aria-label={statusLabel}
@@ -410,7 +410,7 @@ export function LandscapeRail({
   const scanItem = toolNavItems.find((item) => item.key === "scan");
 
   return (
-    <aside className="landscape-rail hidden flex-col w-14 bg-white border-r border-stone-200 z-40 fixed top-0 left-0 h-full shrink-0">
+    <aside className="landscape-rail hidden flex-col w-14 bg-card border-r border-border z-40 fixed top-0 left-0 h-full shrink-0">
       <div className="flex items-center justify-center h-11 border-b border-stone-100 shrink-0">
         <Link
           href="/"
@@ -437,7 +437,7 @@ export function LandscapeRail({
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={`flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
-                active ? "bg-terracotta/10 text-terracotta" : "text-stone-600 hover:bg-stone-100"
+                active ? "bg-terracotta/10 text-terracotta" : "text-muted-foreground hover:bg-muted"
               }`}
             >
               <Icon size={18} strokeWidth={active ? 2.5 : 1.8} />
@@ -455,7 +455,7 @@ export function LandscapeRail({
               className={`flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
                 routeActive(pathname, scanItem.href)
                   ? "bg-terracotta/10 text-terracotta"
-                  : "text-stone-600 hover:bg-stone-100"
+                  : "text-muted-foreground hover:bg-muted"
               }`}
             >
               <scanItem.icon
@@ -473,7 +473,7 @@ export function LandscapeRail({
           title={t("nav.more", "More")}
           aria-label={t("nav.more", "More")}
           aria-haspopup="dialog"
-          className="flex items-center justify-center w-11 h-11 rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
+          className="flex items-center justify-center w-11 h-11 rounded-xl text-muted-foreground hover:bg-muted transition-colors"
         >
           <Menu size={18} strokeWidth={1.8} />
         </button>
@@ -524,7 +524,7 @@ export function MobileHeader({ title, t, isOffline, onOpenSync }: MobileHeaderPr
         <NotificationsBell t={t} />
         <Link
           href="/profile"
-          className="hidden md:flex h-11 w-11 items-center justify-center rounded-xl text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+          className="hidden md:flex h-11 w-11 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
           aria-label={t("nav.profile", "Profile")}
           title={t("nav.profile", "Profile")}
         >

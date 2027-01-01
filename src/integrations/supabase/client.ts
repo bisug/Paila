@@ -488,20 +488,39 @@ class Query implements PromiseLike<{ data: any; error: any; count?: number }> {
 // ── Storage stub ─────────────────────────────────────────────────────────────
 const PLACEHOLDER_ID_IMAGE =
   "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=70";
+const storageObjects = new Map<string, string>();
 
 const storage = {
-  from(_bucket: string) {
+  from(bucket: string) {
     return {
-      async upload(path: string) {
+      async upload(path: string, file?: File | Blob | string) {
+        const key = `${bucket}/${path}`;
+        if (typeof file === "string") {
+          storageObjects.set(key, file);
+        } else if (file && typeof (file as Blob).size === "number") {
+          try {
+            storageObjects.set(key, URL.createObjectURL(file as Blob));
+          } catch {
+            storageObjects.set(key, PLACEHOLDER_ID_IMAGE);
+          }
+        } else {
+          storageObjects.set(key, PLACEHOLDER_ID_IMAGE);
+        }
         return { data: { path }, error: null };
       },
-      async createSignedUrl(_path: string, _expiresIn: number) {
-        return { data: { signedUrl: PLACEHOLDER_ID_IMAGE }, error: null };
+      async createSignedUrl(path: string, _expiresIn: number) {
+        const key = `${bucket}/${path}`;
+        return {
+          data: { signedUrl: storageObjects.get(key) ?? PLACEHOLDER_ID_IMAGE },
+          error: null,
+        };
       },
-      getPublicUrl(_path: string) {
-        return { data: { publicUrl: PLACEHOLDER_ID_IMAGE } };
+      getPublicUrl(path: string) {
+        const key = `${bucket}/${path}`;
+        return { data: { publicUrl: storageObjects.get(key) ?? PLACEHOLDER_ID_IMAGE } };
       },
-      async remove(_paths: string[]) {
+      async remove(paths: string[]) {
+        for (const p of paths) storageObjects.delete(`${bucket}/${p}`);
         return { data: null, error: null };
       },
     };
@@ -533,7 +552,8 @@ const auth = {
     callback("SIGNED_IN", demoSession);
     return { data: { subscription: { unsubscribe: () => {} } } };
   },
-  async signInWithPassword() {
+  async signInWithPassword(_creds?: { email?: string; phone?: string; password?: string }) {
+    // Demo mode: accept any credentials to keep the local demo frictionless.
     return { data: { session: demoSession, user: demoUser }, error: null };
   },
   async signUp() {
@@ -541,7 +561,7 @@ const auth = {
     return { data: { session: demoSession, user: demoUser }, error: null };
   },
   async signInWithOAuth(opts?: { options?: { redirectTo?: string } }) {
-    // Demo: no real provider round-trip — jump straight to the post-auth target.
+    // Demo: no real provider round-trip; jump straight to the post-auth target.
     if (typeof window !== "undefined") {
       window.location.assign(extractNext(opts?.options?.redirectTo));
     }
@@ -553,8 +573,13 @@ const auth = {
   async resend() {
     return { data: {}, error: null };
   },
-  async updateUser(attrs?: { data?: Record<string, unknown> }) {
+  async updateUser(attrs?: { email?: string; password?: string; data?: Record<string, unknown> }) {
     if (attrs?.data) Object.assign(demoUser.user_metadata, attrs.data);
+    if (attrs?.email) demoUser.email = attrs.email;
+    if (attrs?.password) {
+      // Demo mode: no real password storage; record the intent.
+      (demoUser.user_metadata as Record<string, unknown>).password_updated_at = nowIso();
+    }
     demoUser.updated_at = nowIso();
     return { data: { user: demoUser }, error: null };
   },
@@ -564,7 +589,7 @@ const auth = {
   async exchangeCodeForSession() {
     return { data: { session: demoSession }, error: null };
   },
-  async signOut() {
+  async signOut(_opts?: { scope?: "global" | "local" | "others" }) {
     return { error: null };
   },
 };

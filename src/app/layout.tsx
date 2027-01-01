@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${lato.variable} bg-stone-100 font-sans antialiased`}
+        className={`${lato.variable} bg-background font-sans antialiased`}
         suppressHydrationWarning
       >
         <Providers>{children}</Providers>

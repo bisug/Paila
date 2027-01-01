@@ -137,7 +137,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.22 0.006 60);
 
-  /* Deep terracotta — white label text meets WCAG AA (~4.6:1). */
+  /* Deep terracotta - white label text meets WCAG AA (~4.6:1). */
   --primary: oklch(0.5 0.16 32);
   --primary-foreground: oklch(0.985 0.004 85);
   --secondary: oklch(0.935 0.004 70);
@@ -353,7 +353,7 @@ select {
 /* ─── Reusable form field (terracotta-focused system input) ─── */
 @layer components {
   .input {
-    @apply w-full rounded-xl border border-input bg-white px-3 py-2.5 text-base font-medium text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-terracotta focus:ring-2 focus:ring-terracotta/30 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground;
+    @apply w-full rounded-xl border border-input bg-card px-3 py-2.5 text-base font-medium text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-terracotta focus:ring-2 focus:ring-terracotta/30 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground;
   }
 }
 

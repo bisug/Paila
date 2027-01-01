@@ -105,7 +105,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       onOpenChange={(open) => setSidebarMinimized(!open)}
       openMobile={sidebarOpen}
       onOpenMobileChange={setSidebarOpen}
-      className="bg-stone-100 font-sans flex-col md:flex-row"
+      className="bg-background font-sans flex-col md:flex-row"
     >
       <a
         href="#main-content"
