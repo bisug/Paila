@@ -1,6 +1,16 @@
 {
-  "app": { "name": "파일라", "tagline": "모든 여정은 한 걸음부터 시작된다" },
-  "status": { "online": "온라인", "offline": "오프라인" },
+  "app": {
+    "name": "파일라",
+    "tagline": "모든 여정은 한 걸음부터 시작된다"
+  },
+  "status": {
+    "online": "온라인",
+    "offline": "오프라인",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "offlineValid": "Offline valid"
+  },
   "nav": {
     "home": "홈",
     "map": "지도",
@@ -10,7 +20,18 @@
     "impact": "영향",
     "profile": "프로필",
     "notifications": "알림",
-    "hotels": "호텔"
+    "hotels": "호텔",
+    "guides": "Guides",
+    "explore": "Explore",
+    "tools": "Tools",
+    "workspace": "Workspace",
+    "primary": "Primary navigation",
+    "more": "More",
+    "hostBookings": "Host bookings",
+    "guideVerification": "Guide verification",
+    "reviewGuideSubmissions": "Review guide submissions",
+    "myBookings": "My bookings",
+    "admin": "Admin"
   },
   "actions": {
     "sos": "긴급 SOS",
@@ -21,9 +42,14 @@
     "save": "저장",
     "cancel": "취소",
     "retry": "다시 시도",
-    "goHome": "홈으로"
+    "goHome": "홈으로",
+    "signIn": "Sign in",
+    "skipToContent": "Skip to content"
   },
-  "language": { "label": "언어", "change": "언어 변경" },
+  "language": {
+    "label": "언어",
+    "change": "언어 변경"
+  },
   "onboarding": {
     "title": "네팔의 무엇이 끌리나요?",
     "subtitle": "최소 {{count}}개 선택 — 일치하는 현지 경험을 우선합니다.",
@@ -42,10 +68,66 @@
     "festivals": "축제와 문화",
     "handicrafts": "수공예"
   },
-  "sync": { "title": "오프라인 및 동기화", "subtitle": "로컬 오프라인 저장소 관리" },
+  "sync": {
+    "title": "오프라인 및 동기화",
+    "subtitle": "로컬 오프라인 저장소 관리"
+  },
   "errors": {
     "notFound": "페이지를 찾을 수 없음",
     "notFoundBody": "찾는 경로가 존재하지 않습니다.",
     "generic": "문제가 발생했습니다"
+  },
+  "roles": {
+    "roleView": "Role view",
+    "viewingAs": "Viewing as",
+    "viewHint": "Switch the app view for your assigned roles. This does not change permissions.",
+    "switchView": "Switch role view",
+    "switchTitle": "Switch to {{role}} view?",
+    "includes": "What this view includes",
+    "currentView": "Current view:",
+    "availableOnAccount": "Available on your account",
+    "all": "All access",
+    "traveller": "Traveller",
+    "host": "Host",
+    "guide": "Guide",
+    "verifier": "Verifier",
+    "admin": "Admin"
+  },
+  "profile": {
+    "loading": "Loading profile",
+    "signInPrompt": "Sign in to see your profile, permits, and bookings.",
+    "traveller": "Traveller",
+    "incompleteTitle": "Your profile is incomplete",
+    "incompleteBody": "Add your name, age and details.",
+    "signedInAs": "Signed in as {{identifier}}",
+    "myTrip": "My trip",
+    "myBookingsHint": "Your booked stays",
+    "digitalPermits": "Digital permits (sample)",
+    "digitalPermitsHint": "Show QR pass for trail checkpoints",
+    "unreadCount": "{{count}} unread",
+    "allCaughtUp": "All caught up",
+    "guidesHint": "Find and connect with local guides",
+    "transportHint": "Find local routes and travel options",
+    "talkHint": "Translate and use travel phrases",
+    "impactHint": "See how travel supports local communities",
+    "account": "Account",
+    "details": "Profile & details",
+    "detailsHint": "Your personal info, roles and impact",
+    "settings": "Settings",
+    "settingsHint": "Language, preferences and security",
+    "safetyOffline": "Safety & offline",
+    "safetyTitle": "Emergency SOS",
+    "safetyHint": "Open emergency contacts and share your location.",
+    "offlineGuide": "Offline guide",
+    "offlineGuideHint": "Maps, bookings and phrases stay available offline once loaded.",
+    "loggingOut": "Logging out...",
+    "logOut": "Log out",
+    "exploreTools": "Explore & tools"
+  },
+  "workspace": {
+    "hostBookingsHint": "Review and confirm guest stays at your listings",
+    "guideVerificationHint": "NTB credentials, guiding regions and status",
+    "scanHint": "Scan trekker permits and guide QR codes",
+    "reviewGuidesHint": "Approve or reject guide license submissions"
   }
 }

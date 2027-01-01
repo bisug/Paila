@@ -5,18 +5,33 @@
   },
   "status": {
     "online": "Online",
-    "offline": "Offline"
+    "offline": "Offline",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "offlineValid": "Offline valid"
   },
   "nav": {
     "home": "Home",
     "map": "Map",
-    "scan": "Scan",
+    "scan": "Scan permits",
     "talk": "Talk",
-    "transport": "Transit",
+    "transport": "Transport",
     "impact": "Impact",
     "profile": "Profile",
     "notifications": "Notifications",
-    "hotels": "Hotels"
+    "hotels": "Stays",
+    "guides": "Guides",
+    "explore": "Explore",
+    "tools": "Tools",
+    "workspace": "Workspace",
+    "primary": "Primary navigation",
+    "more": "More",
+    "hostBookings": "Host bookings",
+    "guideVerification": "Guide verification",
+    "reviewGuideSubmissions": "Review guide submissions",
+    "myBookings": "My bookings",
+    "admin": "Admin"
   },
   "actions": {
     "sos": "Emergency SOS",
@@ -27,7 +42,9 @@
     "save": "Save",
     "cancel": "Cancel",
     "retry": "Try again",
-    "goHome": "Go home"
+    "goHome": "Go home",
+    "signIn": "Sign in",
+    "skipToContent": "Skip to content"
   },
   "language": {
     "label": "Language",
@@ -35,7 +52,7 @@
   },
   "onboarding": {
     "title": "What pulls you to Nepal?",
-    "subtitle": "Pick at least {{count}} — we'll prioritize local experiences that match.",
+    "subtitle": "Pick at least {{count}} â€” we\u0027ll prioritize local experiences that match.",
     "needMore": "Pick {{count}} more to continue, or skip.",
     "selectedCount": "({{count}} selected)"
   },
@@ -44,20 +61,73 @@
     "temples": "Temples",
     "monasteries": "Monasteries",
     "historical": "Historical Sites",
-    "food": "Food & Cuisine",
-    "wellness": "Wellness & Yoga",
-    "wildlife": "Wildlife & Nature",
-    "villages": "Villages & Homestays",
-    "festivals": "Festivals & Culture",
+    "food": "Food \u0026 Cuisine",
+    "wellness": "Wellness \u0026 Yoga",
+    "wildlife": "Wildlife \u0026 Nature",
+    "villages": "Villages \u0026 Homestays",
+    "festivals": "Festivals \u0026 Culture",
     "handicrafts": "Handicrafts"
   },
   "sync": {
-    "title": "Offline & Sync",
+    "title": "Offline \u0026 Sync",
     "subtitle": "Manage offline local storage"
   },
   "errors": {
     "notFound": "Page not found",
-    "notFoundBody": "The trail you're looking for doesn't exist.",
+    "notFoundBody": "The trail you\u0027re looking for doesn\u0027t exist.",
     "generic": "Something went wrong"
+  },
+  "roles": {
+    "roleView": "Role view",
+    "viewingAs": "Viewing as",
+    "viewHint": "Switch the app view for your assigned roles. This does not change permissions.",
+    "switchView": "Switch role view",
+    "switchTitle": "Switch to {{role}} view?",
+    "includes": "What this view includes",
+    "currentView": "Current view:",
+    "availableOnAccount": "Available on your account",
+    "all": "All access",
+    "traveller": "Traveller",
+    "host": "Host",
+    "guide": "Guide",
+    "verifier": "Verifier",
+    "admin": "Admin"
+  },
+  "profile": {
+    "loading": "Loading profile",
+    "signInPrompt": "Sign in to see your profile, permits, and bookings.",
+    "traveller": "Traveller",
+    "incompleteTitle": "Your profile is incomplete",
+    "incompleteBody": "Add your name, age and details.",
+    "signedInAs": "Signed in as {{identifier}}",
+    "myTrip": "My trip",
+    "myBookingsHint": "Your booked stays",
+    "digitalPermits": "Digital permits (sample)",
+    "digitalPermitsHint": "Show QR pass for trail checkpoints",
+    "unreadCount": "{{count}} unread",
+    "allCaughtUp": "All caught up",
+    "guidesHint": "Find and connect with local guides",
+    "transportHint": "Find local routes and travel options",
+    "talkHint": "Translate and use travel phrases",
+    "impactHint": "See how travel supports local communities",
+    "account": "Account",
+    "details": "Profile \u0026 details",
+    "detailsHint": "Your personal info, roles and impact",
+    "settings": "Settings",
+    "settingsHint": "Language, preferences and security",
+    "safetyOffline": "Safety \u0026 offline",
+    "safetyTitle": "Emergency SOS",
+    "safetyHint": "Open emergency contacts and share your location.",
+    "offlineGuide": "Offline guide",
+    "offlineGuideHint": "Maps, bookings and phrases stay available offline once loaded.",
+    "loggingOut": "Logging out...",
+    "logOut": "Log out",
+    "exploreTools": "Explore \u0026 tools"
+  },
+  "workspace": {
+    "hostBookingsHint": "Review and confirm guest stays at your listings",
+    "guideVerificationHint": "NTB credentials, guiding regions and status",
+    "scanHint": "Scan trekker permits and guide QR codes",
+    "reviewGuidesHint": "Approve or reject guide license submissions"
   }
 }

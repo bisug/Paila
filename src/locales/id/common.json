@@ -1,6 +1,16 @@
 {
-  "app": { "name": "Paila", "tagline": "Setiap perjalanan dimulai dengan satu langkah" },
-  "status": { "online": "Daring", "offline": "Luring" },
+  "app": {
+    "name": "Paila",
+    "tagline": "Setiap perjalanan dimulai dengan satu langkah"
+  },
+  "status": {
+    "online": "Daring",
+    "offline": "Luring",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "offlineValid": "Offline valid"
+  },
   "nav": {
     "home": "Beranda",
     "map": "Peta",
@@ -10,7 +20,18 @@
     "impact": "Dampak",
     "profile": "Profil",
     "notifications": "Notifikasi",
-    "hotels": "Hotel"
+    "hotels": "Hotel",
+    "guides": "Guides",
+    "explore": "Explore",
+    "tools": "Tools",
+    "workspace": "Workspace",
+    "primary": "Primary navigation",
+    "more": "More",
+    "hostBookings": "Host bookings",
+    "guideVerification": "Guide verification",
+    "reviewGuideSubmissions": "Review guide submissions",
+    "myBookings": "My bookings",
+    "admin": "Admin"
   },
   "actions": {
     "sos": "SOS Darurat",
@@ -21,9 +42,14 @@
     "save": "Simpan",
     "cancel": "Batal",
     "retry": "Coba lagi",
-    "goHome": "Ke beranda"
+    "goHome": "Ke beranda",
+    "signIn": "Sign in",
+    "skipToContent": "Skip to content"
   },
-  "language": { "label": "Bahasa", "change": "Ubah bahasa" },
+  "language": {
+    "label": "Bahasa",
+    "change": "Ubah bahasa"
+  },
   "onboarding": {
     "title": "Apa yang menarik Anda ke Nepal?",
     "subtitle": "Pilih minimal {{count}} — kami prioritaskan pengalaman lokal yang cocok.",
@@ -42,10 +68,66 @@
     "festivals": "Festival & budaya",
     "handicrafts": "Kerajinan tangan"
   },
-  "sync": { "title": "Luring & sinkron", "subtitle": "Kelola penyimpanan luring lokal" },
+  "sync": {
+    "title": "Luring & sinkron",
+    "subtitle": "Kelola penyimpanan luring lokal"
+  },
   "errors": {
     "notFound": "Halaman tidak ditemukan",
     "notFoundBody": "Jalur yang Anda cari tidak ada.",
     "generic": "Terjadi kesalahan"
+  },
+  "roles": {
+    "roleView": "Role view",
+    "viewingAs": "Viewing as",
+    "viewHint": "Switch the app view for your assigned roles. This does not change permissions.",
+    "switchView": "Switch role view",
+    "switchTitle": "Switch to {{role}} view?",
+    "includes": "What this view includes",
+    "currentView": "Current view:",
+    "availableOnAccount": "Available on your account",
+    "all": "All access",
+    "traveller": "Traveller",
+    "host": "Host",
+    "guide": "Guide",
+    "verifier": "Verifier",
+    "admin": "Admin"
+  },
+  "profile": {
+    "loading": "Loading profile",
+    "signInPrompt": "Sign in to see your profile, permits, and bookings.",
+    "traveller": "Traveller",
+    "incompleteTitle": "Your profile is incomplete",
+    "incompleteBody": "Add your name, age and details.",
+    "signedInAs": "Signed in as {{identifier}}",
+    "myTrip": "My trip",
+    "myBookingsHint": "Your booked stays",
+    "digitalPermits": "Digital permits (sample)",
+    "digitalPermitsHint": "Show QR pass for trail checkpoints",
+    "unreadCount": "{{count}} unread",
+    "allCaughtUp": "All caught up",
+    "guidesHint": "Find and connect with local guides",
+    "transportHint": "Find local routes and travel options",
+    "talkHint": "Translate and use travel phrases",
+    "impactHint": "See how travel supports local communities",
+    "account": "Account",
+    "details": "Profile & details",
+    "detailsHint": "Your personal info, roles and impact",
+    "settings": "Settings",
+    "settingsHint": "Language, preferences and security",
+    "safetyOffline": "Safety & offline",
+    "safetyTitle": "Emergency SOS",
+    "safetyHint": "Open emergency contacts and share your location.",
+    "offlineGuide": "Offline guide",
+    "offlineGuideHint": "Maps, bookings and phrases stay available offline once loaded.",
+    "loggingOut": "Logging out...",
+    "logOut": "Log out",
+    "exploreTools": "Explore & tools"
+  },
+  "workspace": {
+    "hostBookingsHint": "Review and confirm guest stays at your listings",
+    "guideVerificationHint": "NTB credentials, guiding regions and status",
+    "scanHint": "Scan trekker permits and guide QR codes",
+    "reviewGuidesHint": "Approve or reject guide license submissions"
   }
 }

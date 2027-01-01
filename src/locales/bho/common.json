@@ -1,6 +1,16 @@
 {
-  "app": { "name": "पाइला", "tagline": "हर यात्रा एक कदम से शुरू होला" },
-  "status": { "online": "ऑनलाइन", "offline": "ऑफलाइन" },
+  "app": {
+    "name": "पाइला",
+    "tagline": "हर यात्रा एक कदम से शुरू होला"
+  },
+  "status": {
+    "online": "ऑनलाइन",
+    "offline": "ऑफलाइन",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "offlineValid": "Offline valid"
+  },
   "nav": {
     "home": "घर",
     "map": "नक्शा",
@@ -10,7 +20,18 @@
     "impact": "प्रभाव",
     "profile": "प्रोफाइल",
     "notifications": "सूचना",
-    "hotels": "होटलहरू"
+    "hotels": "होटलहरू",
+    "guides": "Guides",
+    "explore": "Explore",
+    "tools": "Tools",
+    "workspace": "Workspace",
+    "primary": "Primary navigation",
+    "more": "More",
+    "hostBookings": "Host bookings",
+    "guideVerification": "Guide verification",
+    "reviewGuideSubmissions": "Review guide submissions",
+    "myBookings": "My bookings",
+    "admin": "Admin"
   },
   "actions": {
     "sos": "आपातकालीन SOS",
@@ -21,9 +42,14 @@
     "save": "सेव",
     "cancel": "रद्द",
     "retry": "फेर कोशिश",
-    "goHome": "घरे जाईं"
+    "goHome": "घरे जाईं",
+    "signIn": "Sign in",
+    "skipToContent": "Skip to content"
   },
-  "language": { "label": "भाषा", "change": "भाषा बदलीं" },
+  "language": {
+    "label": "भाषा",
+    "change": "भाषा बदलीं"
+  },
   "onboarding": {
     "title": "नेपाल रउरा के केसे खींचेला?",
     "subtitle": "कम से कम {{count}} चुनीं — हमनी के मिलत स्थानीय अनुभव के प्राथमिकता दीहल जाई।",
@@ -42,10 +68,66 @@
     "festivals": "तिहार आ संस्कृति",
     "handicrafts": "हस्तकला"
   },
-  "sync": { "title": "ऑफलाइन आ सिंक", "subtitle": "ऑफलाइन स्थानीय भण्डारण के व्यवस्था" },
+  "sync": {
+    "title": "ऑफलाइन आ सिंक",
+    "subtitle": "ऑफलाइन स्थानीय भण्डारण के व्यवस्था"
+  },
   "errors": {
     "notFound": "पन्ना ना मिलल",
     "notFoundBody": "रउरा जे बाट खोजत बानी ऊ नइखे।",
     "generic": "कुछ गलत भइल"
+  },
+  "roles": {
+    "roleView": "Role view",
+    "viewingAs": "Viewing as",
+    "viewHint": "Switch the app view for your assigned roles. This does not change permissions.",
+    "switchView": "Switch role view",
+    "switchTitle": "Switch to {{role}} view?",
+    "includes": "What this view includes",
+    "currentView": "Current view:",
+    "availableOnAccount": "Available on your account",
+    "all": "All access",
+    "traveller": "Traveller",
+    "host": "Host",
+    "guide": "Guide",
+    "verifier": "Verifier",
+    "admin": "Admin"
+  },
+  "profile": {
+    "loading": "Loading profile",
+    "signInPrompt": "Sign in to see your profile, permits, and bookings.",
+    "traveller": "Traveller",
+    "incompleteTitle": "Your profile is incomplete",
+    "incompleteBody": "Add your name, age and details.",
+    "signedInAs": "Signed in as {{identifier}}",
+    "myTrip": "My trip",
+    "myBookingsHint": "Your booked stays",
+    "digitalPermits": "Digital permits (sample)",
+    "digitalPermitsHint": "Show QR pass for trail checkpoints",
+    "unreadCount": "{{count}} unread",
+    "allCaughtUp": "All caught up",
+    "guidesHint": "Find and connect with local guides",
+    "transportHint": "Find local routes and travel options",
+    "talkHint": "Translate and use travel phrases",
+    "impactHint": "See how travel supports local communities",
+    "account": "Account",
+    "details": "Profile & details",
+    "detailsHint": "Your personal info, roles and impact",
+    "settings": "Settings",
+    "settingsHint": "Language, preferences and security",
+    "safetyOffline": "Safety & offline",
+    "safetyTitle": "Emergency SOS",
+    "safetyHint": "Open emergency contacts and share your location.",
+    "offlineGuide": "Offline guide",
+    "offlineGuideHint": "Maps, bookings and phrases stay available offline once loaded.",
+    "loggingOut": "Logging out...",
+    "logOut": "Log out",
+    "exploreTools": "Explore & tools"
+  },
+  "workspace": {
+    "hostBookingsHint": "Review and confirm guest stays at your listings",
+    "guideVerificationHint": "NTB credentials, guiding regions and status",
+    "scanHint": "Scan trekker permits and guide QR codes",
+    "reviewGuidesHint": "Approve or reject guide license submissions"
   }
 }

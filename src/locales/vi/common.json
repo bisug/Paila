@@ -1,6 +1,16 @@
 {
-  "app": { "name": "Paila", "tagline": "Mỗi hành trình bắt đầu bằng một bước chân" },
-  "status": { "online": "Trực tuyến", "offline": "Ngoại tuyến" },
+  "app": {
+    "name": "Paila",
+    "tagline": "Mỗi hành trình bắt đầu bằng một bước chân"
+  },
+  "status": {
+    "online": "Trực tuyến",
+    "offline": "Ngoại tuyến",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "offlineValid": "Offline valid"
+  },
   "nav": {
     "home": "Trang chủ",
     "map": "Bản đồ",
@@ -10,7 +20,18 @@
     "impact": "Tác động",
     "profile": "Hồ sơ",
     "notifications": "Thông báo",
-    "hotels": "Khách sạn"
+    "hotels": "Khách sạn",
+    "guides": "Guides",
+    "explore": "Explore",
+    "tools": "Tools",
+    "workspace": "Workspace",
+    "primary": "Primary navigation",
+    "more": "More",
+    "hostBookings": "Host bookings",
+    "guideVerification": "Guide verification",
+    "reviewGuideSubmissions": "Review guide submissions",
+    "myBookings": "My bookings",
+    "admin": "Admin"
   },
   "actions": {
     "sos": "SOS khẩn cấp",
@@ -21,9 +42,14 @@
     "save": "Lưu",
     "cancel": "Hủy",
     "retry": "Thử lại",
-    "goHome": "Về trang chủ"
+    "goHome": "Về trang chủ",
+    "signIn": "Sign in",
+    "skipToContent": "Skip to content"
   },
-  "language": { "label": "Ngôn ngữ", "change": "Đổi ngôn ngữ" },
+  "language": {
+    "label": "Ngôn ngữ",
+    "change": "Đổi ngôn ngữ"
+  },
   "onboarding": {
     "title": "Điều gì thu hút bạn đến Nepal?",
     "subtitle": "Chọn ít nhất {{count}} — chúng tôi sẽ ưu tiên trải nghiệm địa phương phù hợp.",
@@ -42,10 +68,66 @@
     "festivals": "Lễ hội & văn hóa",
     "handicrafts": "Thủ công mỹ nghệ"
   },
-  "sync": { "title": "Ngoại tuyến & đồng bộ", "subtitle": "Quản lý lưu trữ ngoại tuyến" },
+  "sync": {
+    "title": "Ngoại tuyến & đồng bộ",
+    "subtitle": "Quản lý lưu trữ ngoại tuyến"
+  },
   "errors": {
     "notFound": "Không tìm thấy trang",
     "notFoundBody": "Đường dẫn bạn tìm không tồn tại.",
     "generic": "Đã xảy ra lỗi"
+  },
+  "roles": {
+    "roleView": "Role view",
+    "viewingAs": "Viewing as",
+    "viewHint": "Switch the app view for your assigned roles. This does not change permissions.",
+    "switchView": "Switch role view",
+    "switchTitle": "Switch to {{role}} view?",
+    "includes": "What this view includes",
+    "currentView": "Current view:",
+    "availableOnAccount": "Available on your account",
+    "all": "All access",
+    "traveller": "Traveller",
+    "host": "Host",
+    "guide": "Guide",
+    "verifier": "Verifier",
+    "admin": "Admin"
+  },
+  "profile": {
+    "loading": "Loading profile",
+    "signInPrompt": "Sign in to see your profile, permits, and bookings.",
+    "traveller": "Traveller",
+    "incompleteTitle": "Your profile is incomplete",
+    "incompleteBody": "Add your name, age and details.",
+    "signedInAs": "Signed in as {{identifier}}",
+    "myTrip": "My trip",
+    "myBookingsHint": "Your booked stays",
+    "digitalPermits": "Digital permits (sample)",
+    "digitalPermitsHint": "Show QR pass for trail checkpoints",
+    "unreadCount": "{{count}} unread",
+    "allCaughtUp": "All caught up",
+    "guidesHint": "Find and connect with local guides",
+    "transportHint": "Find local routes and travel options",
+    "talkHint": "Translate and use travel phrases",
+    "impactHint": "See how travel supports local communities",
+    "account": "Account",
+    "details": "Profile & details",
+    "detailsHint": "Your personal info, roles and impact",
+    "settings": "Settings",
+    "settingsHint": "Language, preferences and security",
+    "safetyOffline": "Safety & offline",
+    "safetyTitle": "Emergency SOS",
+    "safetyHint": "Open emergency contacts and share your location.",
+    "offlineGuide": "Offline guide",
+    "offlineGuideHint": "Maps, bookings and phrases stay available offline once loaded.",
+    "loggingOut": "Logging out...",
+    "logOut": "Log out",
+    "exploreTools": "Explore & tools"
+  },
+  "workspace": {
+    "hostBookingsHint": "Review and confirm guest stays at your listings",
+    "guideVerificationHint": "NTB credentials, guiding regions and status",
+    "scanHint": "Scan trekker permits and guide QR codes",
+    "reviewGuidesHint": "Approve or reject guide license submissions"
   }
 }

@@ -9,7 +9,7 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 - Forgot-password reset flow: login reset link, `/update-password` page via existing auth callback.
 - E2E guard suite (`e2e/audit-guards.e2e.ts`): per-route overflow/h1/main/images/console asserts plus axe WCAG 2.2 AA on key routes.
 - Lazy locale chunks: only `en-US` ships initially; other locales load on first selection.
-- Mobile bottom nav gains Hotels and Profile destinations.
+- Mobile bottom nav uses stable route tabs (Home, Map, Stays, Talk, Profile) for one-tap access to core travel tasks.
 - Himalayan altitude safety and acclimatization engine (`src/lib/altitude-safety.ts`) implementing UIAA/WMS clinical guidelines, ascent velocity calculations, and effective oxygen modeling.
 - Altitude advisory badge `AltitudeAdvisoryBadge` (`src/components/safety/AltitudeAdvisoryBadge.tsx`) embedded in transit and trek views (`TransportView.tsx`) with direct launcher into the Lake Louise AMS self-assessment test.
 - High-altitude Everest Trailhead flight option to Lukla (2,860m) in `src/lib/data/transport.ts`.
@@ -72,18 +72,23 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 - Replaced `@tanstack/react-query` with an in-house query cache + hooks (`src/lib/query-cache.ts`, `src/hooks/use-query.ts`) powering the map subtree's queries and checkpoint mutations; `QueryClientProvider` removed.
 - Hotel catalog moved into the `src/lib/data` barrel (`@/lib/hotels` → `@/lib/data`); thin routes (hotels, talk, transport, scan, impact) converted to server pages carrying their own metadata, removing title-only `layout.tsx` files; hotel detail pages set per-hotel titles.
 
-- Added a floating bottom-right role-switcher in the app shell for signed-in multi-role users, with a role list and a confirmation dialog that explains what each role view is and what it includes before switching.
+- Added role view switching for signed-in multi-role users, with a role list and a confirmation dialog that explains what each role view includes before switching.
 - Limited role switching to roles assigned to the account (plus Traveller/All access), and made role views role-aware so navigation shows only sections relevant to the selected role.
-- Moved Profile to the top-right header (beside Notifications), moved language into Profile/Settings, and replaced the sidebar SOS control with a bottom-left floating SOS button (role switcher remains bottom-right).
+- Moved Profile to the top-right header (beside Notifications), moved language into Profile/Settings, and replaced the sidebar SOS control with a moveable floating SOS button (bottom-right by default).
+- Unified navigation around a shared nav model: desktop sidebar groups are Explore/Tools/Workspace, landscape rail uses a compact quick-access set plus a full navigation sheet, and mobile uses route tabs instead of a drawer toggle.
+- Renamed the Hotels nav label to Stays and aligned nav naming for Transport, Scan permits, Host bookings, Guide verification, and Review guide submissions.
+- Moved role view controls into the Profile page and desktop sidebar (replacing the floating role switcher).
+- Renamed the Profile page heading to Profile and reorganized it into role view, workspace, trip, explore/tools, account, and safety sections.
 
 ### Fixed
 
 - Restricted guide-review navigation/actions to admins (verifier role is checkpoint-only) and hid the Scan tool from non-verifier role views.
 - Limited Host Reservations tab/loading to host users (not admins who are not hosts) and removed the duplicate profile role switcher in favor of the global role switcher.
-- Sidebar footer: removed the duplicate role row (role switching lives in the global switcher) and compacted status/language controls for a cleaner layout.
+- Sidebar footer: removed the duplicate role row and compacted footer controls; role view switching now lives in the Profile page and desktop sidebar.
 - Sidebar brand: removed the redundant "Nepal" subtitle under the Paila wordmark.
-- Mobile navigation: bottom nav now uses a clear Menu action (not Profile) for the drawer, header profile icon links directly to profile, and the mobile drawer hides duplicate primary tabs while keeping tools/guides/actions.
-- Desktop sidebar: collapsed brand stacks cleanly, nav groups stay scanable (Explore/Tools/Guides), and footer clutter is reduced by grouping sync, language, and role context.
+- Mobile navigation: bottom nav now uses route-only tabs (no Menu drawer toggle), and active state only reflects the current route.
+- Desktop sidebar: collapsed brand stacks cleanly, nav groups stay scanable (Explore/Tools/Workspace), and workspace items are grouped consistently.
+- Navigation labels and destinations now share one model across bottom nav, sidebar, and landscape rail (including Guide verification and host/admin workspace items).
 - Map page: compact location-permission banner, hide redundant "Start exploring" when checkpoints exist, and taller mobile map viewport.
 - Hotels: filters collapse by default on mobile with an active-filter indicator.
 - Home: alert chip max width clamped to avoid oversized chips.

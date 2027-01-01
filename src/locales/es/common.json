@@ -1,6 +1,16 @@
 {
-  "app": { "name": "Paila", "tagline": "Cada viaje comienza con un paso" },
-  "status": { "online": "En línea", "offline": "Sin conexión" },
+  "app": {
+    "name": "Paila",
+    "tagline": "Cada viaje comienza con un paso"
+  },
+  "status": {
+    "online": "En línea",
+    "offline": "Sin conexión",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "offlineValid": "Offline valid"
+  },
   "nav": {
     "home": "Inicio",
     "map": "Mapa",
@@ -10,7 +20,18 @@
     "impact": "Impacto",
     "profile": "Perfil",
     "notifications": "Notificaciones",
-    "hotels": "Hoteles"
+    "hotels": "Hoteles",
+    "guides": "Guides",
+    "explore": "Explore",
+    "tools": "Tools",
+    "workspace": "Workspace",
+    "primary": "Primary navigation",
+    "more": "More",
+    "hostBookings": "Host bookings",
+    "guideVerification": "Guide verification",
+    "reviewGuideSubmissions": "Review guide submissions",
+    "myBookings": "My bookings",
+    "admin": "Admin"
   },
   "actions": {
     "sos": "SOS de emergencia",
@@ -21,9 +42,14 @@
     "save": "Guardar",
     "cancel": "Cancelar",
     "retry": "Reintentar",
-    "goHome": "Ir al inicio"
+    "goHome": "Ir al inicio",
+    "signIn": "Sign in",
+    "skipToContent": "Skip to content"
   },
-  "language": { "label": "Idioma", "change": "Cambiar idioma" },
+  "language": {
+    "label": "Idioma",
+    "change": "Cambiar idioma"
+  },
   "onboarding": {
     "title": "¿Qué te atrae de Nepal?",
     "subtitle": "Elige al menos {{count}} — priorizaremos experiencias locales que coincidan.",
@@ -50,5 +76,58 @@
     "notFound": "Página no encontrada",
     "notFoundBody": "El sendero que buscas no existe.",
     "generic": "Algo salió mal"
+  },
+  "roles": {
+    "roleView": "Role view",
+    "viewingAs": "Viewing as",
+    "viewHint": "Switch the app view for your assigned roles. This does not change permissions.",
+    "switchView": "Switch role view",
+    "switchTitle": "Switch to {{role}} view?",
+    "includes": "What this view includes",
+    "currentView": "Current view:",
+    "availableOnAccount": "Available on your account",
+    "all": "All access",
+    "traveller": "Traveller",
+    "host": "Host",
+    "guide": "Guide",
+    "verifier": "Verifier",
+    "admin": "Admin"
+  },
+  "profile": {
+    "loading": "Loading profile",
+    "signInPrompt": "Sign in to see your profile, permits, and bookings.",
+    "traveller": "Traveller",
+    "incompleteTitle": "Your profile is incomplete",
+    "incompleteBody": "Add your name, age and details.",
+    "signedInAs": "Signed in as {{identifier}}",
+    "myTrip": "My trip",
+    "myBookingsHint": "Your booked stays",
+    "digitalPermits": "Digital permits (sample)",
+    "digitalPermitsHint": "Show QR pass for trail checkpoints",
+    "unreadCount": "{{count}} unread",
+    "allCaughtUp": "All caught up",
+    "guidesHint": "Find and connect with local guides",
+    "transportHint": "Find local routes and travel options",
+    "talkHint": "Translate and use travel phrases",
+    "impactHint": "See how travel supports local communities",
+    "account": "Account",
+    "details": "Profile & details",
+    "detailsHint": "Your personal info, roles and impact",
+    "settings": "Settings",
+    "settingsHint": "Language, preferences and security",
+    "safetyOffline": "Safety & offline",
+    "safetyTitle": "Emergency SOS",
+    "safetyHint": "Open emergency contacts and share your location.",
+    "offlineGuide": "Offline guide",
+    "offlineGuideHint": "Maps, bookings and phrases stay available offline once loaded.",
+    "loggingOut": "Logging out...",
+    "logOut": "Log out",
+    "exploreTools": "Explore & tools"
+  },
+  "workspace": {
+    "hostBookingsHint": "Review and confirm guest stays at your listings",
+    "guideVerificationHint": "NTB credentials, guiding regions and status",
+    "scanHint": "Scan trekker permits and guide QR codes",
+    "reviewGuidesHint": "Approve or reject guide license submissions"
   }
 }
