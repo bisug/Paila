@@ -1,0 +1,4553 @@
+[
+  {
+    "route": "/",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "a",
+        "cls": "inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold t",
+        "left": 331,
+        "right": 447,
+        "width": 116
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center gap-1.5 pl-2 pr-2.5 min-h-[44px] rounded-md border border-stone-200 border-l-2 border-l-emerald",
+        "left": 158,
+        "right": 456,
+        "width": 298
+      },
+      {
+        "tag": "span",
+        "cls": "truncate max-w-[min(72vw,18rem)]",
+        "left": 186,
+        "right": 445,
+        "width": 259
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center gap-1.5 pl-2 pr-2.5 min-h-[44px] rounded-md border border-stone-200 border-l-2 border-l-amber-5",
+        "left": 464,
+        "right": 762,
+        "width": 298
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert shrink-0 text-amber-600",
+        "left": 474,
+        "right": 486,
+        "width": 12
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": 475,
+        "right": 485,
+        "width": 10
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": 480,
+        "right": 480,
+        "width": 0
+      },
+      {
+        "tag": "span",
+        "cls": "truncate max-w-[min(72vw,18rem)]",
+        "left": 492,
+        "right": 751,
+        "width": 259
+      },
+      {
+        "tag": "div",
+        "cls": "relative shrink-0 w-[180px] text-left bg-white rounded-xl border border-stone-100 shadow-card overflow-hidden",
+        "left": 217,
+        "right": 397,
+        "width": 180
+      },
+      {
+        "tag": "button",
+        "cls": "absolute top-1 right-1 z-10 grid place-items-center w-10 h-10 rounded-full bg-white/90 text-stone-600 border border-ston",
+        "left": 352,
+        "right": 392,
+        "width": 40
+      }
+    ],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [
+      "[warning] Image with src \"/_next/static/media/phewa-shore.2s7jnkg6rgj9a.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/login",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Sign In | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/map",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Footprint Map | Paila",
+    "errors": [
+      "[warning] [.WebGL-0x338c00623600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[warning] [.WebGL-0x338c00623600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[warning] [.WebGL-0x338c00623600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[warning] [.WebGL-0x338c00623600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/talk",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "AI Concierge | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Hotels & Homestays | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels/phewa-shore-retreat",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Phewa Shore Retreat | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides/guide-pokhara-anil",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/transport",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 text-stone-600 h",
+        "left": 296,
+        "right": 378,
+        "width": 82
+      },
+      {
+        "tag": "span",
+        "cls": "text-xs px-1.5 py-0.5 rounded-full font-semibold bg-stone-200/70 text-stone-600",
+        "left": 345,
+        "right": 364,
+        "width": 19
+      },
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      }
+    ],
+    "title": "Transport | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/impact",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Community Impact | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/notifications",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Notifications | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/preferences",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Preferences | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/account",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/bookings",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "inline-flex min-h-11 items-center rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors ca",
+        "left": 303,
+        "right": 419,
+        "width": 116
+      },
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      }
+    ],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/settings",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/booking/success",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Booking | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guide/verify",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Guide Verification | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/scan",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "ID Scanner | Paila",
+    "errors": [
+      "[warning] Image with src \"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/account-type",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/interests",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/admin/guides",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Admin | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/auth/auth-code-error",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/update-password",
+    "width": 360,
+    "status": "ok",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Update Password | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "a",
+        "cls": "inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold t",
+        "left": 331,
+        "right": 447,
+        "width": 116
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center gap-1.5 pl-2 pr-2.5 min-h-[44px] rounded-md border border-stone-200 border-l-2 border-l-emerald",
+        "left": 158,
+        "right": 478,
+        "width": 320
+      },
+      {
+        "tag": "span",
+        "cls": "truncate max-w-[min(72vw,18rem)]",
+        "left": 186,
+        "right": 467,
+        "width": 281
+      },
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center gap-1.5 pl-2 pr-2.5 min-h-[44px] rounded-md border border-stone-200 border-l-2 border-l-amber-5",
+        "left": 486,
+        "right": 806,
+        "width": 320
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert shrink-0 text-amber-600",
+        "left": 496,
+        "right": 508,
+        "width": 12
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": 497,
+        "right": 507,
+        "width": 10
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": 502,
+        "right": 502,
+        "width": 0
+      },
+      {
+        "tag": "span",
+        "cls": "truncate max-w-[min(72vw,18rem)]",
+        "left": 514,
+        "right": 795,
+        "width": 281
+      },
+      {
+        "tag": "article",
+        "cls": "snap-start min-w-[280px] md:min-w-0 w-[280px] md:w-full bg-white rounded-2xl border border-stone-100 shadow-card overflo",
+        "left": 292,
+        "right": 572,
+        "width": 280
+      },
+      {
+        "tag": "div",
+        "cls": "relative h-32",
+        "left": 293,
+        "right": 571,
+        "width": 278
+      }
+    ],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [
+      "[warning] Image with src \"/_next/static/media/phewa-shore.2s7jnkg6rgj9a.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/login",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Sign In | Paila",
+    "errors": [],
+    "failed": [
+      "net::ERR_ABORTED http://localhost:3000/?_rsc=AhL5HkR-oIXwHF4r",
+      "net::ERR_ABORTED http://localhost:3000/?_rsc=AhL5HkR-oIXwHF4r"
+    ]
+  },
+  {
+    "route": "/map",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Footprint Map | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/talk",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "AI Concierge | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Hotels & Homestays | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels/phewa-shore-retreat",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Phewa Shore Retreat | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides/guide-pokhara-anil",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/transport",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Transport | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/impact",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Community Impact | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/notifications",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Notifications | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/preferences",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Preferences | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/account",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/bookings",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "inline-flex min-h-11 items-center rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors ca",
+        "left": 303,
+        "right": 419,
+        "width": 116
+      },
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      }
+    ],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/settings",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/booking/success",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Booking | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guide/verify",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "Guide Verification | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/scan",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden border-border bg-background ",
+        "left": -242,
+        "right": 0,
+        "width": 242
+      },
+      {
+        "tag": "div",
+        "cls": "flex shrink-0 flex-col gap-2 p-3 border-b border-border",
+        "left": -242,
+        "right": -1,
+        "width": 241
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-3 px-2 min-h-10",
+        "left": -230,
+        "right": -13,
+        "width": 217
+      },
+      {
+        "tag": "a",
+        "cls": "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs",
+        "left": -222,
+        "right": -182,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-footprints text-white",
+        "left": -211,
+        "right": -193,
+        "width": 18
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -203,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -200,
+        "right": -195,
+        "width": 5
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -199,
+        "right": -196,
+        "width": 3
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": -208,
+        "right": -205,
+        "width": 3
+      },
+      {
+        "tag": "div",
+        "cls": "flex min-w-0 flex-col",
+        "left": -170,
+        "right": -129,
+        "width": 40
+      }
+    ],
+    "title": "ID Scanner | Paila",
+    "errors": [
+      "[warning] Image with src \"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/account-type",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/interests",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/admin/guides",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Admin | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/auth/auth-code-error",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/update-password",
+    "width": 390,
+    "status": "ok",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Update Password | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center gap-1.5 pl-2 pr-2.5 min-h-[44px] rounded-md border border-stone-200 border-l-2 border-l-amber-5",
+        "left": 765,
+        "right": 1092,
+        "width": 327
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert shrink-0 text-amber-600",
+        "left": 775,
+        "right": 787,
+        "width": 12
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": 776,
+        "right": 786,
+        "width": 10
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": 781,
+        "right": 781,
+        "width": 0
+      },
+      {
+        "tag": "span",
+        "cls": "truncate max-w-[min(72vw,18rem)]",
+        "left": 793,
+        "right": 1081,
+        "width": 288
+      },
+      {
+        "tag": "div",
+        "cls": "relative shrink-0 w-[180px] text-left bg-white rounded-xl border border-stone-100 shadow-card overflow-hidden",
+        "left": 677,
+        "right": 857,
+        "width": 180
+      },
+      {
+        "tag": "button",
+        "cls": "absolute top-1 right-1 z-10 grid place-items-center w-10 h-10 rounded-full bg-white/90 text-stone-600 border border-ston",
+        "left": 812,
+        "right": 852,
+        "width": 40
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-x",
+        "left": 826,
+        "right": 838,
+        "width": 12
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": 829,
+        "right": 835,
+        "width": 6
+      },
+      {
+        "tag": "button",
+        "cls": "block w-full text-left active:scale-[0.98] transition-transform cursor-pointer",
+        "left": 678,
+        "right": 856,
+        "width": 178
+      }
+    ],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [
+      "[warning] Image with src \"/_next/static/media/phewa-shore.2s7jnkg6rgj9a.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/login",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Sign In | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/map",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Footprint Map | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/talk",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "AI Concierge | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Hotels & Homestays | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels/phewa-shore-retreat",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Phewa Shore Retreat | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides/guide-pokhara-anil",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/transport",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "inline-flex min-h-11 items-center gap-1.5 font-bold uppercase tracking-wider rounded-full border transition-all bg-amber",
+        "left": 602,
+        "right": 776,
+        "width": 174
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-2 shrink-0",
+        "left": 569,
+        "right": 794,
+        "width": 225
+      },
+      {
+        "tag": "button",
+        "cls": "flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl text-xs font-bold shadow-xs transition-all bg-stone-100 text",
+        "left": 621,
+        "right": 794,
+        "width": 173
+      }
+    ],
+    "title": "Transport | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/impact",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Community Impact | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/notifications",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Notifications | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/preferences",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Preferences | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/account",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/bookings",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/settings",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/booking/success",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Booking | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guide/verify",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guide Verification | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/scan",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "ID Scanner | Paila",
+    "errors": [
+      "[warning] Image with src \"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/account-type",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/interests",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/admin/guides",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Admin | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/auth/auth-code-error",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/update-password",
+    "width": 768,
+    "status": "ok",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Update Password | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "inline-flex items-center gap-1.5 pl-2 pr-2.5 min-h-[44px] rounded-md border border-stone-200 border-l-2 border-l-amber-5",
+        "left": 765,
+        "right": 1092,
+        "width": 327
+      },
+      {
+        "tag": "span",
+        "cls": "truncate max-w-[min(72vw,18rem)]",
+        "left": 793,
+        "right": 1081,
+        "width": 288
+      },
+      {
+        "tag": "article",
+        "cls": "snap-start min-w-[260px] max-w-[260px] bg-white rounded-2xl p-4 shadow-card border border-stone-100 shrink-0 flex flex-c",
+        "left": 840,
+        "right": 1100,
+        "width": 260
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-start gap-3",
+        "left": 857,
+        "right": 1083,
+        "width": 226
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1",
+        "left": 925,
+        "right": 1083,
+        "width": 158
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-1",
+        "left": 925,
+        "right": 1083,
+        "width": 158
+      },
+      {
+        "tag": "h3",
+        "cls": "min-w-0 font-bold text-stone-900 break-words",
+        "left": 925,
+        "right": 1032,
+        "width": 107
+      },
+      {
+        "tag": "svg",
+        "cls": "lucide lucide-badge-check lucide-verified w-4 h-4 text-pine shrink-0",
+        "left": 1036,
+        "right": 1052,
+        "width": 16
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": 1038,
+        "right": 1051,
+        "width": 13
+      },
+      {
+        "tag": "path",
+        "cls": "",
+        "left": 1042,
+        "right": 1047,
+        "width": 5
+      }
+    ],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [
+      "[warning] Image with src \"/_next/static/media/phewa-shore.2s7jnkg6rgj9a.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/login",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Sign In | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/map",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Footprint Map | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/talk",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "AI Concierge | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Hotels & Homestays | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels/phewa-shore-retreat",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Phewa Shore Retreat | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides/guide-pokhara-anil",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/transport",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Transport | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/impact",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Community Impact | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/notifications",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Notifications | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/preferences",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Preferences | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/account",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/bookings",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/settings",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/booking/success",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Booking | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guide/verify",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guide Verification | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/scan",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "ID Scanner | Paila",
+    "errors": [
+      "[warning] Image with src \"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/account-type",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/interests",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/admin/guides",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Admin | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/auth/auth-code-error",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/update-password",
+    "width": 1024,
+    "status": "ok",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Update Password | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [
+      {
+        "tag": "article",
+        "cls": "snap-start min-w-[260px] max-w-[260px] bg-white rounded-2xl p-4 shadow-card border border-stone-100 shrink-0 flex flex-c",
+        "left": 1408,
+        "right": 1668,
+        "width": 260
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-start gap-3",
+        "left": 1425,
+        "right": 1651,
+        "width": 226
+      },
+      {
+        "tag": "img",
+        "cls": "w-14 h-14 rounded-full object-cover border border-stone-200 shrink-0",
+        "left": 1425,
+        "right": 1481,
+        "width": 56
+      },
+      {
+        "tag": "div",
+        "cls": "min-w-0 flex-1",
+        "left": 1493,
+        "right": 1651,
+        "width": 158
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-1",
+        "left": 1493,
+        "right": 1651,
+        "width": 158
+      },
+      {
+        "tag": "h3",
+        "cls": "min-w-0 font-bold text-stone-900 break-words",
+        "left": 1493,
+        "right": 1592,
+        "width": 99
+      },
+      {
+        "tag": "div",
+        "cls": "flex items-center gap-1.5 mt-0.5",
+        "left": 1493,
+        "right": 1651,
+        "width": 158
+      },
+      {
+        "tag": "span",
+        "cls": "text-xs text-stone-600 truncate",
+        "left": 1493,
+        "right": 1584,
+        "width": 91
+      },
+      {
+        "tag": "span",
+        "cls": "text-xs font-semibold text-stone-600 shrink-0 tabular-nums",
+        "left": 1590,
+        "right": 1633,
+        "width": 43
+      },
+      {
+        "tag": "div",
+        "cls": "mt-1",
+        "left": 1493,
+        "right": 1651,
+        "width": 158
+      }
+    ],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [
+      "[warning] Image with src \"/_next/static/media/phewa-shore.2s7jnkg6rgj9a.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/login",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Sign In | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/map",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Footprint Map | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/talk",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "AI Concierge | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Hotels & Homestays | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels/phewa-shore-retreat",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Phewa Shore Retreat | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides/guide-pokhara-anil",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/transport",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Transport | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/impact",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Community Impact | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/notifications",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Notifications | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/preferences",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Preferences | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/account",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/bookings",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/settings",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/booking/success",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Booking | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guide/verify",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guide Verification | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/scan",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "ID Scanner | Paila",
+    "errors": [
+      "[warning] Image with src \"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/account-type",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/interests",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/admin/guides",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Admin | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/auth/auth-code-error",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/update-password",
+    "width": 1440,
+    "status": "ok",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Update Password | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [
+      "[warning] Image with src \"/_next/static/media/phewa-shore.2s7jnkg6rgj9a.jpg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/login",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Sign In | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/map",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Footprint Map | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/talk",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "AI Concierge | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Hotels & Homestays | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/hotels/phewa-shore-retreat",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Phewa Shore Retreat | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guides/guide-pokhara-anil",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guides | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/transport",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Transport | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/impact",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Community Impact | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/notifications",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Notifications | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/preferences",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Preferences | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/account",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/bookings",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/profile/settings",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Profile | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/booking/success",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Booking | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/guide/verify",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Guide Verification | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/scan",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "ID Scanner | Paila",
+    "errors": [
+      "[warning] Image with src \"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/account-type",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/onboarding/interests",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Onboarding | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/admin/guides",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Admin | Paila",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/auth/auth-code-error",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Paila | Every Journey Begins with a Step",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "route": "/update-password",
+    "width": 1920,
+    "status": "ok",
+    "scrollWidth": 1920,
+    "clientWidth": 1920,
+    "hOverflow": 0,
+    "offenders": [],
+    "title": "Update Password | Paila",
+    "errors": [],
+    "failed": []
+  }
+]
