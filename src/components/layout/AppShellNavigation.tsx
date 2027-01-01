@@ -18,7 +18,6 @@ import {
   User,
 } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { RoleBadge } from "@/components/layout/RoleBadge";
 import {
   AnimatedSidebar,
   AnimatedSidebarContent,
@@ -474,9 +473,6 @@ function SidebarFooterActions({
 }: SyncState & { t: TFunction; onOpenSos: () => void }) {
   const { collapsed } = useAnimatedSidebarPanel();
   const { isMobile, setOpenMobile } = useAnimatedSidebar();
-  const { roles, activeRole } = useUserRoles();
-  const currentRole = activeRole === "all" ? roles[0] || "traveller" : activeRole;
-  const showRole = roles.length > 1 || currentRole !== "traveller";
   const closeMobile = () => {
     if (isMobile) setOpenMobile(false);
   };
@@ -517,12 +513,12 @@ function SidebarFooterActions({
       </Link>
 
       {!collapsed ? (
-        <div className="mt-1 border-t border-stone-200/80 pt-2">
-          <div className="flex items-center justify-between gap-2 px-1">
+        <div className="mt-1 border-t border-stone-200/80 pt-3">
+          <div className="flex items-center justify-between gap-3 px-1">
             <button
               type="button"
               onClick={onOpenSync}
-              className="inline-flex min-h-[36px] items-center gap-2 rounded-lg px-2 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-1.5 text-sm text-stone-500 transition-colors hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
               aria-label={statusLabel}
               title={statusLabel}
             >
@@ -533,14 +529,6 @@ function SidebarFooterActions({
             </button>
             <LanguageSwitcher compact menuUp />
           </div>
-          {showRole && (
-            <div className="mt-2 flex items-center justify-between gap-2 px-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">
-                Role
-              </span>
-              <RoleBadge role={currentRole} size="sm" />
-            </div>
-          )}
         </div>
       ) : (
         <div className="mt-1 flex flex-col items-center gap-1 border-t border-stone-200/80 pt-2">

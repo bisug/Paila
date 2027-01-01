@@ -79,6 +79,7 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 - Restricted guide-review navigation/actions to admins (verifier role is checkpoint-only) and hid the Scan tool from non-verifier role views.
 - Limited Host Reservations tab/loading to host users (not admins who are not hosts) and removed the duplicate profile role switcher in favor of the global role switcher.
+- Sidebar footer: removed the duplicate role row (role switching lives in the global switcher) and compacted status/language controls for a cleaner layout.
 - Mobile navigation: bottom nav now uses a clear Menu action (not Profile) for the drawer, header profile icon links directly to profile, and the mobile drawer hides duplicate primary tabs while keeping tools/guides/actions.
 - Desktop sidebar: collapsed brand stacks cleanly, nav groups stay scanable (Explore/Tools/Guides), and footer clutter is reduced by grouping sync, language, and role context.
 - Map page: compact location-permission banner, hide redundant "Start exploring" when checkpoints exist, and taller mobile map viewport.

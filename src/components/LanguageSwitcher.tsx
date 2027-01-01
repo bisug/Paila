@@ -106,17 +106,19 @@ export function LanguageSwitcher({
         aria-expanded={open}
         aria-label={mounted ? t("language.change") : "Change language"}
         suppressHydrationWarning
-        className={`flex items-center gap-1.5 rounded-full border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition-colors ${
-          compact ? "min-h-11 px-2 text-xs font-semibold" : "min-h-11 px-3 text-sm font-semibold"
+        className={`inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition-colors ${
+          compact ? "min-h-11 px-2.5 text-xs font-semibold" : "min-h-11 px-3 text-sm font-semibold"
         }`}
       >
-        <Globe size={compact ? 13 : 15} className="text-stone-600" />
-        <span className="text-xs font-bold leading-none text-stone-600" suppressHydrationWarning>
+        <Globe size={compact ? 13 : 15} className="text-stone-500" />
+        <span className="text-xs font-bold leading-none text-stone-700" suppressHydrationWarning>
           {mounted ? current.code.split("-")[0].toUpperCase() : "EN"}
         </span>
-        <span className="hidden sm:inline leading-none" suppressHydrationWarning>
-          {mounted ? current.label : "Language"}
-        </span>
+        {!compact && (
+          <span className="hidden sm:inline leading-none" suppressHydrationWarning>
+            {mounted ? current.label : "Language"}
+          </span>
+        )}
       </button>
 
       {open && (
