@@ -13,11 +13,9 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
-  Shield,
   ShieldCheck,
   User,
 } from "lucide-react";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import {
   AnimatedSidebar,
   AnimatedSidebarContent,
@@ -48,10 +46,7 @@ type ShellNavProps = {
   t: TFunction;
 };
 
-type AppSidebarProps = ShellNavProps &
-  SyncState & {
-    onOpenSos: () => void;
-  };
+type AppSidebarProps = ShellNavProps & SyncState;
 
 type MobileHeaderProps = SyncState & {
   title: string;
@@ -326,9 +321,6 @@ function SidebarBrand() {
           <span className="text-lg font-bold leading-none tracking-tight text-foreground">
             Paila
           </span>
-          <span className="mt-0.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            Nepal
-          </span>
         </div>
       )}
       {!isMobile && (
@@ -465,104 +457,48 @@ function SidebarNav({ pathname, t }: ShellNavProps) {
   );
 }
 
-function SidebarFooterActions({
-  t,
-  isOffline,
-  onOpenSync,
-  onOpenSos,
-}: SyncState & { t: TFunction; onOpenSos: () => void }) {
+function SidebarFooterActions({ t, isOffline, onOpenSync }: SyncState & { t: TFunction }) {
   const { collapsed } = useAnimatedSidebarPanel();
-  const { isMobile, setOpenMobile } = useAnimatedSidebar();
-  const closeMobile = () => {
-    if (isMobile) setOpenMobile(false);
-  };
   const statusLabel = isOffline ? t("status.offline", "Offline") : t("status.online", "Online");
 
   return (
     <AnimatedSidebarFooter
       className={collapsed ? "items-center gap-1 px-2 pb-2" : "gap-1.5 px-3 pb-3"}
     >
-      <button
-        onClick={() => {
-          onOpenSos();
-          closeMobile();
-        }}
-        title={t("actions.sos", "Emergency SOS")}
-        aria-label={t("actions.sos", "Emergency SOS")}
-        className={`flex items-center rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+      <div
+        className={
           collapsed
-            ? "h-10 w-10 justify-center bg-red-50 text-red-700 hover:bg-red-100 ring-1 ring-red-200"
-            : "min-h-[44px] w-full gap-3 px-3 py-2 text-red-700 hover:bg-red-50"
-        }`}
+            ? "mt-1 border-t border-stone-200/80 pt-2"
+            : "mt-1 border-t border-stone-200/80 px-1 pt-3"
+        }
       >
-        <Shield size={18} strokeWidth={2} className="shrink-0" />
-        {!collapsed && <span className="text-sm">{t("actions.sos", "Emergency SOS")}</span>}
-      </button>
-
-      <Link
-        href="/profile"
-        onClick={closeMobile}
-        title={t("nav.profile", "Profile")}
-        aria-label={t("nav.profile", "Profile")}
-        className={`flex items-center rounded-xl font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${
-          collapsed ? "h-10 w-10 justify-center" : "min-h-[44px] w-full gap-3 px-3 py-2"
-        }`}
-      >
-        <User size={18} strokeWidth={1.8} className="shrink-0" />
-        {!collapsed && <span className="text-sm">{t("nav.profile", "Profile")}</span>}
-      </Link>
-
-      {!collapsed ? (
-        <div className="mt-1 border-t border-stone-200/80 pt-3">
-          <div className="flex items-center justify-between gap-3 px-1">
-            <button
-              type="button"
-              onClick={onOpenSync}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-1.5 text-sm text-stone-500 transition-colors hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
-              aria-label={statusLabel}
-              title={statusLabel}
-            >
-              <span
-                className={`h-2 w-2 shrink-0 rounded-full ${isOffline ? "bg-amber-500 animate-pulse" : "bg-emerald-500"}`}
-              />
-              <span>{statusLabel}</span>
-            </button>
-            <LanguageSwitcher compact menuUp />
-          </div>
-        </div>
-      ) : (
-        <div className="mt-1 flex flex-col items-center gap-1 border-t border-stone-200/80 pt-2">
-          <button
-            type="button"
-            onClick={onOpenSync}
-            className="grid h-9 w-9 place-items-center rounded-lg text-stone-600 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
-            aria-label={statusLabel}
-            title={statusLabel}
-          >
-            <span
-              className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-500 animate-pulse" : "bg-emerald-500"}`}
-            />
-          </button>
-          <LanguageSwitcher compact menuUp />
-        </div>
-      )}
+        <button
+          type="button"
+          onClick={onOpenSync}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg text-sm text-stone-500 transition-colors hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${
+            collapsed ? "h-9 w-9 justify-center px-0" : "px-1.5"
+          }`}
+          aria-label={statusLabel}
+          title={statusLabel}
+        >
+          <span
+            className={`h-2 w-2 shrink-0 rounded-full ${isOffline ? "bg-amber-500 animate-pulse" : "bg-emerald-500"}`}
+          />
+          {!collapsed && <span>{statusLabel}</span>}
+        </button>
+      </div>
     </AnimatedSidebarFooter>
   );
 }
 
-export function AppSidebar({ pathname, t, isOffline, onOpenSync, onOpenSos }: AppSidebarProps) {
+export function AppSidebar({ pathname, t, isOffline, onOpenSync }: AppSidebarProps) {
   return (
     <AnimatedSidebar collapsible="icon" variant="sidebar" panelClassName="bg-card">
       <AnimatedSidebarHeader className="border-b border-border">
         <SidebarBrand />
       </AnimatedSidebarHeader>
       <SidebarNav pathname={pathname} t={t} />
-      <SidebarFooterActions
-        t={t}
-        isOffline={isOffline}
-        onOpenSync={onOpenSync}
-        onOpenSos={onOpenSos}
-      />
+      <SidebarFooterActions t={t} isOffline={isOffline} onOpenSync={onOpenSync} />
       <AnimatedSidebarRail />
     </AnimatedSidebar>
   );
@@ -571,9 +507,8 @@ export function AppSidebar({ pathname, t, isOffline, onOpenSync, onOpenSos }: Ap
 export function LandscapeRail({
   pathname,
   t,
-  onOpenSos,
   onOpenMenu,
-}: ShellNavProps & { onOpenSos: () => void; onOpenMenu: () => void }) {
+}: ShellNavProps & { onOpenMenu: () => void }) {
   const { isVerifier } = useUserRoles();
   const visibleNavItems = navItems.filter((item) => item.href !== "/scan" || isVerifier);
 
@@ -622,14 +557,6 @@ export function LandscapeRail({
         >
           <Menu size={18} strokeWidth={1.8} />
         </button>
-        <button
-          onClick={onOpenSos}
-          title={t("actions.sos", "Emergency SOS")}
-          aria-label={t("actions.sos", "Emergency SOS")}
-          className="flex items-center justify-center w-11 h-11 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 ring-1 ring-red-200 transition-colors"
-        >
-          <Shield size={18} strokeWidth={2.2} />
-        </button>
       </div>
     </aside>
   );
@@ -677,7 +604,7 @@ export function MobileHeader({ title, t, isOffline, onOpenSync }: MobileHeaderPr
         <NotificationsBell t={t} />
         <Link
           href="/profile"
-          className="md:hidden landscape-show-flex h-11 w-11 flex items-center justify-center rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
+          className="flex h-11 w-11 items-center justify-center rounded-xl text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
           aria-label={t("nav.profile", "Profile")}
           title={t("nav.profile", "Profile")}
         >

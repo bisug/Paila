@@ -74,12 +74,14 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 
 - Added a floating bottom-right role-switcher in the app shell for signed-in multi-role users, with a role list and a confirmation dialog that explains what each role view is and what it includes before switching.
 - Limited role switching to roles assigned to the account (plus Traveller/All access), and made role views role-aware so navigation shows only sections relevant to the selected role.
+- Moved Profile to the top-right header (beside Notifications), moved language into Profile/Settings, and replaced the sidebar SOS control with a bottom-left floating SOS button (role switcher remains bottom-right).
 
 ### Fixed
 
 - Restricted guide-review navigation/actions to admins (verifier role is checkpoint-only) and hid the Scan tool from non-verifier role views.
 - Limited Host Reservations tab/loading to host users (not admins who are not hosts) and removed the duplicate profile role switcher in favor of the global role switcher.
 - Sidebar footer: removed the duplicate role row (role switching lives in the global switcher) and compacted status/language controls for a cleaner layout.
+- Sidebar brand: removed the redundant "Nepal" subtitle under the Paila wordmark.
 - Mobile navigation: bottom nav now uses a clear Menu action (not Profile) for the drawer, header profile icon links directly to profile, and the mobile drawer hides duplicate primary tabs while keeping tools/guides/actions.
 - Desktop sidebar: collapsed brand stacks cleanly, nav groups stay scanable (Explore/Tools/Guides), and footer clutter is reduced by grouping sync, language, and role context.
 - Map page: compact location-permission banner, hide redundant "Start exploring" when checkpoints exist, and taller mobile map viewport.

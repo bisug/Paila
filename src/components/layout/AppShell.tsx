@@ -20,6 +20,7 @@ import {
   MobileHeader,
 } from "@/components/layout/AppShellNavigation";
 import { RoleSwitcherFab } from "@/components/layout/RoleSwitcherFab";
+import { SosFab } from "@/components/layout/SosFab";
 import { AnimatedSidebarProvider } from "@/components/motion/animated-sidebar";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -118,21 +119,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         t={t}
         isOffline={isOffline}
         onOpenSync={() => setSyncModalOpen(true)}
-        onOpenSos={() => {
-          setSosInitialAms(false);
-          setSosOpen(true);
-        }}
       />
 
-      <LandscapeRail
-        pathname={pathname}
-        t={t}
-        onOpenSos={() => {
-          setSosInitialAms(false);
-          setSosOpen(true);
-        }}
-        onOpenMenu={() => setSidebarOpen(true)}
-      />
+      <LandscapeRail pathname={pathname} t={t} onOpenMenu={() => setSidebarOpen(true)} />
 
       <div className="flex-1 flex flex-col min-w-0 landscape-content-offset">
         <MobileHeader
@@ -153,6 +142,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <MobileBottomNav pathname={pathname} t={t} onOpenMenu={() => setSidebarOpen(true)} />
       <RoleSwitcherFab />
+      <SosFab
+        label={t("actions.sos", "Emergency SOS")}
+        onOpen={() => {
+          setSosInitialAms(false);
+          setSosOpen(true);
+        }}
+      />
 
       {sosOpen && (
         <SosPanel
