@@ -202,7 +202,7 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
 
   const cleanLocationName = location.name.replace(/\s*\(Return\)$/i, "").trim();
   const elevation =
-    ELEVATION_BY_LOCATION[cleanLocationName] ?? ELEVATION_BY_LOCATION[location.name] ?? "â€”";
+    ELEVATION_BY_LOCATION[cleanLocationName] ?? ELEVATION_BY_LOCATION[location.name] ?? "—";
   const isWet = weather?.condition.includes("Rain") || weather?.condition.includes("Thunder");
 
   return (
@@ -228,7 +228,7 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
           </div>
           <div className="flex items-baseline gap-2.5">
             <h3 className="text-3xl font-bold text-stone-900 tracking-tight tabular-nums">
-              {weather ? `${weather.temp}Â°` : error ? "â€”" : "..."}
+              {weather ? `${weather.temp}°` : error ? "—" : "..."}
             </h3>
             <span className="text-sm font-bold text-stone-700">
               {weather ? weather.condition : error ? "Unavailable" : "Loading..."}
@@ -236,7 +236,7 @@ function WeatherWidget({ location }: { location: { name: string; lat: number; ln
           </div>
           {weather && (
             <div className="text-xs font-medium text-stone-600 mt-0.5 tabular-nums">
-              Feels like {weather.feelsLike}Â° Â· Humidity {weather.humidity}%
+              Feels like {weather.feelsLike}° · Humidity {weather.humidity}%
             </div>
           )}
         </div>
@@ -401,7 +401,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
                   <div>
                     <h4 className="font-bold text-sm tracking-tight flex items-center gap-1.5">
                       <span>TIMS Card</span>
-                      <span className="text-xs text-stone-400 font-normal">Â· Tap to show QR</span>
+                      <span className="text-xs text-stone-400 font-normal">· Tap to show QR</span>
                     </h4>
                     <p className="text-xs uppercase font-bold tracking-wider text-stone-300">
                       Trekkers' Information Management
@@ -444,7 +444,7 @@ function EssentialsSection({ rates }: { rates: Record<string, number> | null }) 
                   <div>
                     <h4 className="font-bold text-sm tracking-tight flex items-center gap-1.5">
                       <span>ACAP Entry Permit</span>
-                      <span className="text-xs text-emerald-200 font-normal">Â· Tap to show QR</span>
+                      <span className="text-xs text-emerald-200 font-normal">· Tap to show QR</span>
                     </h4>
                     <p className="text-xs uppercase font-bold tracking-wider text-emerald-200">
                       Annapurna Conservation Area
@@ -902,8 +902,8 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
             />
             <input
               type="search"
-              aria-label="Search experiences and places"
-              placeholder="Search experiences and places"
+              aria-label="Search experiences"
+              placeholder="Search experiences"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="h-11 w-full rounded-xl border border-stone-200 bg-white pl-9 pr-4 text-base text-stone-800 placeholder-stone-500 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/30 transition-colors"
@@ -923,11 +923,34 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
             )}
           </button>
         </div>
-        <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Quick tasks">
-          <Link href="/hotels" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors">Find a stay</Link>
-          <Link href="/guides" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors">Find a guide</Link>
-          <Link href="/map" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors">Open map</Link>
-          <Link href="/transport" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors">Plan transport</Link>
+        <div
+          className="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-0.5"
+          aria-label="Quick tasks"
+        >
+          <Link
+            href="/hotels"
+            className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors"
+          >
+            Find a stay
+          </Link>
+          <Link
+            href="/guides"
+            className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors"
+          >
+            Find a guide
+          </Link>
+          <Link
+            href="/map"
+            className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors"
+          >
+            Open map
+          </Link>
+          <Link
+            href="/transport"
+            className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-stone-200 bg-stone-50 px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900 transition-colors"
+          >
+            Plan transport
+          </Link>
         </div>
       </div>
 
@@ -1091,11 +1114,11 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
                   <button
                     type="button"
                     onClick={() => markVisited(rec.spotId)}
-                    className="shrink-0 border-l border-stone-100 px-3 min-w-[44px] text-xs font-bold uppercase tracking-wider text-stone-600 hover:bg-stone-50"
+                    className="shrink-0 border-l border-stone-100 px-3 min-w-[52px] text-xs font-bold uppercase tracking-wider text-stone-600 hover:bg-stone-50 hover:text-terracotta"
                     aria-label={`Mark ${rec.spotLabel} as visited`}
                     title={`Mark ${rec.spotLabel} as visited`}
                   >
-                    +1
+                    Visited
                   </button>
                 </article>
               ))}
@@ -1176,4 +1199,3 @@ export function HomeFeed({ onBook }: { onBook: (experience: Experience) => void 
     </div>
   );
 }
-

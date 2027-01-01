@@ -278,20 +278,22 @@ export default function GuideVerifyPage() {
           />
         </Field>
 
-        <Field label={existing ? "Replace Guide ID card photo (optional)" : "Guide ID card photo"}>
+        <div className="block">
+          <span className="block text-xs font-semibold text-stone-600 mb-1">
+            {existing ? "Replace Guide ID card photo (optional)" : "Guide ID card photo"}
+          </span>
           <label className="flex items-center gap-2 cursor-pointer rounded-lg border border-dashed border-stone-300 bg-stone-50 px-3 py-3 text-sm text-stone-600 hover:bg-stone-100 focus-within:border-terracotta focus-within:ring-2 focus-within:ring-terracotta/30">
-            <Upload className="w-4 h-4" />
-            <span className="truncate">
+            <Upload className="w-4 h-4 shrink-0" />
+            <span className="min-w-0 truncate">
               {file
                 ? file.name
                 : existing
-                  ? "Choose new image (JPG/PNG, ≤ 5 MB)"
-                  : "Choose image (JPG/PNG, ≤ 5 MB)"}
+                  ? "Choose new image (JPG, PNG, or WebP, up to 5 MB)"
+                  : "Choose image (JPG, PNG, or WebP, up to 5 MB)"}
             </span>
             <input
               type="file"
-              accept="image/*"
-              capture="environment"
+              accept="image/jpeg,image/png,image/webp"
               className="sr-only"
               disabled={locked || submitting}
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
@@ -302,7 +304,7 @@ export default function GuideVerifyPage() {
               Current file: {existing.id_card_path.split("/").pop()}
             </p>
           )}
-        </Field>
+        </div>
 
         {error && (
           <p role="alert" className="text-sm text-red-600">

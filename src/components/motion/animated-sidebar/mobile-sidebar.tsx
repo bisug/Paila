@@ -1,22 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFocusTrap } from "@/lib/hooks/use-focus-trap";
 import { useScrollLock } from "@/lib/scroll-lock";
 import { cn } from "@/lib/utils";
-import {
-  AnimatedSidebarPanelContext,
-  type SidebarSide,
-  useAnimatedSidebar,
-} from "./context";
+import { AnimatedSidebarPanelContext, type SidebarSide, useAnimatedSidebar } from "./context";
 import { PANEL_TRANSITION, REDUCED_TRANSITION } from "./motion";
 
 export function MobileSidebar({
@@ -78,15 +68,11 @@ export function MobileSidebar({
         tabIndex={context.openMobile ? 0 : -1}
         initial={false}
         animate={{ opacity: context.openMobile ? 1 : 0 }}
-        transition={
-          context.reduce ? REDUCED_TRANSITION : PANEL_TRANSITION
-        }
+        transition={context.reduce ? REDUCED_TRANSITION : PANEL_TRANSITION}
         onClick={() => context.setOpenMobile(false)}
         className={cn(
           "fixed inset-0 bg-black/40",
-          context.openMobile
-            ? "pointer-events-auto"
-            : "pointer-events-none",
+          context.openMobile ? "pointer-events-auto" : "pointer-events-none",
         )}
       />
 
@@ -103,22 +89,10 @@ export function MobileSidebar({
         data-side={side}
         initial={false}
         animate={{
-          opacity: context.reduce
-            ? context.openMobile
-              ? 1
-              : 0
-            : 1,
-          x: context.reduce
-            ? 0
-            : context.openMobile
-              ? "0%"
-              : side === "left"
-                ? "-100%"
-                : "100%",
+          opacity: context.reduce ? (context.openMobile ? 1 : 0) : 1,
+          x: context.reduce ? 0 : context.openMobile ? "0%" : side === "left" ? "-100%" : "100%",
         }}
-        transition={
-          context.reduce ? REDUCED_TRANSITION : PANEL_TRANSITION
-        }
+        transition={context.reduce ? REDUCED_TRANSITION : PANEL_TRANSITION}
         onAnimationComplete={() => {
           if (!openMobileRef.current) setHidden(true);
         }}

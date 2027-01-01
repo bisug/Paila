@@ -437,7 +437,7 @@ export function TranslatorView() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-stone-50 pb-44 md:pb-24">
+    <div className="flex min-h-dvh flex-col bg-stone-50 pb-72 md:pb-28">
       <section className="border-b border-stone-200 bg-white px-4 py-5 md:px-8 md:py-7">
         <div className="max-w-3xl">
           <h1 className="text-h1 font-bold tracking-tight text-stone-950">

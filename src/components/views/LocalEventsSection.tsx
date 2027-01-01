@@ -283,7 +283,7 @@ export function LocalEventsSection({
               className="mt-2 flex items-center justify-between rounded-lg border border-stone-200 bg-white px-2.5 py-1.5"
             >
               <p className="text-xs text-stone-600 truncate pr-2">
-                Hidden “{lastDismissed.title}”. We’ll show fewer {lastDismissed.category} events.
+                Hidden "{lastDismissed.title}". We'll show fewer {lastDismissed.category} events.
               </p>
               <button
                 type="button"

@@ -55,7 +55,7 @@ export function LocationPermissionBanner({ onRetry, onDismiss }: Props) {
   };
 
   return (
-    <div className="absolute left-3 right-3 top-14 z-40 max-h-[min(60dvh,calc(100%-4.5rem))] overflow-y-auto rounded-xl border border-destructive/30 bg-white/95 backdrop-blur-sm shadow-float custom-scrollbar">
+    <div className="absolute left-3 right-3 top-16 z-10 max-h-[min(40dvh,calc(100%-5rem))] overflow-y-auto rounded-xl border border-destructive/30 bg-white/95 shadow-card backdrop-blur-sm custom-scrollbar sm:right-auto sm:max-w-sm">
       <div className="flex items-start gap-2.5 p-3">
         <div className="mt-0.5 rounded-full bg-destructive/10 p-1.5">
           <MapPinOff className="h-4 w-4 text-destructive" />

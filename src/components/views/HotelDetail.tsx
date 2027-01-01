@@ -300,7 +300,7 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
             <button
               onClick={handleBook}
               disabled={submitting || nights < 1}
-              className="mt-5 w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+              className="mt-5 hidden w-full rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors md:flex md:items-center md:justify-center md:gap-2"
             >
               {submitting && <Loader2 size={16} className="animate-spin" />}
               {submitting
@@ -317,23 +317,27 @@ export function HotelDetail({ hotel }: { hotel: Hotel }) {
         </aside>
       </div>
 
-      {/* Mobile Sticky Booking Dock */}
-      <div className="landscape-dock fixed bottom-[calc(4rem+max(0px,env(safe-area-inset-bottom)))] left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border p-3.5 px-4 flex items-center justify-between md:hidden shadow-float">
-        <div>
-          <p className="text-xs text-muted-foreground font-semibold">
-            {nights > 0 ? `${nights} ${nights === 1 ? "night" : "nights"}` : "Per night"}
+      {/* Mobile booking dock */}
+      <div className="landscape-dock fixed bottom-[calc(4rem+max(0px,env(safe-area-inset-bottom)))] left-0 right-0 z-30 flex items-center justify-between gap-4 border-t border-border bg-card/95 px-4 py-3 shadow-float backdrop-blur-md md:hidden">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-muted-foreground">
+            {nights > 0
+              ? `${nights} ${nights === 1 ? t("hotels.nightOne", "night") : t("hotels.night", "nights")}`
+              : t("hotels.perNight", "Per night")}
           </p>
-          <p className="text-base font-bold text-foreground leading-tight tabular-nums">
+          <p className="text-base font-bold leading-tight text-foreground tabular-nums">
             NPR {(nights > 0 ? totalNpr : hotel.pricePerNight).toLocaleString("en-IN")}
           </p>
         </div>
         <button
           onClick={handleBook}
           disabled={submitting || nights < 1}
-          className="rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-xs flex items-center gap-2 active:scale-95"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting && <Loader2 size={15} className="animate-spin" />}
-          {submitting ? "Booking…" : "Request Booking"}
+          {submitting
+            ? t("hotels.processing", "Processing…")
+            : t("hotels.requestBooking", "Request booking")}
         </button>
       </div>
     </div>

@@ -262,7 +262,7 @@ function BookingsContent() {
       )}
 
       {/* ── Status Filter Chips ── */}
-      <div className="mt-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         {(["all", "pending", "confirmed", "cancelled"] as StatusFilter[]).map((filter) => {
           const isSelected = statusFilter === filter;
           return (

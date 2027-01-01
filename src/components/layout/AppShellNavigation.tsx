@@ -299,7 +299,9 @@ function SidebarBrand() {
   const context = useAnimatedSidebar();
   const { collapsed } = useAnimatedSidebarPanel();
   return (
-    <div className={`flex items-center ${collapsed ? "justify-center px-0 flex-col gap-2 py-1" : "gap-3 px-2"} min-h-10`}>
+    <div
+      className={`flex items-center ${collapsed ? "justify-center px-0 flex-col gap-2 py-1" : "gap-3 px-2"} min-h-10`}
+    >
       <Link
         href="/"
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs"
@@ -310,8 +312,12 @@ function SidebarBrand() {
       </Link>
       {!collapsed && (
         <div className="flex min-w-0 flex-col">
-          <span className="text-lg font-bold text-foreground tracking-tight leading-none">Paila</span>
-          <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground mt-0.5">Nepal</span>
+          <span className="text-lg font-bold text-foreground tracking-tight leading-none">
+            Paila
+          </span>
+          <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground mt-0.5">
+            Nepal
+          </span>
         </div>
       )}
       <button
@@ -344,7 +350,11 @@ function SidebarNav({ pathname, t }: ShellNavProps) {
               const label = navLabel(t, item.href, item.label);
               return (
                 <AnimatedSidebarMenuItem key={item.href}>
-                  <AnimatedSidebarMenuButton href={item.href} isActive={active} icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}>
+                  <AnimatedSidebarMenuButton
+                    href={item.href}
+                    isActive={active}
+                    icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}
+                  >
                     {label}
                   </AnimatedSidebarMenuButton>
                 </AnimatedSidebarMenuItem>
@@ -364,7 +374,11 @@ function SidebarNav({ pathname, t }: ShellNavProps) {
               const label = navLabel(t, item.href, item.label);
               return (
                 <AnimatedSidebarMenuItem key={item.href}>
-                  <AnimatedSidebarMenuButton href={item.href} isActive={active} icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}>
+                  <AnimatedSidebarMenuButton
+                    href={item.href}
+                    isActive={active}
+                    icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}
+                  >
                     {label}
                   </AnimatedSidebarMenuButton>
                 </AnimatedSidebarMenuItem>
@@ -383,7 +397,13 @@ function SidebarNav({ pathname, t }: ShellNavProps) {
                   href="/profile/bookings?tab=host"
                   isActive={isHostBookingsActive}
                   icon={<Building2 size={18} strokeWidth={isHostBookingsActive ? 2.4 : 1.8} />}
-                  badge={pendingHostBookingsCount > 0 ? <span className="rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.5">{pendingHostBookingsCount}</span> : undefined}
+                  badge={
+                    pendingHostBookingsCount > 0 ? (
+                      <span className="rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.5">
+                        {pendingHostBookingsCount}
+                      </span>
+                    ) : undefined
+                  }
                 >
                   Host Stays
                 </AnimatedSidebarMenuButton>
@@ -406,7 +426,15 @@ function SidebarNav({ pathname, t }: ShellNavProps) {
                     href={item.href}
                     isActive={active}
                     icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}
-                    badge={item.badge ? <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${toneClasses(item.badge.tone)}`}>{item.badge.text}</span> : undefined}
+                    badge={
+                      item.badge ? (
+                        <span
+                          className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${toneClasses(item.badge.tone)}`}
+                        >
+                          {item.badge.text}
+                        </span>
+                      ) : undefined
+                    }
                   >
                     {item.label}
                   </AnimatedSidebarMenuButton>
@@ -420,7 +448,12 @@ function SidebarNav({ pathname, t }: ShellNavProps) {
   );
 }
 
-function SidebarFooterActions({ t, isOffline, onOpenSync, onOpenSos }: SyncState & { t: TFunction; onOpenSos: () => void }) {
+function SidebarFooterActions({
+  t,
+  isOffline,
+  onOpenSync,
+  onOpenSos,
+}: SyncState & { t: TFunction; onOpenSos: () => void }) {
   const { collapsed } = useAnimatedSidebarPanel();
   const { isMobile, setOpenMobile } = useAnimatedSidebar();
   const { roles, activeRole } = useUserRoles();
@@ -466,11 +499,15 @@ function SidebarFooterActions({ t, isOffline, onOpenSync, onOpenSos }: SyncState
           type="button"
           onClick={onOpenSync}
           className={`flex min-h-[40px] w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
-            isOffline ? "bg-amber-50 text-amber-800 hover:bg-amber-100" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+            isOffline
+              ? "bg-amber-50 text-amber-800 hover:bg-amber-100"
+              : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
           }`}
           aria-label={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
         >
-          <span className={`h-2 w-2 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`} />
+          <span
+            className={`h-2 w-2 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
+          />
           <span>{isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}</span>
         </button>
       ) : (
@@ -481,13 +518,17 @@ function SidebarFooterActions({ t, isOffline, onOpenSync, onOpenSos }: SyncState
           aria-label={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
           title={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
         >
-          <span className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`} />
+          <span
+            className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
+          />
         </button>
       )}
 
       {!collapsed && (
         <div className="px-3 py-1 flex items-center justify-between border-t border-border/50 pt-2">
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Role</span>
+          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+            Role
+          </span>
           <RoleBadge role={currentRole} size="sm" />
         </div>
       )}
@@ -507,7 +548,12 @@ export function AppSidebar({ pathname, t, isOffline, onOpenSync, onOpenSos }: Ap
         <SidebarBrand />
       </AnimatedSidebarHeader>
       <SidebarNav pathname={pathname} t={t} />
-      <SidebarFooterActions t={t} isOffline={isOffline} onOpenSync={onOpenSync} onOpenSos={onOpenSos} />
+      <SidebarFooterActions
+        t={t}
+        isOffline={isOffline}
+        onOpenSync={onOpenSync}
+        onOpenSos={onOpenSos}
+      />
       <AnimatedSidebarRail />
     </AnimatedSidebar>
   );
@@ -644,7 +690,11 @@ export function MobileBottomNav({
     { href: "/", label: "Home", icon: navItems[0].icon },
     { href: "/map", label: "Map", icon: navItems[1].icon },
     { href: "/hotels", label: "Hotels", icon: navItems[2].icon },
-    { href: "/impact", label: "Impact", icon: primaryNavItems.find((i) => i.href === "/impact")?.icon ?? navItems[3].icon },
+    {
+      href: "/impact",
+      label: "Impact",
+      icon: primaryNavItems.find((i) => i.href === "/impact")?.icon ?? navItems[3].icon,
+    },
   ];
 
   return (

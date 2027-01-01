@@ -44,9 +44,7 @@ export function useFocusTrap(
     };
     const closeLayer = openLayer(layer);
     const returnFocus =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (!panel.current.contains(document.activeElement)) focusFirstIn(panel.current);
 
     const onFocus = (event: FocusEvent) => {
@@ -66,7 +64,8 @@ export function useFocusTrap(
       // A trap or dialog open on top owns Tab wherever focus sits, even on
       // the page body or a dialog's own wrapper, outside its panel.
       const active = document.activeElement;
-      if (event.defaultPrevented || trapAbove(layer) || (active && inLayerAbove(layer, active))) return;
+      if (event.defaultPrevented || trapAbove(layer) || (active && inLayerAbove(layer, active)))
+        return;
       cycleTab(event, panel.current);
     };
     document.addEventListener("focusin", onFocus);

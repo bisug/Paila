@@ -31,8 +31,7 @@ interface AnimatedSidebarContextValue {
   t: Translate;
 }
 
-export const AnimatedSidebarContext =
-  createContext<AnimatedSidebarContextValue | null>(null);
+export const AnimatedSidebarContext = createContext<AnimatedSidebarContextValue | null>(null);
 
 interface AnimatedSidebarPanelContextValue {
   collapsed: boolean;
@@ -40,15 +39,14 @@ interface AnimatedSidebarPanelContextValue {
   side: SidebarSide;
 }
 
-export const AnimatedSidebarPanelContext =
-  createContext<AnimatedSidebarPanelContextValue | null>(null);
+export const AnimatedSidebarPanelContext = createContext<AnimatedSidebarPanelContextValue | null>(
+  null,
+);
 
 export function useAnimatedSidebar() {
   const context = useContext(AnimatedSidebarContext);
   if (!context) {
-    throw new Error(
-      "useAnimatedSidebar must be used inside AnimatedSidebarProvider.",
-    );
+    throw new Error("useAnimatedSidebar must be used inside AnimatedSidebarProvider.");
   }
   return context;
 }
@@ -56,9 +54,7 @@ export function useAnimatedSidebar() {
 export function useAnimatedSidebarPanel() {
   const context = useContext(AnimatedSidebarPanelContext);
   if (!context) {
-    throw new Error(
-      "Animated Sidebar parts must be used inside AnimatedSidebar.",
-    );
+    throw new Error("Animated Sidebar parts must be used inside AnimatedSidebar.");
   }
   return context;
 }

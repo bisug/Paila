@@ -45,9 +45,7 @@ export function AnimatedSidebarMenuSubButton({
 }: AnimatedSidebarMenuSubButtonProps) {
   const context = useAnimatedSidebar();
 
-  const select = (
-    event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
-  ) => {
+  const select = (event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
     if (disabled) {
       event.preventDefault();
       return;
@@ -58,10 +56,7 @@ export function AnimatedSidebarMenuSubButton({
 
   const content = (
     <>
-      <span
-        aria-hidden="true"
-        className="grid size-4 shrink-0 place-items-center"
-      >
+      <span aria-hidden="true" className="grid size-4 shrink-0 place-items-center">
         {icon ?? <span className="size-1 rounded-full bg-current" />}
       </span>
       <span className="min-w-0 flex-1 truncate">{children}</span>
@@ -90,7 +85,12 @@ export function AnimatedSidebarMenuSubButton({
     };
     if (external) {
       return (
-        <motion.a href={href} target={target} rel={rel ?? (target === "_blank" ? "noreferrer noopener" : undefined)} {...sharedProps}>
+        <motion.a
+          href={href}
+          target={target}
+          rel={rel ?? (target === "_blank" ? "noreferrer noopener" : undefined)}
+          {...sharedProps}
+        >
           {content}
         </motion.a>
       );

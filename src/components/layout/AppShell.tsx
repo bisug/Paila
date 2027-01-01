@@ -93,6 +93,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
     if (pathname.startsWith("/impact")) return t("nav.impact", "Impact");
     if (pathname.startsWith("/notifications")) return t("nav.notifications", "Notifications");
+    if (pathname.startsWith("/admin")) return t("nav.admin", "Admin");
     if (pathname.startsWith("/profile")) return t("nav.profile", "Profile");
     return "";
   }, [pathname, t]);

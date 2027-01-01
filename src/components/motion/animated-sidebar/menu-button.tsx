@@ -9,11 +9,7 @@ import { cn } from "@/lib/utils";
 import { useAnimatedSidebar, useAnimatedSidebarPanel } from "./context";
 
 const MotionLink = motion.create(Link);
-import {
-  LABEL_ENTER_TRANSITION,
-  LABEL_EXIT_TRANSITION,
-  REDUCED_TRANSITION,
-} from "./motion";
+import { LABEL_ENTER_TRANSITION, LABEL_EXIT_TRANSITION, REDUCED_TRANSITION } from "./motion";
 
 export interface AnimatedSidebarMenuButtonProps {
   children: ReactNode;
@@ -59,16 +55,13 @@ export function AnimatedSidebarMenuButton({
   const panel = useAnimatedSidebarPanel();
   const textLabel = typeof children === "string" ? children : undefined;
 
-  const select = (
-    event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
-  ) => {
+  const select = (event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
     if (disabled) {
       event.preventDefault();
       return;
     }
     onSelect?.();
-    const shouldCloseOnSelect =
-      closeOnSelect ?? ariaExpanded === undefined;
+    const shouldCloseOnSelect = closeOnSelect ?? ariaExpanded === undefined;
     if (context.isMobile && shouldCloseOnSelect) {
       context.setOpenMobile(false);
     }
@@ -91,10 +84,7 @@ export function AnimatedSidebarMenuButton({
         />
       ) : null}
       {icon ? (
-        <span
-          aria-hidden="true"
-          className="relative z-10 grid size-5 shrink-0 place-items-center"
-        >
+        <span aria-hidden="true" className="relative z-10 grid size-5 shrink-0 place-items-center">
           {icon}
         </span>
       ) : null}
@@ -120,9 +110,7 @@ export function AnimatedSidebarMenuButton({
         {children}
       </motion.span>
       {badge && !panel.collapsed ? (
-        <span className="relative z-10 shrink-0 text-xs text-muted-foreground">
-          {badge}
-        </span>
+        <span className="relative z-10 shrink-0 text-xs text-muted-foreground">{badge}</span>
       ) : null}
       {ariaExpanded !== undefined ? (
         <motion.span

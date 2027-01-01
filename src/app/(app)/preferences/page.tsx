@@ -111,6 +111,10 @@ export default function PreferencesPage() {
   };
 
   const restoreAll = () => {
+    if (
+      !window.confirm("Reset all hidden event preferences? This will restore every hidden event.")
+    )
+      return;
     const next = clearAllDismissed();
     setPrefs(next);
   };
@@ -121,61 +125,45 @@ export default function PreferencesPage() {
 
   if (!mounted) {
     return (
-      <div className="min-h-dvh bg-background pb-16">
-        <header className="sticky top-14 md:top-16 z-10 bg-card/95 backdrop-blur border-b border-border">
-          <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
-            <Link
-              href="/"
-              className="grid place-items-center w-11 h-11 rounded-full bg-muted text-foreground hover:bg-accent"
-              aria-label="Back"
-            >
-              <ArrowLeft size={18} />
-            </Link>
-            <div className="flex-1 min-w-0">
-              <h1 className="text-h1 font-bold text-foreground truncate">Event preferences</h1>
-              <p className="text-xs text-muted-foreground truncate">
-                Manage what you’ve marked as “Not interested”.
-              </p>
-            </div>
-          </div>
-        </header>
-        <div className="max-w-2xl mx-auto px-4 pt-12 flex justify-center text-muted-foreground">
-          <div className="animate-pulse text-xs">Loading preferences…</div>
+      <div className="min-h-dvh bg-background pb-28 md:pb-12">
+        <div className="mx-auto max-w-2xl px-4 pt-6">
+          <div className="h-6 w-40 animate-pulse rounded bg-muted" />
+          <div className="mt-6 h-24 animate-pulse rounded-2xl bg-muted" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-dvh bg-background pb-16">
-      <header className="sticky top-14 md:top-16 z-10 bg-card/95 backdrop-blur border-b border-border">
-        <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
+    <div className="min-h-dvh bg-background pb-28 md:pb-12">
+      <div className="mx-auto max-w-2xl px-4 pt-6 pb-4 space-y-5">
+        <div className="flex items-start gap-3">
           <Link
             href="/"
-            className="grid place-items-center w-11 h-11 rounded-full bg-muted text-foreground hover:bg-accent"
-            aria-label="Back"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted transition-colors"
+            aria-label="Back to home"
           >
-            <ArrowLeft size={18} />
+            <ArrowLeft size={20} />
           </Link>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-h1 font-bold text-foreground truncate">Event preferences</h1>
-            <p className="text-xs text-muted-foreground truncate">
-              Manage what you’ve marked as “Not interested”.
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+              Preferences
+            </p>
+            <h1 className="text-h2 font-bold text-foreground">Event preferences</h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Manage what you've marked as "Not interested".
             </p>
           </div>
           {totalHidden > 0 && (
             <button
               type="button"
               onClick={restoreAll}
-              className="shrink-0 inline-flex min-h-11 items-center gap-1 rounded-full bg-terracotta text-white text-xs font-bold px-3 py-1.5 hover:bg-terracotta/90"
+              className="shrink-0 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted"
             >
-              <RotateCcw size={12} strokeWidth={2.5} /> Reset all
+              <RotateCcw size={13} strokeWidth={2} /> Reset all
             </button>
           )}
         </div>
-      </header>
-
-      <div className="max-w-2xl mx-auto px-4 pt-4 pb-28 md:pb-4 space-y-5">
         {totalHidden > 0 && (
           <div className="space-y-2">
             <div className="relative">
@@ -187,7 +175,7 @@ export default function PreferencesPage() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search hidden events…"
+                placeholder="Search hidden events..."
                 aria-label="Search hidden events"
                 className="input pl-8 pr-8"
               />

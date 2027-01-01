@@ -87,8 +87,11 @@ export function ImpactDashboard() {
         </p>
       </div>
 
-      {/* ── Achievement badges grid ───────────────────────────────────── */}
-      <h2 className="text-sm font-bold text-stone-900 mb-3.5">Unlocked Achievements</h2>
+      {/* Achievement badges */}
+      <h2 className="text-sm font-bold text-stone-900 mb-3.5">Trail achievements</h2>
+      <p className="mb-3 text-xs text-stone-600">
+        Earned stamps and the next goals on your trail passport.
+      </p>
       {impactBadges.length === 0 ? (
         <p className="rounded-card border border-dashed border-stone-200 bg-white p-6 text-center text-sm text-stone-600">
           No trail stamps yet — start exploring to earn your first badge.

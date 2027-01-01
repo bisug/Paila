@@ -113,13 +113,25 @@ export default function AdminGuidesPage() {
     );
   }
   if (!isAdmin) {
+    const loadFailed = Boolean(error);
     return (
-      <div className="min-h-dvh flex items-center justify-center px-4">
-        <div className="text-center">
-          <ShieldCheck size={40} className="mx-auto text-stone-300" />
-          <h1 className="mt-3 text-lg font-bold text-stone-900">Admins only</h1>
-          <p className="mt-1 text-sm text-stone-600">You don't have access to this page.</p>
-          <Link href="/" className="mt-4 inline-block text-sm font-semibold text-terracotta">
+      <div className="min-h-dvh flex items-center justify-center px-4 bg-background">
+        <div className="max-w-sm text-center">
+          {loadFailed ? (
+            <AlertCircle size={40} className="mx-auto text-red-500" />
+          ) : (
+            <ShieldCheck size={40} className="mx-auto text-stone-300" />
+          )}
+          <h1 className="mt-3 text-lg font-bold text-foreground">
+            {loadFailed ? "Could not load admin tools" : "Admins only"}
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {loadFailed ? error : "You don't have access to this page."}
+          </p>
+          <Link
+            href="/"
+            className="mt-4 inline-block text-sm font-semibold text-terracotta hover:underline"
+          >
             Go home
           </Link>
         </div>
@@ -131,19 +143,23 @@ export default function AdminGuidesPage() {
   const reviewed = subs.filter((s) => s.status !== "pending");
 
   return (
-    <main className="min-h-dvh bg-stone-50 pb-12">
-      <header className="sticky top-0 z-10 border-b border-stone-200 bg-white px-4 py-3 flex items-center gap-3">
-        <Link
-          href="/"
-          aria-label="Back to home"
-          className="grid h-11 w-11 place-items-center rounded-lg text-stone-600 hover:bg-stone-100"
-        >
-          <ArrowLeft size={20} />
-        </Link>
-        <h1 className="text-h1 font-bold text-stone-900">Guide verifications</h1>
-      </header>
-
-      <div className="px-4 pt-4 space-y-4">
+    <main className="min-h-dvh bg-background pb-12">
+      <div className="mx-auto max-w-5xl space-y-4 px-4 pt-6">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/"
+            aria-label="Back to home"
+            className="grid h-11 w-11 place-items-center rounded-lg text-muted-foreground hover:bg-muted transition-colors"
+          >
+            <ArrowLeft size={20} />
+          </Link>
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+              Admin
+            </p>
+            <h1 className="text-h2 font-bold text-foreground">Guide verifications</h1>
+          </div>
+        </div>
         {error && (
           <div
             role="alert"
@@ -263,7 +279,13 @@ function SubCard({
         : "bg-amber-50 text-amber-800 border-amber-100";
   return (
     <article className="rounded-2xl bg-white border border-stone-100 shadow-card overflow-hidden">
-      {url && !compact && <img src={url} alt="ID card" className="w-full h-48 object-cover" />}
+      {url && !compact && (
+        <img
+          src={url}
+          alt="Guide ID card upload"
+          className="max-h-72 w-full rounded-lg border border-border bg-muted object-contain"
+        />
+      )}
       <div className="p-4 space-y-2">
         <div className="flex items-start justify-between gap-2">
           <div>

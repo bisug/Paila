@@ -63,20 +63,25 @@ export default function NotificationsPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-stone-50 pb-28 md:pb-12">
-      <header className="sticky top-14 md:top-16 z-10 border-b border-stone-200 bg-white px-4 py-3 flex items-center gap-3 min-h-14">
-        <Link
-          href="/"
-          aria-label="Back to home"
-          className="grid h-11 w-11 place-items-center rounded-lg text-stone-600 hover:bg-stone-100 transition-colors"
-        >
-          <ArrowLeft size={20} />
-        </Link>
-        <h1 className="text-h1 font-bold text-stone-900 flex items-center gap-2">
-          <Bell size={16} /> Notifications
-        </h1>
-      </header>
-      <div className="px-4 pt-4">
+    <div className="min-h-dvh bg-background pb-28 md:pb-12">
+      <div className="mx-auto max-w-3xl px-4 pt-6">
+        <div className="mb-5 flex items-center gap-3">
+          <Link
+            href="/"
+            aria-label="Back to home"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted transition-colors"
+          >
+            <ArrowLeft size={20} />
+          </Link>
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+              Inbox
+            </p>
+            <h1 className="text-h2 font-bold text-foreground flex items-center gap-2">
+              <Bell size={18} className="text-terracotta" /> Notifications
+            </h1>
+          </div>
+        </div>
         {error && (
           <p role="alert" className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">
             {error}

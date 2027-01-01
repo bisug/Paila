@@ -363,7 +363,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
 
   const addCurrentLocation = async () => {
     if (!location) {
-      toast.error("Locating you… try again in a moment");
+      toast.error("Locating…");
       return;
     }
     if (isAuthed !== true) {
@@ -455,8 +455,8 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
 
   return (
     <div className="min-h-dvh bg-parchment pt-4 pb-28 md:py-8">
-      <div className="md:flex md:gap-6 md:px-8">
-        <div className="md:w-2/3">
+      <div className="lg:flex lg:gap-6 lg:px-8">
+        <div className="lg:w-2/3">
           <div className="mx-4 md:mx-0 overflow-hidden rounded-card bg-white shadow-card-md">
             <div className="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-stone-100">
               <div className="min-w-0">
@@ -503,7 +503,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
             <div
               role="region"
               aria-label="Footprint map"
-              className="relative h-[min(52dvh,360px)] xs:h-[min(52dvh,400px)] sm:h-[420px] md:h-[500px] bg-stone-100 overflow-hidden"
+              className="relative h-[min(52dvh,360px)] xs:h-[min(52dvh,400px)] sm:h-[420px] lg:h-[500px] bg-stone-100 overflow-hidden"
             >
               {permissionDenied && !permBannerDismissed && (
                 <LocationPermissionBanner
@@ -668,7 +668,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                     </div>
                   )}
 
-                  {/* Demo Control Overlay — dev only: simulated visits must not ship to production */}
+                  {/* Demo controls (dev only): simulated visits must not ship to production */}
                   {process.env.NODE_ENV === "development" && (
                     <div className="absolute bottom-4 left-3 z-20">
                       <button
@@ -721,7 +721,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
 
                   {/* Compass badge */}
                   {compass && (
-                    <div className="absolute top-3 right-3 z-10 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 shadow-card-md">
+                    <div className="absolute top-16 right-3 z-10 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 shadow-card-md">
                       <Compass
                         size={14}
                         className="text-pine"
@@ -733,7 +733,7 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
 
                   {/* Pending tap confirm popover */}
                   {pendingTap && (
-                    <div className="absolute bottom-20 md:bottom-4 left-3 right-3 z-30 mx-auto max-w-sm rounded-2xl bg-white shadow-float border border-stone-200 p-3.5">
+                    <div className="absolute bottom-24 md:bottom-4 left-3 right-3 z-30 mx-auto max-w-sm rounded-2xl bg-white shadow-float border border-stone-200 p-3.5">
                       <div className="flex items-start gap-2">
                         <MapPin size={16} className="text-terracotta shrink-0 mt-0.5" />
                         <div className="min-w-0 flex-1">
@@ -774,52 +774,54 @@ export function FootprintMap({ defaultView = "pins" }: { defaultView?: "pins" | 
                   )}
 
                   {/* Floating action buttons */}
-                  <div className="absolute bottom-20 md:bottom-4 right-4 z-10 flex flex-col gap-2 items-end">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setTapMode((v) => !v);
-                        clearPendingTap();
-                      }}
-                      className={`flex items-center gap-1.5 rounded-full px-3 py-2 min-h-[44px] text-xs font-bold shadow-card-md transition-colors ${
-                        tapMode
-                          ? "bg-terracotta text-white hover:bg-terracotta/90"
-                          : "bg-white text-stone-800 hover:bg-stone-50"
-                      }`}
-                      aria-pressed={tapMode}
-                    >
-                      <Crosshair size={14} />
-                      {tapMode ? "Tap on map" : "Pin a spot"}
-                    </button>
-                    {location && (
+                  {!pendingTap && (
+                    <div className="absolute bottom-20 md:bottom-4 right-4 z-10 flex flex-col gap-2 items-end">
                       <button
                         type="button"
-                        onClick={addCurrentLocation}
-                        disabled={addMut.isPending}
-                        className="flex items-center gap-1.5 rounded-full bg-pine text-white px-3 py-2 min-h-[44px] text-xs font-bold shadow-card-md hover:bg-pine/90 disabled:opacity-60"
+                        onClick={() => {
+                          setTapMode((v) => !v);
+                          clearPendingTap();
+                        }}
+                        className={`flex items-center gap-1.5 rounded-full px-3 py-2 min-h-[44px] text-xs font-bold shadow-card-md transition-colors ${
+                          tapMode
+                            ? "bg-terracotta text-white hover:bg-terracotta/90"
+                            : "bg-white text-stone-800 hover:bg-stone-50"
+                        }`}
+                        aria-pressed={tapMode}
                       >
-                        <Plus size={14} /> Pin my location
+                        <Crosshair size={14} />
+                        {tapMode ? "Tap on map" : "Pin a spot"}
                       </button>
-                    )}
-                    {location && (
-                      <button
-                        type="button"
-                        onClick={recenterOnUser}
-                        className="flex items-center gap-1.5 rounded-full bg-white px-3 py-2 min-h-[44px] text-xs font-bold text-stone-800 shadow-card-md hover:bg-stone-50"
-                      >
-                        <Navigation size={14} className="text-blue-500" />
-                        Recenter
-                      </button>
-                    )}
-                  </div>
+                      {location && (
+                        <button
+                          type="button"
+                          onClick={addCurrentLocation}
+                          disabled={addMut.isPending}
+                          className="flex items-center gap-1.5 rounded-full bg-pine text-white px-3 py-2 min-h-[44px] text-xs font-bold shadow-card-md hover:bg-pine/90 disabled:opacity-60"
+                        >
+                          <Plus size={14} /> Pin my location
+                        </button>
+                      )}
+                      {location && (
+                        <button
+                          type="button"
+                          onClick={recenterOnUser}
+                          className="flex items-center gap-1.5 rounded-full bg-white px-3 py-2 min-h-[44px] text-xs font-bold text-stone-800 shadow-card-md hover:bg-stone-50"
+                        >
+                          <Navigation size={14} className="text-blue-500" />
+                          Recenter
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </>
               )}
             </div>
           </div>
         </div>
 
-        <div className="md:w-1/3">
-          <div className="mx-4 mt-6 md:mx-0 md:mt-0">
+        <div className="lg:w-1/3">
+          <div className="mx-4 mt-6 lg:mx-0 lg:mt-0">
             <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-3">
               {viewMode === "journey" ? "Journey Stages" : "Your Checkpoints"}
             </h3>

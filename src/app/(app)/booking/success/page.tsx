@@ -66,16 +66,27 @@ function SuccessContent() {
 
   if (error) {
     return (
-      <div className="min-h-dvh grid place-items-center px-4 text-center">
-        <div>
-          <h1 className="text-h1 font-bold text-stone-900">Booking</h1>
-          <p className="mt-2 text-stone-600">{error}</p>
-          <Link
-            href="/profile/bookings"
-            className="mt-4 inline-block rounded-xl bg-terracotta px-4 py-3 text-sm font-bold text-white"
-          >
-            My bookings
-          </Link>
+      <div className="min-h-dvh bg-background px-4 py-10">
+        <div className="mx-auto max-w-md rounded-card border border-border bg-card p-6 text-center shadow-card">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-terracotta-tint text-terracotta">
+            <Calendar size={28} />
+          </div>
+          <h1 className="mt-4 text-h2 font-bold text-foreground">We couldn’t open this booking</h1>
+          <p className="mt-2 text-sm text-muted-foreground">{error}</p>
+          <div className="mt-6 flex flex-col gap-2">
+            <Link
+              href="/profile/bookings"
+              className="rounded-xl bg-terracotta px-4 py-3 text-sm font-bold text-white hover:bg-terracotta/90"
+            >
+              My bookings
+            </Link>
+            <Link
+              href="/hotels"
+              className="rounded-xl border border-border bg-background px-4 py-3 text-sm font-bold text-foreground hover:bg-muted"
+            >
+              Browse stays
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -84,23 +95,43 @@ function SuccessContent() {
   if (!booking) {
     if (loaded) {
       return (
-        <div className="min-h-dvh grid place-items-center px-4 text-center">
-          <div>
-            <h1 className="text-h1 font-bold text-stone-900">Booking</h1>
-            <p className="mt-2 text-stone-600">We couldn't find that booking.</p>
-            <Link
-              href="/profile/bookings"
-              className="mt-4 inline-block rounded-xl bg-terracotta px-4 py-3 text-sm font-bold text-white"
-            >
-              My bookings
-            </Link>
+        <div className="min-h-dvh bg-background px-4 py-10">
+          <div className="mx-auto max-w-md rounded-card border border-border bg-card p-6 text-center shadow-card">
+            <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-terracotta-tint text-terracotta">
+              <MapPin size={28} />
+            </div>
+            <h1 className="mt-4 text-h2 font-bold text-foreground">Booking not found</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              This booking link may be incomplete, expired, or belong to a different account.
+            </p>
+            <div className="mt-6 flex flex-col gap-2">
+              <Link
+                href="/profile/bookings"
+                className="rounded-xl bg-terracotta px-4 py-3 text-sm font-bold text-white hover:bg-terracotta/90"
+              >
+                My bookings
+              </Link>
+              <Link
+                href="/hotels"
+                className="rounded-xl border border-border bg-background px-4 py-3 text-sm font-bold text-foreground hover:bg-muted"
+              >
+                Browse stays
+              </Link>
+            </div>
           </div>
         </div>
       );
     }
     return (
-      <div className="min-h-dvh grid place-items-center">
-        <Loader2 className="animate-spin text-stone-600" />
+      <div
+        className="min-h-dvh grid place-items-center bg-background"
+        role="status"
+        aria-live="polite"
+      >
+        <div className="flex items-center gap-3 text-muted-foreground">
+          <Loader2 className="animate-spin" />
+          <span className="text-sm font-medium">Loading booking…</span>
+        </div>
       </div>
     );
   }
