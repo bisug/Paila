@@ -19,6 +19,7 @@ import {
   MobileBottomNav,
   MobileHeader,
 } from "@/components/layout/AppShellNavigation";
+import { RoleSwitcherFab } from "@/components/layout/RoleSwitcherFab";
 import { AnimatedSidebarProvider } from "@/components/motion/animated-sidebar";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -151,6 +152,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       <MobileBottomNav pathname={pathname} t={t} onOpenMenu={() => setSidebarOpen(true)} />
+      <RoleSwitcherFab />
 
       {sosOpen && (
         <SosPanel
