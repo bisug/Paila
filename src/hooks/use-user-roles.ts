@@ -20,6 +20,7 @@ type UserRolesState = {
   isVerifier: boolean;
   isTraveller: boolean;
   hasRole: (role: AssignedRole) => boolean;
+  canViewRole: (role: RoleType | "all") => boolean;
   pendingHostBookingsCount: number;
   pendingGuideReviewsCount: number;
   verificationStatus: "pending" | "approved" | "rejected" | null;
@@ -37,6 +38,7 @@ type RolesData = {
   isGuide: boolean;
   isVerifier: boolean;
   isTraveller: boolean;
+  canViewRole: (role: RoleType | "all") => boolean;
   pendingHostBookingsCount: number;
   pendingGuideReviewsCount: number;
   verificationStatus: UserRolesState["verificationStatus"];
@@ -54,6 +56,7 @@ const initial: UserRolesState = {
   isVerifier: false,
   isTraveller: true,
   hasRole: () => false,
+  canViewRole: () => false,
   pendingHostBookingsCount: 0,
   pendingGuideReviewsCount: 0,
   verificationStatus: null,
@@ -85,17 +88,6 @@ async function fetchRolesData(): Promise<RolesData | null> {
   const user = userData?.user;
 
   if (!user) return null;
-
-  // Read active role override (for preview / role switching in UI)
-  let activeRole: RoleType | "all" = "all";
-  try {
-    const stored = localStorage.getItem("paila_active_role");
-    if (stored && ["all", "admin", "host", "guide", "verifier", "traveller"].includes(stored)) {
-      activeRole = stored as RoleType | "all";
-    }
-  } catch {
-    // localStorage unavailable in SSR
-  }
 
   // Fetch user profile, roles, and guide verification status in parallel:
   const [{ data: profile }, { data: rolesData }, { data: verification }] = await Promise.all([
@@ -135,14 +127,37 @@ async function fetchRolesData(): Promise<RolesData | null> {
   const hasGuide = assignedRoles.includes("guide");
   const hasVerifier = assignedRoles.includes("verifier");
 
+  const canViewRole = (role: RoleType | "all") => {
+    if (role === "all" || role === "traveller") return true;
+    return assignedRoles.includes(role);
+  };
+
+  // Read active role override (UI view only; never grants server access).
+  let activeRole: RoleType | "all" = "all";
+  try {
+    const stored = localStorage.getItem("paila_active_role");
+    if (
+      stored &&
+      ["all", "admin", "host", "guide", "verifier", "traveller"].includes(stored) &&
+      canViewRole(stored as RoleType | "all")
+    ) {
+      activeRole = stored as RoleType | "all";
+    } else if (stored) {
+      localStorage.removeItem("paila_active_role");
+    }
+  } catch {
+    // localStorage unavailable in SSR
+  }
+
   // Active role view filtering:
   const isAdmin = hasAdmin && (activeRole === "all" || activeRole === "admin");
   const isHost = hasHost && (activeRole === "all" || activeRole === "host");
   const isGuide = hasGuide && (activeRole === "all" || activeRole === "guide");
-  const isVerifier =
-    (hasVerifier || hasAdmin) && (activeRole === "all" || activeRole === "verifier");
+  const isVerifier = hasVerifier && (activeRole === "all" || activeRole === "verifier");
   const isTraveller =
-    activeRole === "traveller" || (!isAdmin && !isHost && !isGuide && !isVerifier);
+    activeRole === "traveller" ||
+    activeRole === "all" ||
+    (!isAdmin && !isHost && !isGuide && !isVerifier);
 
   // Async fetch pending review counts
   let pendingGuideReviewsCount = 0;
@@ -150,7 +165,7 @@ async function fetchRolesData(): Promise<RolesData | null> {
 
   const countPromises: Promise<any>[] = [];
 
-  if (hasAdmin || hasVerifier) {
+  if (hasAdmin) {
     countPromises.push(
       supabase
         .from("guide_verifications")
@@ -187,6 +202,7 @@ async function fetchRolesData(): Promise<RolesData | null> {
     isGuide,
     isVerifier,
     isTraveller,
+    canViewRole,
     pendingHostBookingsCount,
     pendingGuideReviewsCount,
     verificationStatus: (verification?.status as UserRolesState["verificationStatus"]) ?? null,
@@ -207,7 +223,9 @@ export function useUserRoles(): UserRolesState {
         loading: false,
         ...data,
         hasRole: (r) => data.roles.includes(r),
+        canViewRole: data.canViewRole,
         setActiveRole: (role) => {
+          if (!data.canViewRole(role)) return;
           try {
             if (role === "all") {
               localStorage.removeItem("paila_active_role");

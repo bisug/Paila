@@ -32,9 +32,9 @@ const OPTIONS: RoleOption[] = [
     description:
       "The default combined view. It shows everything your account can access across its assigned roles.",
     includes: [
-      "All traveller tools (home, map, hotels, scan, talk, transport, impact)",
-      "Host, guide, verifier, or admin sections when your account has those roles",
-      "Useful when you do not want to switch views often",
+      "Traveller tools (home, map, hotels, talk, transport, impact, guides)",
+      "Host, guide, verifier, or admin sections that your account has",
+      "Best when you do not want to switch views often",
     ],
   },
   {
@@ -43,9 +43,9 @@ const OPTIONS: RoleOption[] = [
     icon: Footprints,
     description: "The standard Paila experience for planning and moving around Nepal.",
     includes: [
-      "Explore places, events, hotels, transport, map, scan, and talk tools",
-      "Save/profile/notifications and manage your own bookings",
-      "No host, guide review, or admin management sections",
+      "Explore places, events, hotels, transport, map, talk, and guides",
+      "Manage your profile, notifications, and your own bookings",
+      "No host, guide-management, checkpoint, or admin sections",
     ],
   },
   {
@@ -54,44 +54,48 @@ const OPTIONS: RoleOption[] = [
     icon: Hotel,
     description: "For people managing stays or listings. This view focuses on host work.",
     includes: [
-      "Host stays section in the menu",
-      "See reservation requests for your listings",
-      "Accept or decline pending host booking requests",
-      "Traveller tools remain available",
+      "Host reservations for your own listings",
+      "Accept or decline pending guest booking requests",
+      "Your normal traveller account tools remain available",
+      "No guide-review, checkpoint, or admin management sections",
     ],
   },
   {
     id: "guide",
     label: "Guide",
     icon: Compass,
-    description: "For local guides using Paila. This view focuses on guide identity and tools.",
+    description:
+      "For local guides using Paila. This view focuses on guide identity and verification.",
     includes: [
-      "Guide verification/profile flow",
+      "Guide verification and license/status details",
       "Guide-related sections tied to your account",
-      "Traveller tools remain available",
+      "Your normal traveller account tools remain available",
+      "No host reservations, checkpoint, or admin management sections",
     ],
   },
   {
     id: "verifier",
     label: "Verifier",
     icon: ShieldCheck,
-    description: "For reviewers who check guide submissions. This view focuses on review tasks.",
+    description:
+      "For checkpoint staff verifying permits and IDs. This view focuses on checkpoint tools.",
     includes: [
-      "Guide submission review queue",
-      "Review/verification actions available to verifiers",
-      "Traveller tools remain available",
+      "Checkpoint permit/ID scanner tools",
+      "Verification actions available to checkpoint verifiers",
+      "Your normal traveller account tools remain available",
+      "No host reservations, guide submission review, or admin settings",
     ],
   },
   {
     id: "admin",
     label: "Admin",
     icon: ShieldAlert,
-    description: "For platform administrators. This view focuses on management and review access.",
+    description: "For platform administrators. This view focuses on moderation and admin tools.",
     includes: [
-      "Admin pages and review tools",
-      "Guide submission review access",
-      "Platform management sections available to admins",
-      "Traveller tools remain available",
+      "Guide submission review and moderation",
+      "Admin settings available to administrators",
+      "Your normal traveller account tools remain available",
+      "Host/guide/checkpoint sections appear only if you also have those roles",
     ],
   },
 ];
@@ -104,11 +108,6 @@ function roleOption(role: RoleType | "all") {
   return OPTIONS.find((option) => option.id === role) ?? OPTIONS[0];
 }
 
-function roleAssigned(roles: string[], id: RoleType | "all") {
-  if (id === "all" || id === "traveller") return true;
-  return roles.includes(id);
-}
-
 export function RoleSwitcherFab() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -118,6 +117,7 @@ export function RoleSwitcherFab() {
     signedIn,
     roles,
     activeRole,
+    canViewRole,
     setActiveRole,
     pendingHostBookingsCount,
     pendingGuideReviewsCount,
@@ -170,14 +170,12 @@ export function RoleSwitcherFab() {
               <p className="mt-1 text-sm font-semibold text-stone-900">{roleLabel(activeRole)}</p>
             </div>
             <div className="space-y-1">
-              {OPTIONS.map((option) => {
+              {OPTIONS.filter((option) => canViewRole(option.id)).map((option) => {
                 const Icon = option.icon;
                 const selected = activeRole === option.id;
                 let badgeCount = 0;
                 if (option.id === "host") badgeCount = pendingHostBookingsCount;
-                if (option.id === "admin" || option.id === "verifier") {
-                  badgeCount = pendingGuideReviewsCount;
-                }
+                if (option.id === "admin") badgeCount = pendingGuideReviewsCount;
                 return (
                   <button
                     key={option.id}
@@ -285,16 +283,8 @@ export function RoleSwitcherFab() {
                   <span className="rounded-full bg-stone-100 px-2.5 py-1 text-stone-700">
                     {roleLabel(activeRole)}
                   </span>
-                  <span
-                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-                      roleAssigned(roles, pending.id)
-                        ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
-                        : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
-                    }`}
-                  >
-                    {roleAssigned(roles, pending.id)
-                      ? "Available on your account"
-                      : "Preview view (role not assigned)"}
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                    Available on your account
                   </span>
                 </div>
 

@@ -22,7 +22,6 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRoles } from "@/hooks/use-user-roles";
 import { RoleBadge } from "@/components/layout/RoleBadge";
-import { RoleSwitcher } from "@/components/layout/RoleSwitcher";
 import dynamic from "next/dynamic";
 
 const PermitQrModal = dynamic(
@@ -143,9 +142,6 @@ export default function ProfileMenu() {
           ))}
         </div>
       </div>
-
-      {/* Role Switcher (Preview perspectives) */}
-      <RoleSwitcher className="mb-6" />
 
       <div className="space-y-6">
         {/* ── Host Portal Section ────────────────────────────── */}

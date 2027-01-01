@@ -167,8 +167,15 @@ function toneClasses(tone: NonNullable<GuideItem["badge"]>["tone"]) {
 }
 
 function useGuideItems() {
-  const { signedIn, isGuide, isAdmin, isVerifier, verificationStatus, pendingGuideReviewsCount } =
-    useUserRoles();
+  const {
+    signedIn,
+    isGuide,
+    isAdmin,
+    isTraveller,
+    activeRole,
+    verificationStatus,
+    pendingGuideReviewsCount,
+  } = useUserRoles();
 
   const verifBadge: GuideItem["badge"] | undefined =
     verificationStatus === "pending"
@@ -179,22 +186,24 @@ function useGuideItems() {
           ? { text: "Rejected", tone: "red" }
           : undefined;
 
+  const showGuideEntry = signedIn && (isGuide || isTraveller || activeRole === "all");
+
   return [
     { href: "/guides", label: "Browse Guides", icon: Map, show: true },
     {
       href: "/guide/verify",
       label: isGuide ? "Verification" : "Become a Guide",
       icon: BadgeCheck,
-      show: signedIn,
+      show: showGuideEntry,
       badge: isGuide ? verifBadge : undefined,
     },
     {
       href: "/admin/guides",
       label: "Review Submissions",
       icon: ShieldCheck,
-      show: isAdmin || isVerifier,
+      show: isAdmin,
       badge:
-        pendingGuideReviewsCount > 0
+        isAdmin && pendingGuideReviewsCount > 0
           ? { text: String(pendingGuideReviewsCount), tone: "terracotta" as const }
           : undefined,
     },
@@ -339,10 +348,11 @@ function SidebarBrand() {
 }
 
 function SidebarNav({ pathname, t }: ShellNavProps) {
-  const { isHost, pendingHostBookingsCount } = useUserRoles();
+  const { isHost, isVerifier, pendingHostBookingsCount } = useUserRoles();
   const { isMobile } = useAnimatedSidebar();
   const items = useGuideItems();
   const isHostBookingsActive = pathname.startsWith("/profile/bookings");
+  const visibleToolItems = toolNavItems.filter((item) => item.href !== "/scan" || isVerifier);
 
   return (
     <AnimatedSidebarContent>
@@ -376,7 +386,7 @@ function SidebarNav({ pathname, t }: ShellNavProps) {
         <AnimatedSidebarGroupLabel>Tools</AnimatedSidebarGroupLabel>
         <AnimatedSidebarGroupContent>
           <AnimatedSidebarMenu>
-            {toolNavItems.map((item) => {
+            {visibleToolItems.map((item) => {
               const Icon = item.icon;
               const active = routeActive(pathname, item.href);
               const label = navLabel(t, item.href, item.label);
@@ -576,6 +586,9 @@ export function LandscapeRail({
   onOpenSos,
   onOpenMenu,
 }: ShellNavProps & { onOpenSos: () => void; onOpenMenu: () => void }) {
+  const { isVerifier } = useUserRoles();
+  const visibleNavItems = navItems.filter((item) => item.href !== "/scan" || isVerifier);
+
   return (
     <aside className="landscape-rail hidden flex-col w-14 bg-white border-r border-stone-200 z-40 fixed top-0 left-0 h-full shrink-0">
       <div className="flex items-center justify-center h-11 border-b border-stone-100 shrink-0">
@@ -589,7 +602,7 @@ export function LandscapeRail({
         </Link>
       </div>
       <nav className="flex-1 flex flex-col items-center py-1.5 gap-1 overflow-y-auto no-scrollbar">
-        {navItems.map((item) => {
+        {visibleNavItems.map((item) => {
           const Icon = item.icon;
           const active = routeActive(pathname, item.href);
           const label = navLabel(t, item.href, item.label);

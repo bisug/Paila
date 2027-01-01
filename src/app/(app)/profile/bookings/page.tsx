@@ -49,7 +49,7 @@ function statusTone(status: string) {
 function BookingsContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { isHost, isAdmin } = useUserRoles();
+  const { isHost } = useUserRoles();
 
   const [activeTab, setActiveTab] = useState<TabType>("my");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -67,6 +67,10 @@ function BookingsContent() {
     setActiveTab(searchParams.get("tab") === "host" ? "host" : "my");
   }, [searchParams]);
 
+  useEffect(() => {
+    if (!isHost && activeTab === "host") setActiveTab("my");
+  }, [isHost, activeTab]);
+
   const loadData = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -82,9 +86,7 @@ function BookingsContent() {
       const token = session.access_token;
       const [userList, hostList] = await Promise.all([
         listMyBookings({ data: { token } }),
-        isHost || isAdmin
-          ? listHostBookings({ data: { token } }).catch(() => [])
-          : Promise.resolve([]),
+        isHost ? listHostBookings({ data: { token } }).catch(() => []) : Promise.resolve([]),
       ]);
 
       setMyBookings(userList);
@@ -94,7 +96,7 @@ function BookingsContent() {
     } finally {
       setLoading(false);
     }
-  }, [router, isHost, isAdmin]);
+  }, [router, isHost]);
 
   useEffect(() => {
     void loadData();
@@ -176,7 +178,7 @@ function BookingsContent() {
     );
   }
 
-  const canShowHostTab = isHost || isAdmin;
+  const canShowHostTab = isHost;
   const currentList = activeTab === "my" ? (myBookings ?? []) : (hostBookings ?? []);
   const pendingHostCount = (hostBookings ?? []).filter((b) => b.status === "pending").length;
 
