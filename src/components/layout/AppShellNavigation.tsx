@@ -2,14 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import type { TFunction } from "i18next";
 import {
   BadgeCheck,
   Bell,
   Building2,
   Footprints,
-  Map,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
@@ -31,9 +29,10 @@ import {
   useAnimatedSidebar,
   useAnimatedSidebarPanel,
 } from "@/components/motion/animated-sidebar";
+import { RoleViewControl } from "@/components/layout/RoleViewControl";
 import { useUserRoles } from "@/hooks/use-user-roles";
 import { supabase } from "@/integrations/supabase/client";
-import { navItems, navKeyFor, primaryNavItems, toolNavItems } from "@/lib/data/nav";
+import { exploreNavItems, mobileTabItems, navKeyFor, toolNavItems } from "@/lib/data/nav";
 import { NOTIFICATIONS_CHANGED_EVENT } from "@/lib/notifications";
 
 type SyncState = {
@@ -139,15 +138,14 @@ function SyncStatusBadge({
   );
 }
 
-type GuideItem = {
+type WorkspaceItem = {
   href: string;
   label: string;
-  icon: typeof Map;
-  show: boolean;
+  icon: typeof Building2;
   badge?: { text: string; tone: "amber" | "pine" | "red" | "terracotta" };
 };
 
-function toneClasses(tone: NonNullable<GuideItem["badge"]>["tone"]) {
+function toneClasses(tone: NonNullable<WorkspaceItem["badge"]>["tone"]) {
   switch (tone) {
     case "amber":
       return "bg-amber-50 text-amber-700 border-amber-200";
@@ -160,142 +158,65 @@ function toneClasses(tone: NonNullable<GuideItem["badge"]>["tone"]) {
   }
 }
 
-function useGuideItems() {
+function useWorkspaceItems(t: TFunction) {
   const {
     signedIn,
     isGuide,
     isAdmin,
-    isTraveller,
+    isHost,
     activeRole,
     verificationStatus,
     pendingGuideReviewsCount,
+    pendingHostBookingsCount,
   } = useUserRoles();
 
-  const verifBadge: GuideItem["badge"] | undefined =
-    verificationStatus === "pending"
-      ? { text: "Pending", tone: "amber" }
-      : verificationStatus === "approved"
-        ? { text: "Approved", tone: "pine" }
-        : verificationStatus === "rejected"
-          ? { text: "Rejected", tone: "red" }
-          : undefined;
+  const items: WorkspaceItem[] = [];
 
-  const showGuideEntry = signedIn && (isGuide || isTraveller || activeRole === "all");
-
-  return [
-    { href: "/guides", label: "Browse Guides", icon: Map, show: true },
-    {
-      href: "/guide/verify",
-      label: isGuide ? "Verification" : "Become a Guide",
-      icon: BadgeCheck,
-      show: showGuideEntry,
-      badge: isGuide ? verifBadge : undefined,
-    },
-    {
-      href: "/admin/guides",
-      label: "Review Submissions",
-      icon: ShieldCheck,
-      show: isAdmin,
+  if (isHost) {
+    items.push({
+      href: "/profile/bookings?tab=host",
+      label: t("nav.hostBookings", "Host bookings"),
+      icon: Building2,
       badge:
-        isAdmin && pendingGuideReviewsCount > 0
-          ? { text: String(pendingGuideReviewsCount), tone: "terracotta" as const }
+        pendingHostBookingsCount > 0
+          ? { text: String(pendingHostBookingsCount), tone: "terracotta" }
           : undefined,
-    },
-  ].filter((i) => i.show) as GuideItem[];
-}
-
-export function SidebarGuidesGroup({
-  variant,
-  minimized,
-  onNavigate,
-}: {
-  variant: "full" | "rail" | "drawer";
-  minimized?: boolean;
-  onNavigate?: () => void;
-}) {
-  const pathname = usePathname();
-  const items = useGuideItems();
-  if (items.length === 0) return null;
-
-  if (variant === "rail") {
-    return (
-      <>
-        <div className="my-2 h-px w-8 bg-stone-200" />
-        {items.map((item) => {
-          const Icon = item.icon;
-          const active = pathname === item.href;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              title={item.label}
-              aria-label={item.label}
-              onClick={onNavigate}
-              className={`relative flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
-                active
-                  ? "bg-terracotta/15 text-terracotta"
-                  : "text-terracotta/70 hover:bg-terracotta/10"
-              }`}
-            >
-              <Icon size={18} strokeWidth={active ? 2.5 : 1.8} />
-              {item.badge && (
-                <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-terracotta" />
-              )}
-            </Link>
-          );
-        })}
-      </>
-    );
+    });
   }
 
-  // legacy fallback (not used by new sidebar, kept harmless)
-  return (
-    <>
-      {!minimized && (
-        <p className="px-3 pb-1 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          Guides
-        </p>
-      )}
-      {items.map((item) => {
-        const Icon = item.icon;
-        const active = pathname === item.href;
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-label={minimized ? item.label : undefined}
-            onClick={onNavigate}
-            className={`relative flex items-center ${minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3"} py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
-              active
-                ? "bg-terracotta/10 text-terracotta"
-                : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
-            }`}
-          >
-            <Icon
-              size={20}
-              strokeWidth={active ? 2.5 : 1.8}
-              className={active ? "text-terracotta" : "text-stone-600 group-hover:text-stone-600"}
-            />
-            {!minimized && (
-              <>
-                <span className="truncate">{item.label}</span>
-                {item.badge && (
-                  <span
-                    className={`ml-auto text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${toneClasses(item.badge.tone)}`}
-                  >
-                    {item.badge.text}
-                  </span>
-                )}
-              </>
-            )}
-            {minimized && item.badge && (
-              <span className="absolute top-0 right-0 h-2 w-2 rounded-full bg-terracotta" />
-            )}
-          </Link>
-        );
-      })}
-    </>
-  );
+  const showGuideVerification =
+    signedIn &&
+    (isGuide || activeRole === "all" || activeRole === "traveller" || activeRole === "guide");
+  if (showGuideVerification) {
+    const verifBadge: WorkspaceItem["badge"] | undefined =
+      isGuide && verificationStatus === "pending"
+        ? { text: t("status.pending", "Pending"), tone: "amber" }
+        : isGuide && verificationStatus === "approved"
+          ? { text: t("status.approved", "Approved"), tone: "pine" }
+          : isGuide && verificationStatus === "rejected"
+            ? { text: t("status.rejected", "Rejected"), tone: "red" }
+            : undefined;
+    items.push({
+      href: "/guide/verify",
+      label: t("nav.guideVerification", "Guide verification"),
+      icon: BadgeCheck,
+      badge: verifBadge,
+    });
+  }
+
+  if (isAdmin) {
+    items.push({
+      href: "/admin/guides",
+      label: t("nav.reviewGuideSubmissions", "Review guide submissions"),
+      icon: ShieldCheck,
+      badge:
+        pendingGuideReviewsCount > 0
+          ? { text: String(pendingGuideReviewsCount), tone: "terracotta" }
+          : undefined,
+    });
+  }
+
+  return items;
 }
 
 function SidebarBrand() {
@@ -339,42 +260,38 @@ function SidebarBrand() {
 }
 
 function SidebarNav({ pathname, t }: ShellNavProps) {
-  const { isHost, isVerifier, pendingHostBookingsCount } = useUserRoles();
-  const { isMobile } = useAnimatedSidebar();
-  const items = useGuideItems();
-  const isHostBookingsActive = pathname.startsWith("/profile/bookings");
-  const visibleToolItems = toolNavItems.filter((item) => item.href !== "/scan" || isVerifier);
+  const { isVerifier } = useUserRoles();
+  const workspaceItems = useWorkspaceItems(t);
+  const visibleToolItems = toolNavItems.filter((item) => item.key !== "scan" || isVerifier);
 
   return (
     <AnimatedSidebarContent>
-      {!isMobile && (
-        <AnimatedSidebarGroup>
-          <AnimatedSidebarGroupLabel>Explore</AnimatedSidebarGroupLabel>
-          <AnimatedSidebarGroupContent>
-            <AnimatedSidebarMenu>
-              {primaryNavItems.map((item) => {
-                const Icon = item.icon;
-                const active = routeActive(pathname, item.href);
-                const label = navLabel(t, item.href, item.label);
-                return (
-                  <AnimatedSidebarMenuItem key={item.href}>
-                    <AnimatedSidebarMenuButton
-                      href={item.href}
-                      isActive={active}
-                      icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}
-                    >
-                      {label}
-                    </AnimatedSidebarMenuButton>
-                  </AnimatedSidebarMenuItem>
-                );
-              })}
-            </AnimatedSidebarMenu>
-          </AnimatedSidebarGroupContent>
-        </AnimatedSidebarGroup>
-      )}
+      <AnimatedSidebarGroup>
+        <AnimatedSidebarGroupLabel>{t("nav.explore", "Explore")}</AnimatedSidebarGroupLabel>
+        <AnimatedSidebarGroupContent>
+          <AnimatedSidebarMenu>
+            {exploreNavItems.map((item) => {
+              const Icon = item.icon;
+              const active = routeActive(pathname, item.href);
+              const label = navLabel(t, item.href, item.label);
+              return (
+                <AnimatedSidebarMenuItem key={item.href}>
+                  <AnimatedSidebarMenuButton
+                    href={item.href}
+                    isActive={active}
+                    icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}
+                  >
+                    {label}
+                  </AnimatedSidebarMenuButton>
+                </AnimatedSidebarMenuItem>
+              );
+            })}
+          </AnimatedSidebarMenu>
+        </AnimatedSidebarGroupContent>
+      </AnimatedSidebarGroup>
 
       <AnimatedSidebarGroup>
-        <AnimatedSidebarGroupLabel>Tools</AnimatedSidebarGroupLabel>
+        <AnimatedSidebarGroupLabel>{t("nav.tools", "Tools")}</AnimatedSidebarGroupLabel>
         <AnimatedSidebarGroupContent>
           <AnimatedSidebarMenu>
             {visibleToolItems.map((item) => {
@@ -397,62 +314,39 @@ function SidebarNav({ pathname, t }: ShellNavProps) {
         </AnimatedSidebarGroupContent>
       </AnimatedSidebarGroup>
 
-      {isHost && (
+      {workspaceItems.length > 0 && (
         <AnimatedSidebarGroup>
+          <AnimatedSidebarGroupLabel>{t("nav.workspace", "Workspace")}</AnimatedSidebarGroupLabel>
           <AnimatedSidebarGroupContent>
             <AnimatedSidebarMenu>
-              <AnimatedSidebarMenuItem>
-                <AnimatedSidebarMenuButton
-                  href="/profile/bookings?tab=host"
-                  isActive={isHostBookingsActive}
-                  icon={<Building2 size={18} strokeWidth={isHostBookingsActive ? 2.4 : 1.8} />}
-                  badge={
-                    pendingHostBookingsCount > 0 ? (
-                      <span className="rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.5">
-                        {pendingHostBookingsCount}
-                      </span>
-                    ) : undefined
-                  }
-                >
-                  Host Stays
-                </AnimatedSidebarMenuButton>
-              </AnimatedSidebarMenuItem>
+              {workspaceItems.map((item) => {
+                const Icon = item.icon;
+                const active = routeActive(pathname, item.href);
+                return (
+                  <AnimatedSidebarMenuItem key={item.href}>
+                    <AnimatedSidebarMenuButton
+                      href={item.href}
+                      isActive={active}
+                      icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}
+                      badge={
+                        item.badge ? (
+                          <span
+                            className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${toneClasses(item.badge.tone)}`}
+                          >
+                            {item.badge.text}
+                          </span>
+                        ) : undefined
+                      }
+                    >
+                      {item.label}
+                    </AnimatedSidebarMenuButton>
+                  </AnimatedSidebarMenuItem>
+                );
+              })}
             </AnimatedSidebarMenu>
           </AnimatedSidebarGroupContent>
         </AnimatedSidebarGroup>
       )}
-
-      <AnimatedSidebarGroup>
-        <AnimatedSidebarGroupLabel>Guides</AnimatedSidebarGroupLabel>
-        <AnimatedSidebarGroupContent>
-          <AnimatedSidebarMenu>
-            {items.map((item) => {
-              const Icon = item.icon;
-              const active = pathname === item.href;
-              return (
-                <AnimatedSidebarMenuItem key={item.href}>
-                  <AnimatedSidebarMenuButton
-                    href={item.href}
-                    isActive={active}
-                    icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}
-                    badge={
-                      item.badge ? (
-                        <span
-                          className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${toneClasses(item.badge.tone)}`}
-                        >
-                          {item.badge.text}
-                        </span>
-                      ) : undefined
-                    }
-                  >
-                    {item.label}
-                  </AnimatedSidebarMenuButton>
-                </AnimatedSidebarMenuItem>
-              );
-            })}
-          </AnimatedSidebarMenu>
-        </AnimatedSidebarGroupContent>
-      </AnimatedSidebarGroup>
     </AnimatedSidebarContent>
   );
 }
@@ -465,6 +359,7 @@ function SidebarFooterActions({ t, isOffline, onOpenSync }: SyncState & { t: TFu
     <AnimatedSidebarFooter
       className={collapsed ? "items-center gap-1 px-2 pb-2" : "gap-1.5 px-3 pb-3"}
     >
+      {!collapsed && <RoleViewControl variant="sidebar" />}
       <div
         className={
           collapsed
@@ -510,7 +405,9 @@ export function LandscapeRail({
   onOpenMenu,
 }: ShellNavProps & { onOpenMenu: () => void }) {
   const { isVerifier } = useUserRoles();
-  const visibleNavItems = navItems.filter((item) => item.href !== "/scan" || isVerifier);
+  const quickItems = mobileTabItems; // same muscle memory as bottom nav
+  const showScan = isVerifier;
+  const scanItem = toolNavItems.find((item) => item.key === "scan");
 
   return (
     <aside className="landscape-rail hidden flex-col w-14 bg-white border-r border-stone-200 z-40 fixed top-0 left-0 h-full shrink-0">
@@ -524,8 +421,11 @@ export function LandscapeRail({
           <Footprints size={14} className="text-white" />
         </Link>
       </div>
-      <nav className="flex-1 flex flex-col items-center py-1.5 gap-1 overflow-y-auto no-scrollbar">
-        {visibleNavItems.map((item) => {
+      <nav
+        className="flex-1 flex flex-col items-center py-1.5 gap-1 overflow-y-auto no-scrollbar"
+        aria-label={t("nav.primary", "Primary navigation")}
+      >
+        {quickItems.map((item) => {
           const Icon = item.icon;
           const active = routeActive(pathname, item.href);
           const label = navLabel(t, item.href, item.label);
@@ -544,14 +444,34 @@ export function LandscapeRail({
             </Link>
           );
         })}
-        <SidebarGuidesGroup variant="rail" />
+        {showScan && scanItem && (
+          <>
+            <div className="my-1 h-px w-8 bg-stone-200" />
+            <Link
+              href={scanItem.href}
+              title={navLabel(t, scanItem.href, scanItem.label)}
+              aria-label={navLabel(t, scanItem.href, scanItem.label)}
+              aria-current={routeActive(pathname, scanItem.href) ? "page" : undefined}
+              className={`flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
+                routeActive(pathname, scanItem.href)
+                  ? "bg-terracotta/10 text-terracotta"
+                  : "text-stone-600 hover:bg-stone-100"
+              }`}
+            >
+              <scanItem.icon
+                size={18}
+                strokeWidth={routeActive(pathname, scanItem.href) ? 2.5 : 1.8}
+              />
+            </Link>
+          </>
+        )}
       </nav>
       <div className="flex flex-col items-center pb-2 gap-1 shrink-0 border-t border-stone-100 pt-1.5">
         <button
           type="button"
           onClick={onOpenMenu}
-          title={t("actions.menu", "Menu")}
-          aria-label={t("actions.menu", "Menu")}
+          title={t("nav.more", "More")}
+          aria-label={t("nav.more", "More")}
           aria-haspopup="dialog"
           className="flex items-center justify-center w-11 h-11 rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
         >
@@ -571,7 +491,7 @@ export function MobileHeader({ title, t, isOffline, onOpenSync }: MobileHeaderPr
         </div>
         <div className="flex items-center gap-1.5 min-w-0">
           <span className="text-base font-bold text-foreground tracking-tight shrink-0">Paila</span>
-          {title && title !== "Home" && (
+          {title && title !== t("nav.home", "Home") && (
             <>
               <span className="text-muted-foreground/40">/</span>
               <span className="text-xs font-semibold text-muted-foreground truncate">{title}</span>
@@ -604,7 +524,7 @@ export function MobileHeader({ title, t, isOffline, onOpenSync }: MobileHeaderPr
         <NotificationsBell t={t} />
         <Link
           href="/profile"
-          className="flex h-11 w-11 items-center justify-center rounded-xl text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+          className="hidden md:flex h-11 w-11 items-center justify-center rounded-xl text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
           aria-label={t("nav.profile", "Profile")}
           title={t("nav.profile", "Profile")}
         >
@@ -615,33 +535,18 @@ export function MobileHeader({ title, t, isOffline, onOpenSync }: MobileHeaderPr
   );
 }
 
-export function MobileBottomNav({
-  pathname,
-  t,
-  onOpenMenu,
-}: ShellNavProps & { onOpenMenu: () => void }) {
-  const items = [
-    { href: "/", label: "Home", icon: navItems[0].icon },
-    { href: "/map", label: "Map", icon: navItems[1].icon },
-    { href: "/hotels", label: "Hotels", icon: navItems[2].icon },
-    {
-      href: "/impact",
-      label: "Impact",
-      icon: primaryNavItems.find((i) => i.href === "/impact")?.icon ?? navItems[3].icon,
-    },
-  ];
-  const moreActive = !items.some((item) => routeActive(pathname, item.href));
-
+export function MobileBottomNav({ pathname, t }: ShellNavProps) {
   return (
     <nav
       className="fixed bottom-0 left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border md:hidden landscape-hide"
-      aria-label={t("actions.menu", "Menu")}
+      aria-label={t("nav.primary", "Primary navigation")}
       style={{ paddingBottom: "max(0px, env(safe-area-inset-bottom))" }}
     >
       <div className="grid h-16 grid-cols-5 items-center">
-        {items.map((item) => {
+        {mobileTabItems.map((item) => {
           const Icon = item.icon;
           const active = routeActive(pathname, item.href);
+          const label = navLabel(t, item.href, item.label);
           return (
             <Link
               key={item.href}
@@ -663,35 +568,11 @@ export function MobileBottomNav({
                   active ? "text-terracotta font-bold" : "text-muted-foreground"
                 }`}
               >
-                {navLabel(t, item.href, item.label)}
+                {label}
               </span>
             </Link>
           );
         })}
-        <button
-          type="button"
-          onClick={onOpenMenu}
-          className={`flex flex-col items-center justify-center gap-0.5 py-1 px-1 transition-all ${
-            moreActive ? "text-terracotta" : "text-muted-foreground hover:text-foreground"
-          }`}
-          aria-label={t("actions.menu", "Menu")}
-          aria-haspopup="dialog"
-        >
-          <div
-            className={`flex h-7 w-11 items-center justify-center rounded-full transition-all ${
-              moreActive ? "bg-terracotta/12 text-terracotta" : "text-muted-foreground"
-            }`}
-          >
-            <Menu size={20} strokeWidth={moreActive ? 2.4 : 1.8} />
-          </div>
-          <span
-            className={`max-w-full text-center text-xs leading-[1.15] font-semibold tracking-tight ${
-              moreActive ? "text-terracotta font-bold" : "text-muted-foreground"
-            }`}
-          >
-            {t("actions.menu", "Menu")}
-          </span>
-        </button>
       </div>
     </nav>
   );

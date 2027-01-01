@@ -19,7 +19,6 @@ import {
   MobileBottomNav,
   MobileHeader,
 } from "@/components/layout/AppShellNavigation";
-import { RoleSwitcherFab } from "@/components/layout/RoleSwitcherFab";
 import { SosFab } from "@/components/layout/SosFab";
 import { AnimatedSidebarProvider } from "@/components/motion/animated-sidebar";
 
@@ -88,7 +87,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     );
     if (item) return t(`nav.${navKeyFor(item.href)}`, item.label);
     if (pathname.startsWith("/hotels") || pathname.startsWith("/booking")) {
-      return t("nav.hotels", "Hotels");
+      return t("nav.hotels", "Stays");
     }
     if (pathname.startsWith("/guides") || pathname.startsWith("/guide")) {
       return t("nav.guides", "Guides");
@@ -140,8 +139,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      <MobileBottomNav pathname={pathname} t={t} onOpenMenu={() => setSidebarOpen(true)} />
-      <RoleSwitcherFab />
+      <MobileBottomNav pathname={pathname} t={t} />
       <SosFab
         label={t("actions.sos", "Emergency SOS")}
         onOpen={() => {
