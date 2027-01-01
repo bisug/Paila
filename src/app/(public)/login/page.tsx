@@ -13,7 +13,6 @@ import {
   LockKeyhole,
   Mail,
   Phone,
-  ShieldCheck,
 } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { getSafeRedirectPath } from "@/lib/redirect";
@@ -343,7 +342,12 @@ export default function LoginPage() {
             {oauthLoading ? (
               <Loader2 size={16} className="animate-spin" />
             ) : (
-              <ShieldCheck size={16} className="text-pine" />
+              <span
+                aria-hidden="true"
+                className="grid h-5 w-5 place-items-center rounded-full bg-white text-xs font-bold text-stone-700 ring-1 ring-stone-200"
+              >
+                G
+              </span>
             )}
             Continue with Google
           </button>

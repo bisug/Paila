@@ -186,6 +186,29 @@ export function GuideProfileClient({ guideId }: { guideId: string }) {
           </div>
         )}
 
+        {phone && (
+          <div className="flex gap-2 mt-5">
+            <a
+              href={`tel:${phone}`}
+              aria-label={`Call ${name}`}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta/90 focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
+            >
+              <Phone size={14} />
+              Call
+            </a>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Message ${name} on WhatsApp`}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-xl bg-pine text-white text-sm font-semibold hover:bg-pine/90 focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2"
+            >
+              <MessageCircle size={14} />
+              WhatsApp
+            </a>
+          </div>
+        )}
+
         {mock && (
           <BookingSlotPicker
             available={mock.available}
@@ -222,29 +245,6 @@ export function GuideProfileClient({ guideId }: { guideId: string }) {
                 {mock.languages.join(" · ")}
               </p>
             </div>
-          </div>
-        )}
-
-        {phone && (
-          <div className="flex gap-2 mt-5">
-            <a
-              href={`tel:${phone}`}
-              aria-label={`Call ${name}`}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta/90 focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
-            >
-              <Phone size={14} />
-              Call
-            </a>
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Message ${name} on WhatsApp`}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-xl bg-pine text-white text-sm font-semibold hover:bg-pine/90 focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2"
-            >
-              <MessageCircle size={14} />
-              WhatsApp
-            </a>
           </div>
         )}
       </div>

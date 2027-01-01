@@ -320,14 +320,14 @@ function FlightCard({
         </div>
       )}
 
-      <div className="p-3.5 flex items-center justify-between gap-3">
+      <div className="p-3.5 flex flex-wrap items-center justify-between gap-3">
         <div
-          className={`inline-flex min-w-0 items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-bold uppercase tracking-wider ${statusMeta.text}`}
+          className={`inline-flex min-w-0 max-w-full items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold uppercase tracking-wider ${statusMeta.text}`}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dot} shrink-0`} />
+          <span className={`mt-1 h-1.5 w-1.5 rounded-full ${statusMeta.dot} shrink-0`} />
           <span className="break-words">{statusMeta.label}</span>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0 ml-auto">
           {o.officePhone && (
             <a
               href={`tel:${o.officePhone}`}

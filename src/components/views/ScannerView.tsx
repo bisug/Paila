@@ -469,7 +469,7 @@ export function ScannerView() {
               onClick={() => startScanner()}
               className="flex w-full max-w-[200px] items-center justify-center gap-2 rounded-xl bg-terracotta py-3 text-sm font-bold text-white shadow-sm hover:bg-terracotta/90 active:scale-95 transition-all"
             >
-              <Camera size={16} /> Allow Camera
+              <Camera size={16} /> Try camera again
             </button>
             <button
               type="button"

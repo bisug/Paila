@@ -24,14 +24,17 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
 
   return (
     <div className="mb-6">
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="text-base font-bold text-stone-900">Local Guides Near You</h2>
+      <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 className="text-base font-bold text-stone-900">Local guides near you</h2>
+          <p className="text-xs text-stone-600">Trusted locals for walks, rides, and day plans.</p>
+        </div>
         <Link
           href="/guide/verify"
-          className="inline-flex items-center gap-1 min-h-[44px] text-xs font-semibold text-pine hover:underline"
+          className="inline-flex min-h-[44px] items-center gap-1 self-start text-sm font-semibold text-pine hover:underline"
         >
           <span>Are you a guide? Get verified</span>
-          <ChevronRight size={13} />
+          <ChevronRight size={14} />
         </Link>
       </div>
       <div
@@ -143,7 +146,6 @@ export function GuidesSection({ currentLocation }: GuidesSectionProps) {
                   Call
                 </a>
               </div>
-              <p className="mt-1.5 text-xs text-stone-600 text-center tracking-wide">{g.phone}</p>
             </article>
           );
         })}
