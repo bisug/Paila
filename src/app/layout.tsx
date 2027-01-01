@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import { Lato } from "next/font/google";
 import { Providers } from "./providers";
 import "../styles.css";
+
+const lato = Lato({
+  subsets: ["latin"],
+  weight: ["400", "700", "900"],
+  variable: "--font-lato",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -30,7 +38,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="bg-stone-100 antialiased" suppressHydrationWarning>
+      <body
+        className={`${lato.variable} bg-background font-sans antialiased`}
+        suppressHydrationWarning
+      >
         <Providers>{children}</Providers>
       </body>
     </html>

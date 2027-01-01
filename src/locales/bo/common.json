@@ -1,6 +1,16 @@
 {
-  "app": { "name": "པཻ་ལ", "tagline": "འགྲོ་བ་རེ་རེ་ཐོག་མར་གོམ་པ་གཅིག་ནས་འགོ་འཛུགས་ཀྱི་ཡོད།" },
-  "status": { "online": "དྲ་ཐོག", "offline": "དྲ་མེད" },
+  "app": {
+    "name": "པཻ་ལ",
+    "tagline": "འགྲོ་བ་རེ་རེ་ཐོག་མར་གོམ་པ་གཅིག་ནས་འགོ་འཛུགས་ཀྱི་ཡོད།"
+  },
+  "status": {
+    "online": "དྲ་ཐོག",
+    "offline": "དྲ་མེད",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "offlineValid": "Offline valid"
+  },
   "nav": {
     "home": "གཙོ་ངོས",
     "map": "ས་ཁྲ",
@@ -10,7 +20,18 @@
     "impact": "ཤུགས་རྐྱེན",
     "profile": "ངོ་སྤྲོད",
     "notifications": "བརྡ་ཐོ",
-    "hotels": "ཁང་མིག"
+    "hotels": "ཁང་མིག",
+    "guides": "Guides",
+    "explore": "Explore",
+    "tools": "Tools",
+    "workspace": "Workspace",
+    "primary": "Primary navigation",
+    "more": "More",
+    "hostBookings": "Host bookings",
+    "guideVerification": "Guide verification",
+    "reviewGuideSubmissions": "Review guide submissions",
+    "myBookings": "My bookings",
+    "admin": "Admin"
   },
   "actions": {
     "sos": "ཛ་དྲག་SOS",
@@ -21,9 +42,14 @@
     "save": "ཉར",
     "cancel": "ཕྱིར་འཐེན",
     "retry": "ཡང་སྐྱར",
-    "goHome": "གཙོ་ངོས་སུ"
+    "goHome": "གཙོ་ངོས་སུ",
+    "signIn": "Sign in",
+    "skipToContent": "Skip to content"
   },
-  "language": { "label": "སྐད་ཡིག", "change": "སྐད་ཡིག་བརྗེ་བ" },
+  "language": {
+    "label": "སྐད་ཡིག",
+    "change": "སྐད་ཡིག་བརྗེ་བ"
+  },
   "onboarding": {
     "title": "ནེ་པཱལ་ལ་ཁྱེད་ལ་འདྲེན་མཁན་ག་རེ་ཡིན?",
     "subtitle": "ཉུང་མཐར་ {{count}} འདེམས། ཁ་མཐུན་པའི་ས་གནས་ཀྱི་མྱོང་བ་གཙོ་བོར་འཛིན།",
@@ -42,10 +68,66 @@
     "festivals": "དུས་ཆེན་དང་རིག་གཞུང",
     "handicrafts": "ལག་བཟོ"
   },
-  "sync": { "title": "དྲ་མེད་དང་མཉམ་སྦྱོར", "subtitle": "ས་གནས་དྲ་མེད་ཉར་ཚགས་སྐྱོང་བ" },
+  "sync": {
+    "title": "དྲ་མེད་དང་མཉམ་སྦྱོར",
+    "subtitle": "ས་གནས་དྲ་མེད་ཉར་ཚགས་སྐྱོང་བ"
+  },
   "errors": {
     "notFound": "ཤོག་ངོས་མ་རྙེད",
     "notFoundBody": "ཁྱེད་ཀྱིས་འཚོལ་བའི་ལམ་མི་འདུག",
     "generic": "གནད་དོན་ཞིག་བྱུང"
+  },
+  "roles": {
+    "roleView": "Role view",
+    "viewingAs": "Viewing as",
+    "viewHint": "Switch the app view for your assigned roles. This does not change permissions.",
+    "switchView": "Switch role view",
+    "switchTitle": "Switch to {{role}} view?",
+    "includes": "What this view includes",
+    "currentView": "Current view:",
+    "availableOnAccount": "Available on your account",
+    "all": "All access",
+    "traveller": "Traveller",
+    "host": "Host",
+    "guide": "Guide",
+    "verifier": "Verifier",
+    "admin": "Admin"
+  },
+  "profile": {
+    "loading": "Loading profile",
+    "signInPrompt": "Sign in to see your profile, permits, and bookings.",
+    "traveller": "Traveller",
+    "incompleteTitle": "Your profile is incomplete",
+    "incompleteBody": "Add your name, age and details.",
+    "signedInAs": "Signed in as {{identifier}}",
+    "myTrip": "My trip",
+    "myBookingsHint": "Your booked stays",
+    "digitalPermits": "Digital permits (sample)",
+    "digitalPermitsHint": "Show QR pass for trail checkpoints",
+    "unreadCount": "{{count}} unread",
+    "allCaughtUp": "All caught up",
+    "guidesHint": "Find and connect with local guides",
+    "transportHint": "Find local routes and travel options",
+    "talkHint": "Translate and use travel phrases",
+    "impactHint": "See how travel supports local communities",
+    "account": "Account",
+    "details": "Profile & details",
+    "detailsHint": "Your personal info, roles and impact",
+    "settings": "Settings",
+    "settingsHint": "Language, preferences and security",
+    "safetyOffline": "Safety & offline",
+    "safetyTitle": "Emergency SOS",
+    "safetyHint": "Open emergency contacts and share your location.",
+    "offlineGuide": "Offline guide",
+    "offlineGuideHint": "Maps, bookings and phrases stay available offline once loaded.",
+    "loggingOut": "Logging out...",
+    "logOut": "Log out",
+    "exploreTools": "Explore & tools"
+  },
+  "workspace": {
+    "hostBookingsHint": "Review and confirm guest stays at your listings",
+    "guideVerificationHint": "NTB credentials, guiding regions and status",
+    "scanHint": "Scan trekker permits and guide QR codes",
+    "reviewGuidesHint": "Approve or reject guide license submissions"
   }
 }
