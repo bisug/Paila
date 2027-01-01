@@ -14,12 +14,12 @@ const OfflineSyncModal = dynamic(
   { ssr: false },
 );
 import {
-  DesktopSidebar,
+  AppSidebar,
   LandscapeRail,
   MobileBottomNav,
-  MobileDrawer,
   MobileHeader,
 } from "@/components/layout/AppShellNavigation";
+import { AnimatedSidebarProvider } from "@/components/motion/animated-sidebar";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
@@ -98,27 +98,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [pathname, t]);
 
   return (
-    <div className="min-h-dvh bg-stone-100 font-sans flex flex-col md:flex-row">
+    <AnimatedSidebarProvider
+      open={!sidebarMinimized}
+      onOpenChange={(open) => setSidebarMinimized(!open)}
+      openMobile={sidebarOpen}
+      onOpenMobileChange={setSidebarOpen}
+      className="bg-stone-100 font-sans flex-col md:flex-row"
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-card-md"
       >
         {t("actions.skipToContent", "Skip to content")}
       </a>
-      <DesktopSidebar
+      <AppSidebar
         pathname={pathname}
         t={t}
-        minimized={sidebarMinimized}
         isOffline={isOffline}
-        onToggleMinimized={() => setSidebarMinimized(!sidebarMinimized)}
         onOpenSync={() => setSyncModalOpen(true)}
-        onOpenSos={() => setSosOpen(true)}
+        onOpenSos={() => {
+          setSosInitialAms(false);
+          setSosOpen(true);
+        }}
       />
 
       <LandscapeRail
         pathname={pathname}
         t={t}
-        onOpenSos={() => setSosOpen(true)}
+        onOpenSos={() => {
+          setSosInitialAms(false);
+          setSosOpen(true);
+        }}
         onOpenMenu={() => setSidebarOpen(true)}
       />
 
@@ -142,15 +152,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <MobileBottomNav pathname={pathname} t={t} onOpenMenu={() => setSidebarOpen(true)} />
 
-      {sidebarOpen && (
-        <MobileDrawer
-          pathname={pathname}
-          t={t}
-          onClose={() => setSidebarOpen(false)}
-          onOpenSos={() => setSosOpen(true)}
-        />
-      )}
-
       {sosOpen && (
         <SosPanel
           isOffline={isOffline}
@@ -172,6 +173,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           onSyncNow={handleSyncNow}
         />
       )}
-    </div>
+    </AnimatedSidebarProvider>
   );
 }

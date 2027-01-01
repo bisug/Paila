@@ -2,24 +2,37 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import * as Dialog from "@radix-ui/react-dialog";
+import { usePathname } from "next/navigation";
 import type { TFunction } from "i18next";
 import {
   Bell,
-  ChevronRight,
+  Building2,
   Footprints,
-  HeartHandshake,
-  Hotel as HotelIcon,
   PanelLeftClose,
   PanelLeftOpen,
   Shield,
   User,
-  X,
-  Building2,
+  Map,
+  BadgeCheck,
+  ShieldCheck,
 } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { SidebarGuidesGroup } from "@/components/layout/SidebarGuidesGroup";
 import { RoleBadge } from "@/components/layout/RoleBadge";
+import {
+  AnimatedSidebar,
+  AnimatedSidebarContent,
+  AnimatedSidebarFooter,
+  AnimatedSidebarGroup,
+  AnimatedSidebarGroupContent,
+  AnimatedSidebarGroupLabel,
+  AnimatedSidebarHeader,
+  AnimatedSidebarMenu,
+  AnimatedSidebarMenuButton,
+  AnimatedSidebarMenuItem,
+  AnimatedSidebarRail,
+  useAnimatedSidebar,
+  useAnimatedSidebarPanel,
+} from "@/components/motion/animated-sidebar";
 import { useUserRoles } from "@/hooks/use-user-roles";
 import { supabase } from "@/integrations/supabase/client";
 import { navItems, navKeyFor, primaryNavItems, toolNavItems } from "@/lib/data/nav";
@@ -35,10 +48,8 @@ type ShellNavProps = {
   t: TFunction;
 };
 
-type DesktopSidebarProps = ShellNavProps &
+type AppSidebarProps = ShellNavProps &
   SyncState & {
-    minimized: boolean;
-    onToggleMinimized: () => void;
     onOpenSos: () => void;
   };
 
@@ -48,17 +59,10 @@ type MobileHeaderProps = SyncState & {
   onToggleDrawer: () => void;
 };
 
-type MobileDrawerProps = ShellNavProps & {
-  onClose: () => void;
-  onOpenSos: () => void;
-};
-
 function routeActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
-
-
 
 function navLabel(t: TFunction, href: string, fallback: string) {
   return t(`nav.${navKeyFor(href)}`, fallback);
@@ -76,8 +80,6 @@ function useUnreadCount() {
       if (!cancelled) setUnread(count ?? 0);
     };
     void load();
-    // The notifications page owns the writes, so it tells us when to re-count
-    // instead of the badge polling forever to stay in sync.
     window.addEventListener(NOTIFICATIONS_CHANGED_EVENT, load);
     return () => {
       cancelled = true;
@@ -143,270 +145,371 @@ function SyncStatusBadge({
   );
 }
 
-function DesktopNavItems({ pathname, t, minimized }: ShellNavProps & { minimized: boolean }) {
-  const { isHost, pendingHostBookingsCount } = useUserRoles();
-  const isHostBookingsActive = pathname.startsWith("/profile/bookings");
+type GuideItem = {
+  href: string;
+  label: string;
+  icon: typeof Map;
+  show: boolean;
+  badge?: { text: string; tone: "amber" | "pine" | "red" | "terracotta" };
+};
 
-  const NavLink = ({
-    href,
-    label,
-    icon: Icon,
-    active,
-  }: {
-    href: string;
-    label: string;
-    icon: typeof HotelIcon;
-    active: boolean;
-  }) => (
-    <Link
-      href={href}
-      title={minimized ? label : undefined}
-      aria-label={minimized ? label : undefined}
-      aria-current={active ? "page" : undefined}
-      className={`relative flex items-center ${
-        minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
-      } py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
-        active
-          ? "bg-terracotta/10 text-terracotta font-bold"
-          : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
-      }`}
-    >
-      {active && !minimized && (
-        <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-terracotta" />
-      )}
-      <Icon
-        size={20}
-        strokeWidth={active ? 2.5 : 1.8}
-        className={active ? "text-terracotta" : "text-stone-600 group-hover:text-stone-700"}
-      />
-      {!minimized && (
-        <>
-          <span className="truncate">{label}</span>
-          {active && <ChevronRight size={14} className="ml-auto text-terracotta/60" />}
-        </>
-      )}
-    </Link>
-  );
+function toneClasses(tone: NonNullable<GuideItem["badge"]>["tone"]) {
+  switch (tone) {
+    case "amber":
+      return "bg-amber-50 text-amber-700 border-amber-200";
+    case "pine":
+      return "bg-pine-tint text-pine border-pine/20";
+    case "red":
+      return "bg-red-50 text-red-700 border-red-200";
+    case "terracotta":
+      return "bg-terracotta/10 text-terracotta border-terracotta/30";
+  }
+}
 
+function useGuideItems() {
+  const { signedIn, isGuide, isAdmin, isVerifier, verificationStatus, pendingGuideReviewsCount } =
+    useUserRoles();
+
+  const verifBadge: GuideItem["badge"] | undefined =
+    verificationStatus === "pending"
+      ? { text: "Pending", tone: "amber" }
+      : verificationStatus === "approved"
+        ? { text: "Approved", tone: "pine" }
+        : verificationStatus === "rejected"
+          ? { text: "Rejected", tone: "red" }
+          : undefined;
+
+  return [
+    { href: "/guides", label: "Browse Guides", icon: Map, show: true },
+    {
+      href: "/guide/verify",
+      label: isGuide ? "Verification" : "Become a Guide",
+      icon: BadgeCheck,
+      show: signedIn,
+      badge: isGuide ? verifBadge : undefined,
+    },
+    {
+      href: "/admin/guides",
+      label: "Review Submissions",
+      icon: ShieldCheck,
+      show: isAdmin || isVerifier,
+      badge:
+        pendingGuideReviewsCount > 0
+          ? { text: String(pendingGuideReviewsCount), tone: "terracotta" as const }
+          : undefined,
+    },
+  ].filter((i) => i.show) as GuideItem[];
+}
+
+export function SidebarGuidesGroup({
+  variant,
+  minimized,
+  onNavigate,
+}: {
+  variant: "full" | "rail" | "drawer";
+  minimized?: boolean;
+  onNavigate?: () => void;
+}) {
+  const pathname = usePathname();
+  const items = useGuideItems();
+  if (items.length === 0) return null;
+
+  if (variant === "rail") {
+    return (
+      <>
+        <div className="my-2 h-px w-8 bg-stone-200" />
+        {items.map((item) => {
+          const Icon = item.icon;
+          const active = pathname === item.href;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              title={item.label}
+              aria-label={item.label}
+              onClick={onNavigate}
+              className={`relative flex items-center justify-center w-11 h-11 rounded-xl transition-colors ${
+                active
+                  ? "bg-terracotta/15 text-terracotta"
+                  : "text-terracotta/70 hover:bg-terracotta/10"
+              }`}
+            >
+              <Icon size={18} strokeWidth={active ? 2.5 : 1.8} />
+              {item.badge && (
+                <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-terracotta" />
+              )}
+            </Link>
+          );
+        })}
+      </>
+    );
+  }
+
+  // legacy fallback (not used by new sidebar, kept harmless)
   return (
     <>
       {!minimized && (
-        <p className="px-3 pb-1 pt-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          Explore
-        </p>
-      )}
-      {primaryNavItems.map((item) => (
-        <NavLink
-          key={item.href}
-          href={item.href}
-          label={navLabel(t, item.href, item.label)}
-          icon={item.icon}
-          active={routeActive(pathname, item.href)}
-        />
-      ))}
-
-      {!minimized && (
         <p className="px-3 pb-1 pt-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          Tools
+          Guides
         </p>
       )}
-      {toolNavItems.map((item) => (
-        <NavLink
-          key={item.href}
-          href={item.href}
-          label={navLabel(t, item.href, item.label)}
-          icon={item.icon}
-          active={routeActive(pathname, item.href)}
-        />
-      ))}
-
-      {isHost && (
-        <Link
-          href="/profile/bookings?tab=host"
-          title={minimized ? "Host Reservations" : undefined}
-          aria-label={minimized ? "Host Reservations" : undefined}
-          aria-current={isHostBookingsActive ? "page" : undefined}
-          className={`relative flex items-center ${
-            minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3.5"
-          } py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
-            isHostBookingsActive
-              ? "bg-pine/10 text-pine font-bold"
-              : "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900"
-          }`}
-        >
-          {isHostBookingsActive && !minimized && (
-            <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-pine" />
-          )}
-          <Building2
-            size={20}
-            strokeWidth={isHostBookingsActive ? 2.5 : 1.8}
-            className={
-              isHostBookingsActive ? "text-pine" : "text-stone-600 group-hover:text-stone-700"
-            }
-          />
-          {!minimized && (
-            <>
-              <span className="truncate">Host Stays</span>
-              {pendingHostBookingsCount > 0 ? (
-                <span className="ml-auto rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.5">
-                  {pendingHostBookingsCount}
-                </span>
-              ) : isHostBookingsActive ? (
-                <ChevronRight size={14} className="ml-auto text-pine/60" />
-              ) : null}
-            </>
-          )}
-        </Link>
-      )}
+      {items.map((item) => {
+        const Icon = item.icon;
+        const active = pathname === item.href;
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-label={minimized ? item.label : undefined}
+            onClick={onNavigate}
+            className={`relative flex items-center ${minimized ? "justify-center w-11 h-11 mx-auto" : "gap-3 px-3"} py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all group ${
+              active
+                ? "bg-terracotta/10 text-terracotta"
+                : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
+            }`}
+          >
+            <Icon
+              size={20}
+              strokeWidth={active ? 2.5 : 1.8}
+              className={active ? "text-terracotta" : "text-stone-600 group-hover:text-stone-600"}
+            />
+            {!minimized && (
+              <>
+                <span className="truncate">{item.label}</span>
+                {item.badge && (
+                  <span
+                    className={`ml-auto text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${toneClasses(item.badge.tone)}`}
+                  >
+                    {item.badge.text}
+                  </span>
+                )}
+              </>
+            )}
+            {minimized && item.badge && (
+              <span className="absolute top-0 right-0 h-2 w-2 rounded-full bg-terracotta" />
+            )}
+          </Link>
+        );
+      })}
     </>
   );
 }
 
-export function DesktopSidebar({
-  pathname,
-  t,
-  minimized,
-  isOffline,
-  onToggleMinimized,
-  onOpenSync,
-  onOpenSos,
-}: DesktopSidebarProps) {
-  const { roles, activeRole } = useUserRoles();
-  const currentRole = activeRole === "all" ? roles[0] || "traveller" : activeRole;
+function SidebarBrand() {
+  const context = useAnimatedSidebar();
+  const { collapsed } = useAnimatedSidebarPanel();
+  return (
+    <div className={`flex items-center ${collapsed ? "justify-center px-0 flex-col gap-2 py-1" : "gap-3 px-2"} min-h-10`}>
+      <Link
+        href="/"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs"
+        aria-label="Paila home"
+        title="Paila"
+      >
+        <Footprints size={18} className="text-white" />
+      </Link>
+      {!collapsed && (
+        <div className="flex min-w-0 flex-col">
+          <span className="text-lg font-bold text-foreground tracking-tight leading-none">Paila</span>
+          <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground mt-0.5">Nepal</span>
+        </div>
+      )}
+      <button
+        type="button"
+        onClick={() => context.toggleSidebar()}
+        className={`${collapsed ? "" : "ml-auto"} grid h-10 w-10 place-items-center rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors`}
+        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+      >
+        {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+      </button>
+    </div>
+  );
+}
+
+function SidebarNav({ pathname, t }: ShellNavProps) {
+  const { isHost, pendingHostBookingsCount } = useUserRoles();
+  const items = useGuideItems();
+  const isHostBookingsActive = pathname.startsWith("/profile/bookings");
 
   return (
-    <aside
-      className={`
-        hidden md:flex landscape-hide
-        flex-col
-        ${minimized ? "md:w-20" : "md:w-64 lg:w-72"}
-        md:min-h-dvh
-        bg-card border-r border-border
-        md:sticky md:top-0 md:h-screen md:overflow-y-auto
-        z-40 shrink-0
-        transition-all duration-300
-      `}
-    >
-      <div
-        className={`flex items-center ${minimized ? "justify-center px-0 flex-col gap-2 py-3" : "gap-3 px-5"} min-h-16 border-b border-border shrink-0`}
-      >
-        <Link
-          href="/"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs"
-          aria-label="Paila home"
-          title="Paila"
-        >
-          <Footprints size={18} className="text-white" />
-        </Link>
-        {!minimized ? (
-          <>
-            <div className="flex min-w-0 flex-col">
-              <span className="text-lg font-bold text-foreground tracking-tight leading-none">
-                Paila
-              </span>
-              <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground mt-0.5">
-                Nepal
-              </span>
-            </div>
-            <button
-              onClick={onToggleMinimized}
-              className="ml-auto grid h-10 w-10 place-items-center rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors"
-              aria-label="Collapse sidebar"
-              title="Collapse sidebar"
-            >
-              <PanelLeftClose size={18} />
-            </button>
-          </>
-        ) : (
-          <button
-            onClick={onToggleMinimized}
-            className="grid h-10 w-10 place-items-center rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors"
-            aria-label="Expand sidebar"
-            title="Expand sidebar"
-          >
-            <PanelLeftOpen size={18} />
-          </button>
-        )}
-      </div>
+    <AnimatedSidebarContent>
+      <AnimatedSidebarGroup>
+        <AnimatedSidebarGroupLabel>Explore</AnimatedSidebarGroupLabel>
+        <AnimatedSidebarGroupContent>
+          <AnimatedSidebarMenu>
+            {primaryNavItems.map((item) => {
+              const Icon = item.icon;
+              const active = routeActive(pathname, item.href);
+              const label = navLabel(t, item.href, item.label);
+              return (
+                <AnimatedSidebarMenuItem key={item.href}>
+                  <AnimatedSidebarMenuButton href={item.href} isActive={active} icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}>
+                    {label}
+                  </AnimatedSidebarMenuButton>
+                </AnimatedSidebarMenuItem>
+              );
+            })}
+          </AnimatedSidebarMenu>
+        </AnimatedSidebarGroupContent>
+      </AnimatedSidebarGroup>
 
-      <nav className="flex-1 px-3 py-4 space-y-1">
-        <DesktopNavItems pathname={pathname} t={t} minimized={minimized} />
-        <SidebarGuidesGroup variant="full" minimized={minimized} />
-      </nav>
+      <AnimatedSidebarGroup>
+        <AnimatedSidebarGroupLabel>Tools</AnimatedSidebarGroupLabel>
+        <AnimatedSidebarGroupContent>
+          <AnimatedSidebarMenu>
+            {toolNavItems.map((item) => {
+              const Icon = item.icon;
+              const active = routeActive(pathname, item.href);
+              const label = navLabel(t, item.href, item.label);
+              return (
+                <AnimatedSidebarMenuItem key={item.href}>
+                  <AnimatedSidebarMenuButton href={item.href} isActive={active} icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}>
+                    {label}
+                  </AnimatedSidebarMenuButton>
+                </AnimatedSidebarMenuItem>
+              );
+            })}
+          </AnimatedSidebarMenu>
+        </AnimatedSidebarGroupContent>
+      </AnimatedSidebarGroup>
 
-      <div
-        className={`px-3 py-4 border-t border-stone-100 shrink-0 ${
-          minimized ? "space-y-3 flex flex-col items-center" : "space-y-2"
+      {isHost && (
+        <AnimatedSidebarGroup>
+          <AnimatedSidebarGroupContent>
+            <AnimatedSidebarMenu>
+              <AnimatedSidebarMenuItem>
+                <AnimatedSidebarMenuButton
+                  href="/profile/bookings?tab=host"
+                  isActive={isHostBookingsActive}
+                  icon={<Building2 size={18} strokeWidth={isHostBookingsActive ? 2.4 : 1.8} />}
+                  badge={pendingHostBookingsCount > 0 ? <span className="rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.5">{pendingHostBookingsCount}</span> : undefined}
+                >
+                  Host Stays
+                </AnimatedSidebarMenuButton>
+              </AnimatedSidebarMenuItem>
+            </AnimatedSidebarMenu>
+          </AnimatedSidebarGroupContent>
+        </AnimatedSidebarGroup>
+      )}
+
+      <AnimatedSidebarGroup>
+        <AnimatedSidebarGroupLabel>Guides</AnimatedSidebarGroupLabel>
+        <AnimatedSidebarGroupContent>
+          <AnimatedSidebarMenu>
+            {items.map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href;
+              return (
+                <AnimatedSidebarMenuItem key={item.href}>
+                  <AnimatedSidebarMenuButton
+                    href={item.href}
+                    isActive={active}
+                    icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}
+                    badge={item.badge ? <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${toneClasses(item.badge.tone)}`}>{item.badge.text}</span> : undefined}
+                  >
+                    {item.label}
+                  </AnimatedSidebarMenuButton>
+                </AnimatedSidebarMenuItem>
+              );
+            })}
+          </AnimatedSidebarMenu>
+        </AnimatedSidebarGroupContent>
+      </AnimatedSidebarGroup>
+    </AnimatedSidebarContent>
+  );
+}
+
+function SidebarFooterActions({ t, isOffline, onOpenSync, onOpenSos }: SyncState & { t: TFunction; onOpenSos: () => void }) {
+  const { collapsed } = useAnimatedSidebarPanel();
+  const { isMobile, setOpenMobile } = useAnimatedSidebar();
+  const { roles, activeRole } = useUserRoles();
+  const currentRole = activeRole === "all" ? roles[0] || "traveller" : activeRole;
+  const closeMobile = () => {
+    if (isMobile) setOpenMobile(false);
+  };
+
+  return (
+    <AnimatedSidebarFooter className={collapsed ? "items-center px-2" : ""}>
+      <button
+        onClick={() => {
+          onOpenSos();
+          closeMobile();
+        }}
+        title={collapsed ? "Emergency SOS" : undefined}
+        aria-label={collapsed ? "Emergency SOS" : undefined}
+        className={`flex items-center justify-center rounded-xl font-bold transition-all ${
+          collapsed
+            ? "h-11 w-11 p-0 bg-red-50 text-red-700 hover:bg-red-100 ring-1 ring-red-200"
+            : "w-full px-3.5 py-2.5 gap-3 bg-red-50/80 text-red-700 hover:bg-red-100/80 border border-red-200/60 shadow-xs active:scale-[0.98]"
         }`}
       >
+        <Shield size={18} strokeWidth={2.2} />
+        {!collapsed && <span>Emergency SOS</span>}
+      </button>
+
+      <Link
+        href="/profile"
+        onClick={closeMobile}
+        title={collapsed ? "Profile" : undefined}
+        aria-label={collapsed ? "Profile" : undefined}
+        className={`flex items-center justify-center rounded-xl font-semibold text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-colors ${
+          collapsed ? "h-11 w-11 p-0" : "w-full px-3 py-2.5 gap-3"
+        }`}
+      >
+        <User size={19} strokeWidth={1.8} />
+        {!collapsed && <span>Profile</span>}
+      </Link>
+
+      {!collapsed ? (
         <button
-          onClick={onOpenSos}
-          title={minimized ? "Emergency SOS" : undefined}
-          aria-label={minimized ? "Emergency SOS" : undefined}
-          className={`flex items-center justify-center rounded-xl font-bold transition-all ${
-            minimized
-              ? "h-11 w-11 p-0 bg-red-50 text-red-700 hover:bg-red-100 ring-1 ring-red-200"
-              : "w-full px-3.5 py-2.5 gap-3 bg-red-50/80 text-red-700 hover:bg-red-100/80 border border-red-200/60 shadow-xs active:scale-[0.98]"
+          type="button"
+          onClick={onOpenSync}
+          className={`flex min-h-[40px] w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+            isOffline ? "bg-amber-50 text-amber-800 hover:bg-amber-100" : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
           }`}
+          aria-label={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
         >
-          <Shield size={18} strokeWidth={2.2} />
-          {!minimized && <span>Emergency SOS</span>}
+          <span className={`h-2 w-2 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`} />
+          <span>{isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}</span>
         </button>
-        <Link
-          href="/profile"
-          title={minimized ? "Profile" : undefined}
-          aria-label={minimized ? "Profile" : undefined}
-          className={`flex items-center justify-center rounded-xl font-semibold text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-colors ${
-            minimized ? "h-11 w-11 p-0" : "w-full px-3 py-2.5 gap-3"
-          }`}
+      ) : (
+        <button
+          type="button"
+          onClick={onOpenSync}
+          className="grid h-10 w-10 place-items-center rounded-xl text-stone-600 hover:bg-stone-100"
+          aria-label={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
+          title={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
         >
-          <User size={19} strokeWidth={1.8} />
-          {!minimized && <span>Profile</span>}
-        </Link>
-        {!minimized ? (
-          <button
-            type="button"
-            onClick={onOpenSync}
-            className={`flex min-h-[40px] w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
-              isOffline
-                ? "bg-amber-50 text-amber-800 hover:bg-amber-100"
-                : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
-            }`}
-            aria-label={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
-          >
-            <span
-              className={`h-2 w-2 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
-            />
-            <span>{isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}</span>
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={onOpenSync}
-            className="grid h-10 w-10 place-items-center rounded-xl text-stone-600 hover:bg-stone-100"
-            aria-label={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
-            title={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
-          >
-            <span
-              className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
-            />
-          </button>
-        )}
-        {!minimized && (
-          <div className="px-3 py-1 flex items-center justify-between border-t border-border/50 pt-2">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-              Role
-            </span>
-            <RoleBadge role={currentRole} size="sm" />
-          </div>
-        )}
-        {!minimized && (
-          <div className="px-3 py-1.5 pt-1">
-            <LanguageSwitcher menuUp />
-          </div>
-        )}
-      </div>
-    </aside>
+          <span className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`} />
+        </button>
+      )}
+
+      {!collapsed && (
+        <div className="px-3 py-1 flex items-center justify-between border-t border-border/50 pt-2">
+          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Role</span>
+          <RoleBadge role={currentRole} size="sm" />
+        </div>
+      )}
+      {!collapsed && (
+        <div className="px-3 py-1.5 pt-1">
+          <LanguageSwitcher menuUp />
+        </div>
+      )}
+    </AnimatedSidebarFooter>
+  );
+}
+
+export function AppSidebar({ pathname, t, isOffline, onOpenSync, onOpenSos }: AppSidebarProps) {
+  return (
+    <AnimatedSidebar collapsible="icon" variant="sidebar" panelClassName="bg-card">
+      <AnimatedSidebarHeader className="border-b border-border">
+        <SidebarBrand />
+      </AnimatedSidebarHeader>
+      <SidebarNav pathname={pathname} t={t} />
+      <SidebarFooterActions t={t} isOffline={isOffline} onOpenSync={onOpenSync} onOpenSos={onOpenSos} />
+      <AnimatedSidebarRail />
+    </AnimatedSidebar>
   );
 }
 
@@ -482,7 +585,6 @@ export function MobileHeader({
 }: MobileHeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-border flex items-center px-4 h-14 landscape-header md:h-16 md:px-6">
-      {/* Mobile portrait brand & title */}
       <div className="flex items-center gap-2 md:hidden min-w-0 landscape-hide">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-terracotta shadow-xs">
           <Footprints size={14} className="text-white" />
@@ -504,7 +606,6 @@ export function MobileHeader({
         />
       </div>
 
-      {/* Landscape mobile & standard desktop title */}
       <div className="hidden md:flex landscape-show-flex items-center gap-2 min-w-0">
         <span className="text-sm md:text-base font-bold text-foreground truncate">
           {title || "Paila"}
@@ -542,8 +643,8 @@ export function MobileBottomNav({
   const items = [
     { href: "/", label: "Home", icon: navItems[0].icon },
     { href: "/map", label: "Map", icon: navItems[1].icon },
-    { href: "/hotels", label: "Hotels", icon: HotelIcon },
-    { href: "/impact", label: "Impact", icon: primaryNavItems.find((i) => i.href === "/impact")?.icon ?? HeartHandshake },
+    { href: "/hotels", label: "Hotels", icon: navItems[2].icon },
+    { href: "/impact", label: "Impact", icon: primaryNavItems.find((i) => i.href === "/impact")?.icon ?? navItems[3].icon },
   ];
 
   return (
@@ -596,157 +697,5 @@ export function MobileBottomNav({
         </button>
       </div>
     </nav>
-  );
-}
-
-export function MobileDrawer({ pathname, t, onClose, onOpenSos }: MobileDrawerProps) {
-  const { roles, activeRole, isHost, pendingHostBookingsCount } = useUserRoles();
-  const currentRole = activeRole === "all" ? roles[0] || "traveller" : activeRole;
-
-  return (
-    <Dialog.Root
-      open
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-    >
-      <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm" />
-        <Dialog.Content
-          aria-describedby={undefined}
-          onInteractOutside={(e) => e.preventDefault()}
-          className="fixed right-0 top-0 z-50 flex h-dvh w-[min(20rem,86vw)] flex-col bg-card shadow-tactile"
-        >
-          <div className="flex items-center gap-3 px-5 h-16 border-b border-border">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-terracotta shadow-xs">
-              <Footprints size={17} className="text-white" />
-            </div>
-            <Dialog.Title asChild>
-              <div className="flex flex-col min-w-0">
-                <span className="font-bold text-foreground tracking-tight leading-none">Paila</span>
-                <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground mt-0.5">
-                  Menu
-                </span>
-              </div>
-            </Dialog.Title>
-            <Dialog.Close asChild>
-              <button
-                className="ml-auto h-11 w-11 grid place-items-center rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
-                aria-label="Close navigation"
-              >
-                <X size={18} />
-              </button>
-            </Dialog.Close>
-          </div>
-          <nav className="flex-1 px-3 py-4 overflow-y-auto">
-            <p className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Explore
-            </p>
-            <div className="space-y-1">
-              {primaryNavItems.map((item) => {
-                const Icon = item.icon;
-                const active = routeActive(pathname, item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={onClose}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
-                      active
-                        ? "bg-terracotta/10 text-terracotta font-bold"
-                        : "text-stone-600 hover:bg-stone-100"
-                    }`}
-                  >
-                    <Icon
-                      size={19}
-                      strokeWidth={active ? 2.5 : 1.8}
-                      className={active ? "text-terracotta" : "text-stone-600"}
-                    />
-                    {navLabel(t, item.href, item.label)}
-                  </Link>
-                );
-              })}
-            </div>
-
-            <p className="px-3 pb-2 pt-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Tools
-            </p>
-            <div className="space-y-1">
-              {toolNavItems.map((item) => {
-                const Icon = item.icon;
-                const active = routeActive(pathname, item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={onClose}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
-                      active
-                        ? "bg-terracotta/10 text-terracotta font-bold"
-                        : "text-stone-600 hover:bg-stone-100"
-                    }`}
-                  >
-                    <Icon
-                      size={19}
-                      strokeWidth={active ? 2.5 : 1.8}
-                      className={active ? "text-terracotta" : "text-stone-600"}
-                    />
-                    {navLabel(t, item.href, item.label)}
-                  </Link>
-                );
-              })}
-            </div>
-            {isHost && (
-              <Link
-                href="/profile/bookings?tab=host"
-                onClick={onClose}
-                className="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100"
-              >
-                <Building2 size={19} className="text-stone-600" />
-                <span>Host Stays</span>
-                {pendingHostBookingsCount > 0 && (
-                  <span className="ml-auto rounded-full bg-terracotta text-white text-xs font-bold px-1.5 py-0.5">
-                    {pendingHostBookingsCount}
-                  </span>
-                )}
-              </Link>
-            )}
-            <SidebarGuidesGroup variant="drawer" onNavigate={onClose} />
-          </nav>
-          <div className="px-3 py-4 border-t border-border space-y-2 [padding-bottom:max(1rem,env(safe-area-inset-bottom))]">
-            <div className="px-3 py-1 flex items-center justify-between pb-2 border-b border-border/50">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                Active Role
-              </span>
-              <RoleBadge role={currentRole} size="sm" />
-            </div>
-            <button
-              onClick={() => {
-                onOpenSos();
-                onClose();
-              }}
-              className="flex items-center gap-3 w-full px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-bold bg-red-50 text-red-700 border border-red-200/60 hover:bg-red-100 transition-colors"
-            >
-              <Shield size={19} strokeWidth={2.2} />
-              Emergency SOS
-            </button>
-            <Link
-              href="/profile"
-              onClick={onClose}
-              aria-current={routeActive(pathname, "/profile") ? "page" : undefined}
-              className="flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-colors"
-            >
-              <User size={19} strokeWidth={1.8} />
-              Profile
-            </Link>
-            <div className="px-3 py-2">
-              <LanguageSwitcher menuUp />
-            </div>
-          </div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
   );
 }
