@@ -72,6 +72,8 @@ All notable changes to Paila. Format follows [Keep a Changelog](https://keepacha
 - Replaced `@tanstack/react-query` with an in-house query cache + hooks (`src/lib/query-cache.ts`, `src/hooks/use-query.ts`) powering the map subtree's queries and checkpoint mutations; `QueryClientProvider` removed.
 - Hotel catalog moved into the `src/lib/data` barrel (`@/lib/hotels` → `@/lib/data`); thin routes (hotels, talk, transport, scan, impact) converted to server pages carrying their own metadata, removing title-only `layout.tsx` files; hotel detail pages set per-hotel titles.
 
+- Added a floating bottom-right role-switcher in the app shell for signed-in multi-role users, with a role list and a confirmation dialog that explains what each role view is and what it includes before switching.
+
 ### Fixed
 
 - Mobile navigation: bottom nav now uses a clear Menu action (not Profile) for the drawer, header profile icon links directly to profile, and the mobile drawer hides duplicate primary tabs while keeping tools/guides/actions.
