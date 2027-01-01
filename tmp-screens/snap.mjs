@@ -1,0 +1,15 @@
+﻿import { chromium } from "@playwright/test";
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await context.newPage();
+await page.goto("http://localhost:3000", { waitUntil: "load", timeout: 30000 });
+await page.waitForTimeout(1500);
+await page.screenshot({ path: "tmp-screens/audit-home-1440.png", fullPage: false });
+await page.setViewportSize({ width: 768, height: 1024 });
+await page.waitForTimeout(500);
+await page.screenshot({ path: "tmp-screens/audit-home-768.png", fullPage: false });
+await page.setViewportSize({ width: 375, height: 812 });
+await page.waitForTimeout(500);
+await page.screenshot({ path: "tmp-screens/audit-home-375.png", fullPage: false });
+await browser.close();
+console.log("done");
