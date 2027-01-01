@@ -139,7 +139,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           t={t}
           isOffline={isOffline}
           onOpenSync={() => setSyncModalOpen(true)}
-          onToggleDrawer={() => setSidebarOpen(!sidebarOpen)}
         />
 
         <main

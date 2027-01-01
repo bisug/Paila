@@ -5,16 +5,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { TFunction } from "i18next";
 import {
+  BadgeCheck,
   Bell,
   Building2,
   Footprints,
+  Map,
+  Menu,
   PanelLeftClose,
   PanelLeftOpen,
   Shield,
-  User,
-  Map,
-  BadgeCheck,
   ShieldCheck,
+  User,
 } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { RoleBadge } from "@/components/layout/RoleBadge";
@@ -56,7 +57,6 @@ type AppSidebarProps = ShellNavProps &
 type MobileHeaderProps = SyncState & {
   title: string;
   t: TFunction;
-  onToggleDrawer: () => void;
 };
 
 function routeActive(pathname: string, href: string) {
@@ -296,14 +296,17 @@ export function SidebarGuidesGroup({
 }
 
 function SidebarBrand() {
-  const context = useAnimatedSidebar();
+  const { isMobile, setOpenMobile, toggleSidebar } = useAnimatedSidebar();
   const { collapsed } = useAnimatedSidebarPanel();
   return (
     <div
-      className={`flex items-center ${collapsed ? "justify-center px-0 flex-col gap-2 py-1" : "gap-3 px-2"} min-h-10`}
+      className={`flex items-center ${collapsed ? "min-h-10 flex-col justify-center gap-2 px-0 py-1" : "min-h-10 gap-3 px-2"}`}
     >
       <Link
         href="/"
+        onClick={() => {
+          if (isMobile) setOpenMobile(false);
+        }}
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-terracotta shadow-xs"
         aria-label="Paila home"
         title="Paila"
@@ -312,57 +315,62 @@ function SidebarBrand() {
       </Link>
       {!collapsed && (
         <div className="flex min-w-0 flex-col">
-          <span className="text-lg font-bold text-foreground tracking-tight leading-none">
+          <span className="text-lg font-bold leading-none tracking-tight text-foreground">
             Paila
           </span>
-          <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground mt-0.5">
+          <span className="mt-0.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Nepal
           </span>
         </div>
       )}
-      <button
-        type="button"
-        onClick={() => context.toggleSidebar()}
-        className={`${collapsed ? "" : "ml-auto"} grid h-10 w-10 place-items-center rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors`}
-        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-      >
-        {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
-      </button>
+      {!isMobile && (
+        <button
+          type="button"
+          onClick={() => toggleSidebar()}
+          className={`${collapsed ? "" : "ml-auto"} grid h-10 w-10 place-items-center rounded-lg text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta`}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+        </button>
+      )}
     </div>
   );
 }
 
 function SidebarNav({ pathname, t }: ShellNavProps) {
   const { isHost, pendingHostBookingsCount } = useUserRoles();
+  const { isMobile } = useAnimatedSidebar();
   const items = useGuideItems();
   const isHostBookingsActive = pathname.startsWith("/profile/bookings");
 
   return (
     <AnimatedSidebarContent>
-      <AnimatedSidebarGroup>
-        <AnimatedSidebarGroupLabel>Explore</AnimatedSidebarGroupLabel>
-        <AnimatedSidebarGroupContent>
-          <AnimatedSidebarMenu>
-            {primaryNavItems.map((item) => {
-              const Icon = item.icon;
-              const active = routeActive(pathname, item.href);
-              const label = navLabel(t, item.href, item.label);
-              return (
-                <AnimatedSidebarMenuItem key={item.href}>
-                  <AnimatedSidebarMenuButton
-                    href={item.href}
-                    isActive={active}
-                    icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}
-                  >
-                    {label}
-                  </AnimatedSidebarMenuButton>
-                </AnimatedSidebarMenuItem>
-              );
-            })}
-          </AnimatedSidebarMenu>
-        </AnimatedSidebarGroupContent>
-      </AnimatedSidebarGroup>
+      {!isMobile && (
+        <AnimatedSidebarGroup>
+          <AnimatedSidebarGroupLabel>Explore</AnimatedSidebarGroupLabel>
+          <AnimatedSidebarGroupContent>
+            <AnimatedSidebarMenu>
+              {primaryNavItems.map((item) => {
+                const Icon = item.icon;
+                const active = routeActive(pathname, item.href);
+                const label = navLabel(t, item.href, item.label);
+                return (
+                  <AnimatedSidebarMenuItem key={item.href}>
+                    <AnimatedSidebarMenuButton
+                      href={item.href}
+                      isActive={active}
+                      icon={<Icon size={18} strokeWidth={active ? 2.4 : 1.8} />}
+                    >
+                      {label}
+                    </AnimatedSidebarMenuButton>
+                  </AnimatedSidebarMenuItem>
+                );
+              })}
+            </AnimatedSidebarMenu>
+          </AnimatedSidebarGroupContent>
+        </AnimatedSidebarGroup>
+      )}
 
       <AnimatedSidebarGroup>
         <AnimatedSidebarGroupLabel>Tools</AnimatedSidebarGroupLabel>
@@ -458,83 +466,86 @@ function SidebarFooterActions({
   const { isMobile, setOpenMobile } = useAnimatedSidebar();
   const { roles, activeRole } = useUserRoles();
   const currentRole = activeRole === "all" ? roles[0] || "traveller" : activeRole;
+  const showRole = roles.length > 1 || currentRole !== "traveller";
   const closeMobile = () => {
     if (isMobile) setOpenMobile(false);
   };
+  const statusLabel = isOffline ? t("status.offline", "Offline") : t("status.online", "Online");
 
   return (
-    <AnimatedSidebarFooter className={collapsed ? "items-center px-2" : ""}>
+    <AnimatedSidebarFooter
+      className={collapsed ? "items-center gap-1 px-2 pb-2" : "gap-1.5 px-3 pb-3"}
+    >
       <button
         onClick={() => {
           onOpenSos();
           closeMobile();
         }}
-        title={collapsed ? "Emergency SOS" : undefined}
-        aria-label={collapsed ? "Emergency SOS" : undefined}
-        className={`flex items-center justify-center rounded-xl font-bold transition-all ${
+        title={t("actions.sos", "Emergency SOS")}
+        aria-label={t("actions.sos", "Emergency SOS")}
+        className={`flex items-center rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
           collapsed
-            ? "h-11 w-11 p-0 bg-red-50 text-red-700 hover:bg-red-100 ring-1 ring-red-200"
-            : "w-full px-3.5 py-2.5 gap-3 bg-red-50/80 text-red-700 hover:bg-red-100/80 border border-red-200/60 shadow-xs active:scale-[0.98]"
+            ? "h-10 w-10 justify-center bg-red-50 text-red-700 hover:bg-red-100 ring-1 ring-red-200"
+            : "min-h-[44px] w-full gap-3 px-3 py-2 text-red-700 hover:bg-red-50"
         }`}
       >
-        <Shield size={18} strokeWidth={2.2} />
-        {!collapsed && <span>Emergency SOS</span>}
+        <Shield size={18} strokeWidth={2} className="shrink-0" />
+        {!collapsed && <span className="text-sm">{t("actions.sos", "Emergency SOS")}</span>}
       </button>
 
       <Link
         href="/profile"
         onClick={closeMobile}
-        title={collapsed ? "Profile" : undefined}
-        aria-label={collapsed ? "Profile" : undefined}
-        className={`flex items-center justify-center rounded-xl font-semibold text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition-colors ${
-          collapsed ? "h-11 w-11 p-0" : "w-full px-3 py-2.5 gap-3"
+        title={t("nav.profile", "Profile")}
+        aria-label={t("nav.profile", "Profile")}
+        className={`flex items-center rounded-xl font-medium text-stone-700 hover:bg-stone-100 hover:text-stone-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${
+          collapsed ? "h-10 w-10 justify-center" : "min-h-[44px] w-full gap-3 px-3 py-2"
         }`}
       >
-        <User size={19} strokeWidth={1.8} />
-        {!collapsed && <span>Profile</span>}
+        <User size={18} strokeWidth={1.8} className="shrink-0" />
+        {!collapsed && <span className="text-sm">{t("nav.profile", "Profile")}</span>}
       </Link>
 
       {!collapsed ? (
-        <button
-          type="button"
-          onClick={onOpenSync}
-          className={`flex min-h-[40px] w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
-            isOffline
-              ? "bg-amber-50 text-amber-800 hover:bg-amber-100"
-              : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
-          }`}
-          aria-label={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
-        >
-          <span
-            className={`h-2 w-2 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
-          />
-          <span>{isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}</span>
-        </button>
-      ) : (
-        <button
-          type="button"
-          onClick={onOpenSync}
-          className="grid h-10 w-10 place-items-center rounded-xl text-stone-600 hover:bg-stone-100"
-          aria-label={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
-          title={isOffline ? t("status.offline", "Offline") : t("status.online", "Online")}
-        >
-          <span
-            className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-600 animate-pulse" : "bg-pine"}`}
-          />
-        </button>
-      )}
-
-      {!collapsed && (
-        <div className="px-3 py-1 flex items-center justify-between border-t border-border/50 pt-2">
-          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-            Role
-          </span>
-          <RoleBadge role={currentRole} size="sm" />
+        <div className="mt-1 border-t border-stone-200/80 pt-2">
+          <div className="flex items-center justify-between gap-2 px-1">
+            <button
+              type="button"
+              onClick={onOpenSync}
+              className="inline-flex min-h-[36px] items-center gap-2 rounded-lg px-2 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+              aria-label={statusLabel}
+              title={statusLabel}
+            >
+              <span
+                className={`h-2 w-2 shrink-0 rounded-full ${isOffline ? "bg-amber-500 animate-pulse" : "bg-emerald-500"}`}
+              />
+              <span>{statusLabel}</span>
+            </button>
+            <LanguageSwitcher compact menuUp />
+          </div>
+          {showRole && (
+            <div className="mt-2 flex items-center justify-between gap-2 px-2">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">
+                Role
+              </span>
+              <RoleBadge role={currentRole} size="sm" />
+            </div>
+          )}
         </div>
-      )}
-      {!collapsed && (
-        <div className="px-3 py-1.5 pt-1">
-          <LanguageSwitcher menuUp />
+      ) : (
+        <div className="mt-1 flex flex-col items-center gap-1 border-t border-stone-200/80 pt-2">
+          <button
+            type="button"
+            onClick={onOpenSync}
+            className="grid h-9 w-9 place-items-center rounded-lg text-stone-600 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+            aria-label={statusLabel}
+            title={statusLabel}
+          >
+            <span
+              className={`h-2.5 w-2.5 rounded-full ${isOffline ? "bg-amber-500 animate-pulse" : "bg-emerald-500"}`}
+            />
+          </button>
+          <LanguageSwitcher compact menuUp />
         </div>
       )}
     </AnimatedSidebarFooter>
@@ -603,11 +614,12 @@ export function LandscapeRail({
         <button
           type="button"
           onClick={onOpenMenu}
-          title={t("nav.profile", "Profile and menu")}
-          aria-label={t("nav.profile", "Profile and menu")}
+          title={t("actions.menu", "Menu")}
+          aria-label={t("actions.menu", "Menu")}
+          aria-haspopup="dialog"
           className="flex items-center justify-center w-11 h-11 rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
         >
-          <User size={18} strokeWidth={1.8} />
+          <Menu size={18} strokeWidth={1.8} />
         </button>
         <button
           onClick={onOpenSos}
@@ -622,13 +634,7 @@ export function LandscapeRail({
   );
 }
 
-export function MobileHeader({
-  title,
-  t,
-  isOffline,
-  onOpenSync,
-  onToggleDrawer,
-}: MobileHeaderProps) {
+export function MobileHeader({ title, t, isOffline, onOpenSync }: MobileHeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-border flex items-center px-4 h-14 landscape-header md:h-16 md:px-6">
       <div className="flex items-center gap-2 md:hidden min-w-0 landscape-hide">
@@ -668,14 +674,14 @@ export function MobileHeader({
 
       <div className="ml-auto flex items-center gap-1">
         <NotificationsBell t={t} />
-        <button
-          onClick={onToggleDrawer}
+        <Link
+          href="/profile"
           className="md:hidden landscape-show-flex h-11 w-11 flex items-center justify-center rounded-xl text-stone-600 hover:bg-stone-100 transition-colors"
-          aria-label={t("nav.profile", "Profile and menu")}
-          title={t("nav.profile", "Profile and menu")}
+          aria-label={t("nav.profile", "Profile")}
+          title={t("nav.profile", "Profile")}
         >
           <User size={20} />
-        </button>
+        </Link>
       </div>
     </header>
   );
@@ -696,10 +702,12 @@ export function MobileBottomNav({
       icon: primaryNavItems.find((i) => i.href === "/impact")?.icon ?? navItems[3].icon,
     },
   ];
+  const moreActive = !items.some((item) => routeActive(pathname, item.href));
 
   return (
     <nav
       className="fixed bottom-0 left-0 right-0 z-30 bg-card/95 backdrop-blur-md border-t border-border md:hidden landscape-hide"
+      aria-label={t("actions.menu", "Menu")}
       style={{ paddingBottom: "max(0px, env(safe-area-inset-bottom))" }}
     >
       <div className="grid h-16 grid-cols-5 items-center">
@@ -735,14 +743,25 @@ export function MobileBottomNav({
         <button
           type="button"
           onClick={onOpenMenu}
-          className="flex flex-col items-center justify-center gap-0.5 py-1 px-1 text-muted-foreground hover:text-foreground transition-all"
-          aria-label={t("nav.profile", "Profile & menu")}
+          className={`flex flex-col items-center justify-center gap-0.5 py-1 px-1 transition-all ${
+            moreActive ? "text-terracotta" : "text-muted-foreground hover:text-foreground"
+          }`}
+          aria-label={t("actions.menu", "Menu")}
+          aria-haspopup="dialog"
         >
-          <div className="flex h-7 w-11 items-center justify-center rounded-full">
-            <User size={20} strokeWidth={1.8} />
+          <div
+            className={`flex h-7 w-11 items-center justify-center rounded-full transition-all ${
+              moreActive ? "bg-terracotta/12 text-terracotta" : "text-muted-foreground"
+            }`}
+          >
+            <Menu size={20} strokeWidth={moreActive ? 2.4 : 1.8} />
           </div>
-          <span className="max-w-full text-center text-xs leading-[1.15] font-semibold tracking-tight">
-            {t("nav.profile", "Profile")}
+          <span
+            className={`max-w-full text-center text-xs leading-[1.15] font-semibold tracking-tight ${
+              moreActive ? "text-terracotta font-bold" : "text-muted-foreground"
+            }`}
+          >
+            {t("actions.menu", "Menu")}
           </span>
         </button>
       </div>
